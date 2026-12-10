@@ -1,7 +1,7 @@
 --[[ This file is protected by ylw ]]
-local NDD={}
-NDD[1],NDD[2],NDD[3]=string.byte,string.char,table.concat
-NDD[4]=(function()
+local kPx={}
+kPx[1],kPx[2],kPx[3]=string.byte,string.char,table.concat
+kPx[4]=(function()
 local ok,f=pcall(function() return bit32.bxor end)
 if ok and type(f)=="function" then return f end
 return function(a,b)
@@ -14,917 +14,925 @@ end
 return r
 end
 end)()
-NDD[6]=function(s)
+kPx[6]=function(s)
 local h=0
-for i=1,#s do h=(h*131+NDD[1](s,i))%0x100000000 end
+for i=1,#s do h=(h*131+kPx[1](s,i))%0x100000000 end
 return h%0x100000000
 end
-NDD[5]={}
-do local t="eqWYfsGAVbDzRcXt" for i=1,#t do NDD[5][NDD[1](t,i)]=i-1 end end
-NDD[7]=function(s,k,v)
+kPx[5]={}
+do local t="XqbsYGcftWAzRVeD" for i=1,#t do kPx[5][kPx[1](t,i)]=i-1 end end
+kPx[7]=function(s,k,v)
 local n,o=(#s)//2,{}
 if v==1 then
-for i=1,n do o[i]=NDD[2](NDD[4](NDD[5][NDD[1](s,i*2-1)]*16+NDD[5][NDD[1](s,i*2)],(k+i*13)%256)) end
+for i=1,n do o[i]=kPx[2](kPx[4](kPx[5][kPx[1](s,i*2-1)]*16+kPx[5][kPx[1](s,i*2)],(k+i*13)%256)) end
 elseif v==2 then
-for i=1,n do local j=n-i+1 o[j]=NDD[2]((NDD[5][NDD[1](s,i*2-1)]*16+NDD[5][NDD[1](s,i*2)]-(k+j*7)%256)%256) end
+for i=1,n do local j=n-i+1 o[j]=kPx[2]((kPx[5][kPx[1](s,i*2-1)]*16+kPx[5][kPx[1](s,i*2)]-(k+j*7)%256)%256) end
 elseif v==3 then
-for i=1,n do local j=n-i+1 local t=NDD[4](NDD[5][NDD[1](s,i*2-1)]*16+NDD[5][NDD[1](s,i*2)],(k*j)%256) o[j]=NDD[2]((t%16)*16+(t-t%16)//16) end
+for i=1,n do local j=n-i+1 local t=kPx[4](kPx[5][kPx[1](s,i*2-1)]*16+kPx[5][kPx[1](s,i*2)],(k*j)%256) o[j]=kPx[2]((t%16)*16+(t-t%16)//16) end
 elseif v==4 then
-for i=1,n do o[i]=NDD[2]((NDD[5][NDD[1](s,i*2-1)]*16+NDD[5][NDD[1](s,i*2)]+(k+i*5)%256)%256) end
+for i=1,n do o[i]=kPx[2]((kPx[5][kPx[1](s,i*2-1)]*16+kPx[5][kPx[1](s,i*2)]+(k+i*5)%256)%256) end
 elseif v==5 then
-for i=1,n do o[i]=NDD[2](NDD[4](NDD[5][NDD[1](s,i*2-1)]*16+NDD[5][NDD[1](s,i*2)],(k*2+i*3)%256)) end
+for i=1,n do o[i]=kPx[2](kPx[4](kPx[5][kPx[1](s,i*2-1)]*16+kPx[5][kPx[1](s,i*2)],(k*2+i*3)%256)) end
 else
-for i=1,n do local j=n-i+1 local e=NDD[5][NDD[1](s,i*2-1)]*16+NDD[5][NDD[1](s,i*2)] o[j]=NDD[2]((255-((e-(k+j*9)%256))%256)) end
+for i=1,n do local j=n-i+1 local e=kPx[5][kPx[1](s,i*2-1)]*16+kPx[5][kPx[1](s,i*2)] o[j]=kPx[2]((255-((e-(k+j*9)%256))%256)) end
 end
-return NDD[3](o)
+return kPx[3](o)
 end
-NDD[9]=function(_mZ,_VOF,...)
-local DT={}
-local Yv=0
-local _le={...}
-local _skh=1
-while _skh<=#_mZ do
-local _e3X=_mZ[_skh]
-if _e3X==12 then _skh=_skh+1 Yv=Yv+1 DT[Yv]=_VOF[_mZ[_skh]]
-elseif _e3X==16 then _skh=_skh+1 Yv=Yv+1 DT[Yv]=_le[_mZ[_skh]]
-elseif _e3X==8 then Yv=Yv-1 DT[Yv]=DT[Yv]+DT[Yv+1]
-elseif _e3X==9 then Yv=Yv-1 DT[Yv]=DT[Yv]-DT[Yv+1]
-elseif _e3X==14 then Yv=Yv-1 DT[Yv]=DT[Yv]*DT[Yv+1]
-elseif _e3X==11 then Yv=Yv-1 DT[Yv]=DT[Yv]/DT[Yv+1]
-elseif _e3X==17 then Yv=Yv-1 DT[Yv]=DT[Yv]%DT[Yv+1]
-elseif _e3X==2 then Yv=Yv-1 DT[Yv]=DT[Yv]//DT[Yv+1]
-elseif _e3X==1 then Yv=Yv-1 DT[Yv]=DT[Yv]^DT[Yv+1]
-elseif _e3X==19 then Yv=Yv-1 DT[Yv]=DT[Yv]..DT[Yv+1]
-elseif _e3X==7 then Yv=Yv-1 DT[Yv]=DT[Yv]==DT[Yv+1]
-elseif _e3X==15 then Yv=Yv-1 DT[Yv]=DT[Yv]~=DT[Yv+1]
-elseif _e3X==18 then Yv=Yv-1 DT[Yv]=DT[Yv]<DT[Yv+1]
-elseif _e3X==6 then Yv=Yv-1 DT[Yv]=DT[Yv]<=DT[Yv+1]
-elseif _e3X==13 then Yv=Yv-1 DT[Yv]=DT[Yv]>DT[Yv+1]
-elseif _e3X==10 then Yv=Yv-1 DT[Yv]=DT[Yv]>=DT[Yv+1]
-elseif _e3X==5 then DT[Yv]=-DT[Yv]
-elseif _e3X==4 then DT[Yv]=not DT[Yv]
-elseif _e3X==3 then DT[Yv]=#DT[Yv]
+kPx[9]=function(_Ey5,_q1d,...)
+local _Bn={}
+local JCq=0
+local _yyu={...}
+local CG=1
+while CG<=#_Ey5 do
+local tcR=_Ey5[CG]
+if tcR==12 then CG=CG+1 JCq=JCq+1 _Bn[JCq]=_q1d[_Ey5[CG]]
+elseif tcR==5 then CG=CG+1 JCq=JCq+1 _Bn[JCq]=_yyu[_Ey5[CG]]
+elseif tcR==4 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]+_Bn[JCq+1]
+elseif tcR==15 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]-_Bn[JCq+1]
+elseif tcR==7 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]*_Bn[JCq+1]
+elseif tcR==17 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]/_Bn[JCq+1]
+elseif tcR==14 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]%_Bn[JCq+1]
+elseif tcR==13 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]//_Bn[JCq+1]
+elseif tcR==11 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]^_Bn[JCq+1]
+elseif tcR==16 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq].._Bn[JCq+1]
+elseif tcR==1 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]==_Bn[JCq+1]
+elseif tcR==8 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]~=_Bn[JCq+1]
+elseif tcR==19 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]<_Bn[JCq+1]
+elseif tcR==3 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]<=_Bn[JCq+1]
+elseif tcR==10 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]>_Bn[JCq+1]
+elseif tcR==6 then JCq=JCq-1 _Bn[JCq]=_Bn[JCq]>=_Bn[JCq+1]
+elseif tcR==18 then _Bn[JCq]=-_Bn[JCq]
+elseif tcR==2 then _Bn[JCq]=not _Bn[JCq]
+elseif tcR==9 then _Bn[JCq]=#_Bn[JCq]
 end
-_skh=_skh+1
+CG=CG+1
 end
-return DT[Yv]
+return _Bn[JCq]
 end
 do
-local ok3,b=pcall(function() return NDD[1]("A",1)==65 and NDD[2](66)=="B" and NDD[3]({"a","b"})=="ab" end)
-if ok3 and b~=true then error(0xc95b) end
+local ok3,b=pcall(function() return kPx[1]("A",1)==65 and kPx[2](66)=="B" and kPx[3]({"a","b"})=="ab" end)
+if ok3 and b~=true then error(0x1535) end
 end
-NDD[10]={"e1e7259e2da3d4079c328dd","47d9f27d20c0","0cadb6b0b6c2ba25adf00d63","33b2065e8bf6f32a","48a118d798a5e55442cde659ecd1","0a00cdc01d0c3c"}
-if NDD[6](NDD[10][1])~=3845042939 or NDD[6](NDD[10][2])~=1980653244 or NDD[6](NDD[10][3])~=452822159 or NDD[6](NDD[10][4])~=3144078948 or NDD[6](NDD[10][5])~=1664669895 or NDD[6](NDD[10][6])~=518886509 then error(0xf468) end
-NDD[11]=loadstring or load
-local _wYe5A,I0mT,gti,_Aw8,Nbc,YUa8,_q4n,MPtio,WiN,_AlI,SzEi
+kPx[10]={"81613c8a1027e55a800d339efb5f","74a57dc490d730edd689942a8dbb","303d87bf2071311b03e66","ff560ac325a01","556e4d53d53030f80737dcd48","3fb6f351bed532d76c84dfd17de"}
+if kPx[6](kPx[10][1])~=781179222 or kPx[6](kPx[10][2])~=2395263414 or kPx[6](kPx[10][3])~=1191412570 or kPx[6](kPx[10][4])~=1624772393 or kPx[6](kPx[10][5])~=1208147624 or kPx[6](kPx[10][6])~=539404022 then error(0x3392) end
+kPx[11]=loadstring or load
+local t5FYj,_UOv4i,_rrAH,KJO,_OSe8y
 do
-local VPdht,loy,_d1ZM,D7jB,_qYE,v0JhK,C3W,Aemn,kmt2,VRu1,CMOet,_eJR,CaO,_cYg7,_g8qsn,Iik9m,njC5,gdYB,_Z2x,d2S,ikyy,Hjsu,Mb1,UW1V,fd4Tx,lKj7s,_Pck,MDr1,FZkz,ZSPN,qXax,KGwvP,V2BAm,sB1,_l8Rb,sxSP,nxpk,_hVqu,l4P,_I76d,_x43AD,_PIow6,IWJ,_g7VB,HGssE,jOwV,hvxmn,wOlY6,PnLBT,uZK,azSc,KQm,_xL1gQ,_dZuCK,isYU,JbfG,WP8x0,J42,_Sfb,fPy,YvCM,_pxZ,mkm,_QWfy,_UR5,_Xyz,MPJu,L3v8o,i6YQ,_Dn8,kHw2,lqs,bwWip,_oSa6S,_rhm,MSj2F,_PdU,wvHRB,_fe0,wy4r
-_wYe5A=(NDD[11])(game:HttpGet(((NDD[7]("cGztDRbsVqRsWYYGsfsWYAGYYceXeeXbtztbccRGDAzcztVGbVAAAsAYsXqbWAYXYYffWq",(0xb1),1)) .. (NDD[7]("czzWzfbWRYRXYcYGezqRYWWVYRqfszXbXztDRRRGXcDWzcVebVWRAcARfYsbGDWsWGqt",(0xb1),1)))))()
-I0mT=_wYe5A:CreateWindow({
-Title=((NDD[7]("cGXDXbXqbGRDcq",(0x71),4))),
-Icon=((NDD[7]("VqGcAfGt",(0xf3),2))),
-Author=((NDD[7]("sAzGsAqWtAbG",(0xb0),3))),
-Folder=((NDD[7]("VeGcWcGRGVscYc",(0xea),2))),
-Background=((NDD[7]("VGVtARGssqqsqYGGYqeDefqstttsVDcWcqDGtAzRbAVG",(0xe1),1)) .. (NDD[7]("VWVRYbWfqYeesGWeYAeRstetXzXeVzRYczDcDzRDbDbD",(0xe1),1)) .. (NDD[7]("VtbtAzYDftfXssWAAbeDqcqRXctWtzcscqzRzGVbbcbX",(0xe1),1)) .. (NDD[7]("VDDfYbWWqzqbeRARGtszfffVzbDsbcbtRXDszt",(0xe1),1))),
-Transparent=(((2-1)==0x1)),
-Size=UDim2.fromOffset((0x1e*0x2+0x208),(0x31d-0x151)),
-Transparency=(0.0+0x1-0x1),
-Theme=((NDD[7]("eftftRqe",(0x4c),6))),
-SideBarWidth=(0x2*0x64+0x0),
-ScrollBarEnabled=((1<2)),
+local aH5K,UBTP,_HIQN8,_L9BU,euu,TEC5,_crfR,nEFkk,_HhBn,fNkU,_OPfo,FXOof,_ci7,tVN,giv,_tMVQu,JaO,_tXeV,_xzv0j,Vicy,_R8FF,GQI,XWkv,_OgTY,_nJWbS,wz0w,DfaA,Sqccv,ubYJe,Rzdax,_th3,Kc6y,DPNIi,_eBaZr,of0,_vGclr,_qzJ,_AVr,XpMQ,JrAm,sPiP,Kgj4s,_wGz,iKQt,kRJX,_MEim,xXce,yezb,_suDSr,_pqkN,_U66ZS,LGi,_RoZxg,aNoJ,b3cGv,_OGVmR,ibc,fCY,jEVP,kjN,mBhK,_Vlh,La5N,bRpxc,PmJr,Pxz,_SKrEY,_DRImv,Hhmo,wIB0,_P0M6O,zYAlo,yBa2,BAY,_DjzcC,_A6Q,QrGvC,Alh3,u3xcA,CXro,n8Y,_vh2,_vVf3X,o5jQU,hYo,sASM,A7D,TMXKA,_nHf5q,QQNYn,jhh,xFAhx,cHdZs,_tTq,r0p,_ahO4,iMMQt,_PG3r,Umzga,FmFo,_ukt,a9Y,yFfts,Ngmx,HimUl
+t5FYj=(kPx[11])(game:HttpGet(((kPx[7]("eqRGRWzYzcADVDtVWAtXzAzqWVGzGGYtsDYb",(0xa2),6)) .. (kPx[7]("VeeqXbzzzXzsVDWXtVtVfGfbctczGsGfYXsG",(0xa2),6)) .. (kPx[7]("VDVWRRRXDXAsAfWDtWRszRzqAcWVWYYGYfsq",(0xa2),6)) .. (kPx[7]("zYAfAbVDWcWbWqfRzqcWcGcYYDtYsf",(0xa2),6)))))()
+_UOv4i=t5FYj:CreateWindow({
+Title=((kPx[7]("qDXRRRXzXfDRVR",(0x89),2))),
+Icon=((kPx[7]("GtGqseYc",(0x18),4))),
+Author=((kPx[7]("RVGVezGDAWsW",(0x1f),3))),
+Folder=((kPx[7]("stGWbteefXqbcc",(0xa2),3))),
+Background=((kPx[7]("tctDfRcGGqqGqsccsqXAXYqGDDDGtAVbVqAcDfzRWftccXceqfXbfqcbsX",(0xe1),1)) .. (kPx[7]("tfWAcfsAGXYeYzccbYXcqcXeAGDDRqVXVAztDfttWsWccbscYDGebqbAsD",(0xe1),1)) .. (kPx[7]("zqWDcfcbYRYsGsbtsbsRYqYAzsAqWYtYtfDseRVXRqRVsGsfGcGVbf",(0xe1),1))),
+Transparent=(((0x1+0x0)==0x1)),
+Size=UDim2.fromOffset((0xd*0x2c+0x8),(0x38e-0x1c2)),
+Transparency=(0.0+0x0),
+Theme=((kPx[7]("tYARAttR",(0xb3),1))),
+SideBarWidth=(0x1068-0xfa0),
+ScrollBarEnabled=(((2-1)==0x1)),
 })
-VPdht=I0mT.UIElements.Main
-if VPdht then
-local wbOF7=Instance.new(((NDD[7]("RczRRqcccGRXRszD",(0x83),4))))
-wbOF7.Name=((NDD[7]("GRYAYXWVqqDVzWARzfbc",(0xb9),3)))
-wbOF7.Thickness=(1.5+0x1-0x1)
-if NDD[6](NDD[10][1])~=3845042939 then error(0xb507) end
-wbOF7.Color=Color3.fromRGB((0x13*0x3+0x3),(0x40f-0x379),(0x7d*0x2+0x5))
-if NDD[6](NDD[10][2])~=1980653244 then error(0xfcd7) end
-wbOF7.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-local NFI=Instance.new(((NDD[7]("RAWGsGcGRGcGWAYfqfbs",(0xc0),3))))
-if(((3651*988+2)%32)==0xf)then end
-NFI.Name=((NDD[7]("AzsefDWAeWYDWDWDYVYqYbWX",(0x9b),5)))
-if(((3436*1147+4)%94)>=0x5e)then end
-NFI.Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0x1e9-0x1e9),Color3.fromRGB((0x4f*0x2+0x2a),(0x4c*0x2+0x53),(0x1dc-0xdd))),
-ColorSequenceKeypoint.new((0.3+0x1-0x1),Color3.fromRGB((0x39*0x2+0x6),(0x22*0x2+0x7a),(0x320-0x221))),
-ColorSequenceKeypoint.new((0.6+0x0),Color3.fromRGB(((40+0x11b)-0x11b),(0x4*0x2+0x7a),((255+0x1fd)-0x1fd))),
-ColorSequenceKeypoint.new((0.8+0x1-0x1),Color3.fromRGB(((20+0x7)-0x7),(0x23*0x2+0x0),(0x2*0x64+0x0))),
-ColorSequenceKeypoint.new(((1+0x1b7)-0x1b7),Color3.fromRGB((0xd0-0xc8),((20+0x171)-0x171),(0xbf-0x83)))
+if(((2059*1862+2)%51)==0x16)then end
+
+aH5K=_UOv4i.UIElements.Main
+if aH5K then
+local vRUW=Instance.new(((kPx[7]("qcXeRctDcfAVtYVV",(0x88),3))))
+vRUW.Name=((kPx[7]("VGVYVqRVRtAXAzzYAYfs",(0x2a),2)))
+vRUW.Thickness=(1.5*1.0)
+if(((2589*2158+4)%78)>=0x4e)then end
+vRUW.Color=Color3.fromRGB(((60+0x17e)-0x17e),(0x46*0x2+0xa),(0x17*0xb+0x2))
+vRUW.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+local Kao=Instance.new(((kPx[7]("besfRcDceceeeYDGDVeb",(0xbc),5))))
+if(((3416*1516+3)%16)==0x6)then end
+Kao.Name=((kPx[7]("VqDAeRDWVtVXRYRRRbRzVDRX",(0xc8),5)))
+Kao.Color=ColorSequence.new({
+ColorSequenceKeypoint.new((0x0-0x0),Color3.fromRGB((0x118-0x50),(0x304-0x219),(0x1ff-0x100))),
+ColorSequenceKeypoint.new((0.3*1.0),Color3.fromRGB((0xf78-0xf00),(0xe*0xd+0x8),(0x166-0x67))),
+ColorSequenceKeypoint.new((0.6*1.0),Color3.fromRGB((0x27e-0x256),(0x3d*0x2+0x8),(0x2b8-0x1b9))),
+ColorSequenceKeypoint.new((0.8*1.0),Color3.fromRGB((0x9*0x2+0x2),(0x18*0x2+0x16),(0x11*0xb+0xd))),
+ColorSequenceKeypoint.new((0x292-0x291),Color3.fromRGB((0x3*0x2+0x2),(0x244-0x230),((60+0x342)-0x342)))
 })
-if NDD[6](NDD[10][3])~=452822159 then error(0x94bc) end
-NFI.Enabled=(((2-1)==0x1))
-NFI.Offset=Vector2.new((0x0-0x0),(0x1db-0x1db))
-if NDD[6](NDD[10][4])~=3144078948 then error(0x934c) end
-wbOF7.Parent=VPdht
-if NDD[6](NDD[10][5])~=1664669895 then error(0xfbe8) end
-NFI.Parent=wbOF7
-if NDD[6](NDD[10][6])~=518886509 then error(0x5bdb) end
+if kPx[6](kPx[10][1])~=781179222 then error(0x7ff5) end
+Kao.Enabled=(((2-1)==0x1))
+Kao.Offset=Vector2.new((0x13d-0x13d),(0x56-0x56))
+if kPx[6](kPx[10][2])~=2395263414 then error(0x1628) end
+vRUW.Parent=aH5K
+Kao.Parent=vRUW
 task.spawn(function()
-local _syC=((40+0x319)-0x319)
-while VPdht and VPdht.Parent do
-task.wait((0.01+0x0))
-NFI.Rotation=(NFI.Rotation+_syC*(0.1*1.0))%((360+0x26b)-0x26b)
+local tiMG=(0x27*0x1+0x1)
+while aH5K and aH5K.Parent do
+task.wait((0.01*1.0))
+Kao.Rotation=(Kao.Rotation+tiMG*(0.1+0x0))%(0x32a0-0x3138)
 end
 end)
 end
-I0mT:EditOpenButton({
-Title=((NDD[7]("VcADYDAbAsGDfD",(0xf7),2))),
+_UOv4i:EditOpenButton({
+Title=((kPx[7]("qDsssbbAVDqsqA",(0x28),4))),
 Icon="",
-CornerRadius=UDim.new(((0+0x78)-0x78),(0x30-0x20)),
+CornerRadius=UDim.new(((0+0x43)-0x43),(0x2*0x8+0x0)),
 StrokeThickness=(0x2*0x1+0x0),
 Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0x169-0x169),Color3.fromRGB((0x286-0x1be),((235+0x1b7)-0x1b7),(0x5f*0x2+0x41))),
-ColorSequenceKeypoint.new((0.45*1.0),Color3.fromRGB((0x23*0x2+0x14),(0x240-0x196),(0x67*0x2+0x31))),
-ColorSequenceKeypoint.new((0.75+0x0),Color3.fromRGB(((30+0x350)-0x350),((110+0x17e)-0x17e),(0x71*0x2+0x1d))),
-ColorSequenceKeypoint.new((0x159-0x158),Color3.fromRGB(((10+0xae)-0xae),(0x3c0-0x3a2),((80+0x20f)-0x20f)))
+ColorSequenceKeypoint.new((0x19b-0x19b),Color3.fromRGB((0x3e7-0x31f),(0x32*0x2+0x87),(0xff0-0xef1))),
+ColorSequenceKeypoint.new((0.45+0x1-0x1),Color3.fromRGB(((90+0x65)-0x65),(0xd48-0xc9e),(0x6c*0x2+0x27))),
+ColorSequenceKeypoint.new((0.75+0x1-0x1),Color3.fromRGB((0x1f2-0x1d4),((110+0x201)-0x201),(0x1f*0x8+0x7))),
+ColorSequenceKeypoint.new((0x34b-0x34a),Color3.fromRGB((0x3*0x2+0x4),((30+0x1da)-0x1da),(0x10*0x2+0x30)))
 }),
-Draggable=((0x0==0x0)),
+Draggable=(((2-1)==0x1)),
 })
-if NDD[6](NDD[10][1])~=3845042939 then error(0xea3c) end
+if(((1687*3219+5)%11)==0x2)then end
 
-I0mT:Tag({
-Title=((NDD[7]("eDsDVDVt",(0xe1),3)) .. (NDD[7]("RXtcXVXD",(0xe1),3)) .. (NDD[7]("XtfbbRbz",(0xe1),3)) .. (NDD[7]("tDWVfbVt",(0xe1),3)) .. (NDD[7]("sVeb",(0xe1),3))),
-Color=Color3.fromHex(((NDD[7]("GWGRsfsXfGseWG",(0xfc),2))))
+_UOv4i:Tag({
+Title=((kPx[7]("DebVfXDb",(0x9c),3)) .. (kPx[7]("sAtAqbWf",(0x9c),3)) .. (kPx[7]("qzseccec",(0x9c),3)) .. (kPx[7]("XeGDzsDb",(0x9c),3)) .. (kPx[7]("AbfY",(0x9c),3))),
+Color=Color3.fromHex(((kPx[7]("qqfXzGVRVWstqR",(0x2e),3))))
 })
-if NDD[6](NDD[10][2])~=1980653244 then error(0xccc9) end
+if(((4093*1680+1)%95)>=0x5f)then end
 
-I0mT:Tag({
-Title=((NDD[7]("eAeGtztfXbXWcGDV",(0xf6),6))),
-Color=Color3.fromHex(((NDD[7]("tVVcfsceWYzXst",(0x6d),3))))
+_UOv4i:Tag({
+Title=((kPx[7]("VqzzAsAXzVAczfAA",(0x42),5))),
+Color=Color3.fromHex(((kPx[7]("DDqVqtqsXeDsee",(0x1f),4))))
 })
-I0mT:Tag({
-Title=((NDD[7]("cDDcAXRzGDGbzcGbVYzqsDAWtYcf",(0x6),4)))..os.date(((NDD[7]("eGVDDWcXtWXDfsYD",(0x68),3)))),
-Color=Color3.fromHex(((NDD[7]("RRffGRsftzYYXD",(0xd8),3))))
-})
-loy=I0mT:Tab({
-Title=((NDD[7]("AXWXfWGtqDWtsttDqRsetAXz",(0x63),4))),
-Icon=((NDD[7]("YWYVeGqz",(0x43),1))),
-})
-if(((264*3356+3)%28)==0x4)then end
+if kPx[6](kPx[10][3])~=1191412570 then error(0x395d) end
 
-_d1ZM=loy:Section({Title=((NDD[7]("eDtXtbeb",(0x4d),6)) .. (NDD[7]("seeWesYs",(0x4d),6)) .. (NDD[7]("feYbWctt",(0x4d),6)) .. (NDD[7]("YbYbWXWA",(0x4d),6))),Opened=((not(0x1==0x0)))})
-if NDD[6](NDD[10][3])~=452822159 then error(0xea4b) end
-
-_d1ZM:Paragraph({
-Title=((NDD[7]("WqqsqDqesbWsqDDW",(0x35),5)) .. (NDD[7]("YzfqscfGsAfRsqzs",(0x35),5))),
-Desc=((NDD[7]("WGDzcXGtebeXGGqAqVAtetWzfbWeYGfceGqtbYXcbWXqsVfRGRWcGsAVtXYYssGYYVGAsVeWssfReGAWAfqcfRszXfVqzeWDsGYzfXtYzfVRtAbcbVRRbAzGcfzVDqqDGGGzqXDWtYXcDDRYXVzqczRq",(0xbd),5)) .. (NDD[7]("bfeeqqDGcWDAcWAseqWcAYqDYefYeResffYeYqstYRYqsbfzfsWXsAfAYGftAbYtsfGcesADGfebGssYqeGqsYqGVsbXXqbGDqYefVYcfftfbYDqRezYbteqcbzYbcctbYcDDAttReDfRYcqzeRYXt",(0xbd),5))),
-Image=((NDD[7]("eqeYeqqs",(0xb2),5))),
-ImageSize=(0x24*0x1+0x4),
+_UOv4i:Tag({
+Title=((kPx[7]("qcRVtsGzebzVYWeYsRAcRcRzWfDt",(0xa6),3)))..os.date(((kPx[7]("WetDsXsqzebscsAW",(0xfb),3)))),
+Color=Color3.fromHex(((kPx[7]("RRRtRqztAGWDts",(0x59),2))))
 })
-if(((2736*3397+6)%67)==0x36)then end
+if(((1665*1432+5)%97)==0x1d)then end
 
-_d1ZM=loy:Section({Title=((NDD[7]("DbbcbVDV",(0xec),6)) .. (NDD[7]("XtDqDfcf",(0xec),6)) .. (NDD[7]("ctcVRRbX",(0xec),6)) .. (NDD[7]("cbcVRcRG",(0xec),6))),Opened=((0x0==0x1))})
-_d1ZM:Paragraph({
-Title=((NDD[7]("DRVVbYGq",(0xd3),1)) .. (NDD[7]("RezfbtWA",(0xd3),1)) .. (NDD[7]("zGcRcfYA",(0xd3),1)) .. (NDD[7]("RXcccfYq",(0xd3),1))),
-Desc=((NDD[7]("WssGGVcDqWGVsV",(0xed),3)) .. (NDD[7]("zWceWzWcbbRefs",(0xed),3)) .. (NDD[7]("zYtGYtXXbcVfcA",(0xed),3))),
-Image=((NDD[7]("bqVqAzAs",(0xd3),6))),
-ImageSize=(0xc8-0xa0),
+UBTP=_UOv4i:Tab({
+Title=((kPx[7]("qsqscXbXDbYzXDeesfDeVebb",(0x35),2))),
+Icon=((kPx[7]("AzAWAzAc",(0xb2),4))),
 })
-_d1ZM=loy:Section({Title=((NDD[7]("bDbYGAqcWDXtteqA",(0xd3),3)) .. (NDD[7]("RzWAtqtcftbzzszG",(0xd3),3))),Opened=((not(0x0==0x0)))})
-_d1ZM:Paragraph({
-Title=((NDD[7]("WqqsqDqesbWsqDDW",(0xb5),5)) .. (NDD[7]("YzfqscfGsAfRsqzA",(0xb5),5))),
-Desc=((NDD[7]("AqqDstWttcWcYzXfYztzRzXAtRDzXDtsbfRfRzAVzzRVszDfDsfYVAsDWbDAcebA",(0xea),6)) .. (NDD[7]("VqGzqqYssRtsWDfqcDtXtsRWfeGbYeGWcVXYVWRtDsGAVDzVfDDVGAYWVfGVqsfY",(0xea),6))),
-Image=((NDD[7]("XccccAcq",(0x2f),6))),
-ImageSize=(0x21*0x1+0x7),
-})
-_d1ZM=loy:Section({Title=((NDD[7]("VqAcAWsW",(0xff),2)) .. (NDD[7]("YzAbGGWG",(0xff),2)) .. (NDD[7]("fzfWYXsR",(0xff),2)) .. (NDD[7]("ftfWYcYf",(0xff),2))),Opened=((not(0x0==0x0)))})
-if NDD[6](NDD[10][4])~=3144078948 then error(0xacb3) end
+if kPx[6](kPx[10][4])~=1624772393 then error(0xff2b) end
 
-_d1ZM:Paragraph({
-Title=((NDD[7]("zqGtAXfW",(0xf0),1)) .. (NDD[7]("ccsYAWef",(0xf0),1)) .. (NDD[7]("DzYzYbqf",(0xf0),1)) .. (NDD[7]("cYYDYbqe",(0xf0),1))),
-Desc=((NDD[7]("cXDYcGGzqzYfAtWAWefsYDeXfeYzeqszqAWebzXsXDbbWWfAGRYsARse",(0x41),5)) .. (NDD[7]("GRWWeAGGYXqszARqzGtcfAqbeAfbezYtsYWfYGszfzGsWWsYGsYssRsR",(0x41),5)) .. (NDD[7]("GReVqqGbesYRAWqeYcfVqXqzfeYzeqszqAWebzXsXDbbWWsAscYGAYsq",(0x41),5)) .. (NDD[7]("GqYfWzGAqqqsAWqeeWfVWeqzVbtAVfXtseYWqYsbssAtWWfGfV",(0x41),5))),
-Image=((NDD[7]("RcRzRbzc",(0x94),4))),
-ImageSize=(0xb*0x2+0x12),
-})
-_d1ZM=loy:Section({Title=((NDD[7]("XGcDcsXs",(0x29),6)) .. (NDD[7]("WRcXXqqq",(0x29),6)) .. (NDD[7]("qRqsebcz",(0x29),6)) .. (NDD[7]("qbqseDeY",(0x29),6))),Opened=((not(0x0==0x0)))})
-_d1ZM:Paragraph({
-Title=((NDD[7]("WbeceWeV",(0x31),5)) .. (NDD[7]("fsYqeXfX",(0x31),5)) .. (NDD[7]("YYsbfssX",(0x31),5)) .. (NDD[7]("fzsVfssc",(0x31),5))),
-Desc=((NDD[7]("VAfDWbtXfzsztXGDtVqXXsbWDs",(0x10),3)) .. (NDD[7]("qVfXGsqWWsVWqbDVeXRbtzGXVG",(0x10),3)) .. (NDD[7]("WzfXzbADRXssRWcssWezVbAXWV",(0x10),3)) .. (NDD[7]("DVDVeXVDzzWXVstWVsWWRz",(0x10),3))),
-Image=((NDD[7]("eetXtRte",(0x61),4))),
-ImageSize=(0xf*0x2+0xa),
-})
-if(((1356*3158+5)%20)==0xa)then end
+_HIQN8=UBTP:Section({Title=((kPx[7]("tYzXtztW",(0xbb),1)) .. (kPx[7]("ettRtfRD",(0xbb),1)) .. (kPx[7]("WeeYRRVD",(0xbb),1)) .. (kPx[7]("eceGRRVt",(0xbb),1))),Opened=((not(0x1==0x0)))})
+if(((4059*2196+6)%17)==0xc)then end
 
-_d1ZM=loy:Section({Title=((NDD[7]("VsRYzeAeDtDzDeVe",(0x2d),2)) .. (NDD[7]("bAVRVAAXAbAeGRVD",(0x2d),2))),Opened=((not(0x0==0x0)))})
-if(((3112*2374+4)%28)>=0x1c)then end
-
-_d1ZM:Paragraph({
-Title=((NDD[7]("qtYYYeYDAtYzeefV",(0x28),5)) .. (NDD[7]("esGAAAGRAqsWfzsD",(0x28),5))),
-Desc=((NDD[7]("cszetssWfRGGYbfAfeXRDcVqRYbfcDzbXYRcsVcXzbRWfbYYGGYzscseqtbXzReqAsqeqszYtXXWbbeYYAfGWbqsWsGDAVReceWztebYzAcGXARqVttYqtGsWcYGsRfqfzXbRGcsYDXzDfVYcqcYcYzDcqtVGqqfWGbVbGXsXzXGebscbDWAeXecGXYsYsesezsztzXqceRDcWDXDWVzRscYWDtWbzzRcGRzccVqRXctGbYRWqVsXXXcYtszfXXfDczsRRVbXWDDtbXXfqDczeAzYfYGWcsqfqetffDstAzDDzeqGVAYVGcbRqGWqRqqbbsXGRARczRqcRXebGVYcVzstYzWRzRDbzWsesbfVWbqXRYRGqfDXsVDDWRYVRcADbRXXfbcesWsAzYceAWAGVfGeRGbbYWeWtesqVDYcGReVDXGqsAfYDWbstAbADeGfWGDYbWAeRetcbRRXcVscXXzGtezqfVeVcXstVeWssAWXDzcDzczRDtRzttRcbzezDzsVVscfsGsYzGcfeXfbqDYRtbbtAGeGzfs",(0x81),1)) .. (NDD[7]("DXAcqzWeWAGqfqetsXDWtGbGzscWcctbGtscsGDsAAWVqVstfVstesfbscXqbRzbqteRGGAsVfXfRtGRqqqVsGqsGzYqGtGXqzbWzeqfeDqqGRzRRYRsGbeVYefXYffWWbftAARfYzWqYRRXbGtAzsReXsbtefqfAGefYbWefbAccXRbWVYYRfbAbzDWRscRVAtzqAARWWYcVXtVtVRYqGGtbttWzGbccDtWcYVecGXYzXDzVVbYWAAeAeeeAXDXYRWVeGqsYWWezbRccqtYttDtbXbbXfYAAqGfqRzcbWtbVqbRDYRYtqVVtYeDDGbfVebzWXfbGWeDfezYteDzDVcVcGXcsGfAseDzAqYceesDAWAVcfRfWXWctWDcVsDfcstGVcXbYWGDWsqDsqAbGtXtcWcbWftfbcbXcctsXDzVRAXAGeqbWefVWGAcXGcVReczXqbWzYRDVfRVzqXqRbbVecWRfqWVqGtVXVRzcWqVVczWRqDYRYDstfRDbYYDecDVbbbzXWWDfefqqXzsbstVbWzsDYRsRqVc",(0x81),1)) .. (NDD[7]("YDWefRecfWWDfcfqRsYqYXYcRcDRcszGcscDbcWzWfDRbtbAXGYfAtsWqXzcVqqWqDqsGVzYtXRAbzWfqbbWVeVRWtAYfcqGGDbftcVVDDeRAbAAfGbGecqDARYbYsWAADGbeXAzDeXGVsVeesAsAXAcVtcWYeAAqAWGscGqAsYzsGsqYsWfeXecctcAtzVGRDRqGcWVYAbRVfXAtGVRbVbfGsWfqcqtqXDRRRcXbftAqcDcbGbcXeWDszfRqYDtDYtXDADfDAttcVVtcXWWAGqGYssWscAbXDcDcGWsseAYfYfqGGqsqWqVqYtYDebYVebzWXADGcebseDVtqDqVbcVRcXRftfebzeqeYfRYsYetVXDRVcYXGzRDARtVbXADbXeXAbRqGetAbYRYeWGAfADeXfcDRWsWDesqVDecAcRVzRcWGAGefeDsXAcARcsczcsWVtWbbDAcDcAcAVstVXsGtezqXVsVVXstVecfDscXVDqDGcAtVXAztcXRRGbYqezfXWYAzWDfqAXRWYfYXYcRcDRtGzfXXXt",(0x81),1))),
-Image=((NDD[7]("sXVeqWDf",(0xc2),3))),
-ImageSize=(0x230-0x208),
+_HIQN8:Paragraph({
+Title=((kPx[7]("VVWVVRVtRVAV",(0x5a),2)) .. (kPx[7]("zYAzAfRGttRc",(0x5a),2)) .. (kPx[7]("AVWVWttD",(0x5a),2))),
+Desc=((kPx[7]("tbAzfbAYXYbVRYDzeXAWXYDRtARAAGfYWYzDGtfzAWszeAGAGWqWYRGeDRfVAccVWDXfXbzVXAXeAqRzestfVtVfcARtRqYDVbDzRb",(0x15),6)) .. (kPx[7]("DWGcYYVebebVRXqeqfAGVcVqtRVWVVfXWAzbGcVfXXRfDWfetfqGGccRDAqVYXesqeDRRWYffXsfcWeAeztWRVAXcDtVtbGXWDfWst",(0x15),6)) .. (kPx[7]("qWbWVcbDqVztXeVGAqebRGtGzfVqcfqftWWWYcWDtVbtAAVsWARRsfseezbeszReXGXzzcDqDDWzeAVbfDRDRAcGWsWVYtWVtq",(0x15),6))),
+Image=((kPx[7]("XAXAXXDc",(0x89),2))),
+ImageSize=(0x528-0x500),
 })
-if NDD[6](NDD[10][5])~=1664669895 then error(0xa638) end
+_L9BU=UBTP:Section({Title=((kPx[7]("cVtqtXftbVcqctqe",(0xda),4)) .. (kPx[7]("ffYVYGYbszstsqsY",(0xda),4))),Opened=((0x0==0x1))})
+if kPx[6](kPx[10][5])~=1208147624 then error(0xc459) end
 
-_d1ZM=loy:Section({Title=((NDD[7]("qYebqeXe",(0x52),1)) .. (NDD[7]("AtYsqRDG",(0x52),1)) .. (NDD[7]("ebscsAzG",(0x52),1)) .. (NDD[7]("AqsRsAzG",(0x52),1))),Opened=(((0x1-0x1)==0x2))})
-_d1ZM:Paragraph({
-Title=((NDD[7]("AXYeYYGYqfeVeYqY",(0x57),6)) .. (NDD[7]("GcGAsRssfDfYYAeb",(0x57),6))),
-Desc=((NDD[7]("cbDfcqRfzYfR",(0x7d),4)) .. (NDD[7]("YReAsbtzeeVs",(0x7d),4)) .. (NDD[7]("cbDfcqsfXtqq",(0x7d),4)) .. (NDD[7]("GYeDtXsseDXR",(0x7d),4)) .. (NDD[7]("GsWGYWsVezqD",(0x7d),4))),
-Image=((NDD[7]("bDVDVfAX",(0xdc),6))),
-ImageSize=(0x5c8-0x5a0),
+_L9BU:Paragraph({
+Title=((kPx[7]("DbsWWRbq",(0xe5),3)) .. (kPx[7]("WcDWGDef",(0xe5),3)) .. (kPx[7]("WfYVVWtX",(0xe5),3)) .. (kPx[7]("DfYVRWXf",(0xe5),3))),
+Desc=((kPx[7]("YDsbXADbAXDRWb",(0x27),3)) .. (kPx[7]("VtzYYWXGbzGYtD",(0x27),3)) .. (kPx[7]("VWWbGVRcbDqXqV",(0x27),3))),
+Image=((kPx[7]("AszzzstW",(0xb8),1))),
+ImageSize=(0x24c-0x224),
 })
-if(((812*4049+4)%77)==0x25)then end
+if kPx[6](kPx[10][6])~=539404022 then error(0x9627) end
 
-_d1ZM=loy:Section({Title=((NDD[7]("YtXsXftR",(0x66),1)) .. (NDD[7]("sYcbXVzD",(0x66),1)) .. (NDD[7]("WszqDYDD",(0x66),1)) .. (NDD[7]("sczeDYDD",(0x66),1))),Opened=(((0x1-0x1)==0x2))})
-if NDD[6](NDD[10][6])~=518886509 then error(0x7924) end
-
-_d1ZM:Paragraph({
-Title=((NDD[7]("XftVtAXt",(0x63),4)) .. (NDD[7]("zVXRtYDb",(0x63),4)) .. (NDD[7]("XXRfzRzb",(0x63),4)) .. (NDD[7]("RGRYzRzb",(0x63),4))),
-Desc=((NDD[7]("scYRWqsVscGVWqGAGX",(0xd9),5)) .. (NDD[7]("seefYfszfXssWWAWfX",(0xd9),5)) .. (NDD[7]("bssXqAqRWbAzfbWtGb",(0xd9),5)) .. (NDD[7]("qWscqseVWXAVfG",(0xd9),5))),
-Image=((NDD[7]("cGcGRRRW",(0x55),2))),
-ImageSize=(0x640-0x618),
+euu=UBTP:Section({Title=((kPx[7]("RYVtVfRD",(0x83),4)) .. (kPx[7]("WtRRVstW",(0x83),4)) .. (kPx[7]("ReAYWRWW",(0x83),4)) .. (kPx[7]("AcAsWRWe",(0x83),4))),Opened=((0x0==0x1))})
+euu:Paragraph({
+Title=((kPx[7]("qYRcRWDWAAWeWWAW",(0xed),6)) .. (kPx[7]("DDDVDbezeXVWRVWD",(0xed),6))),
+Desc=((kPx[7]("fGsGqecqXeDqYeDGeYscebDDbXWbGWtb",(0x20),2)) .. (kPx[7]("btcDqAsAGRqRDeYGVeXebeXbVVqeRDzY",(0x20),2)) .. (kPx[7]("sqqccfXAbYGbqDeqsDVqXbbfRGVqqYVc",(0x20),2)) .. (kPx[7]("qtqectsYDVGYXDetsDXzXYbfWWcXtWYf",(0x20),2))),
+Image=((kPx[7]("fDfGfsYf",(0xb),5))),
+ImageSize=(0x3*0xd+0x1),
 })
-D7jB=I0mT:Tab({
-Title=((NDD[7]("AcWYYXffWfeA",(0xcb),5))),
-Icon=((NDD[7]("sAfbfcWt",(0x16),1))),
+TEC5=UBTP:Section({Title=((kPx[7]("sfssbtXt",(0xb5),2)) .. (kPx[7]("DqbDqRVR",(0xb5),2)) .. (kPx[7]("XqDtDYqb",(0xb5),2)) .. (kPx[7]("XGDtDseA",(0xb5),2))),Opened=(((1+1)==0x1))})
+TEC5:Paragraph({
+Title=((kPx[7]("zzcqftftXzcq",(0xea),1)) .. (kPx[7]("WbbYYfbDXGXt",(0xea),1)) .. (kPx[7]("VWsYsDbA",(0xea),1))),
+Desc=((kPx[7]("XeVGDezRbVsXfXbeqXGzqsDVYbqsXRsXeqRYqttWGXfW",(0x17),2)) .. (kPx[7]("seYettYAGYfbeYAzVYWbeRqsYGebDWsqRfeWqtRVzbXs",(0x17),2)) .. (kPx[7]("WWYAbVtqsVbbceqADWGzDGDsYbDeetbVebRYqtzWRqXY",(0x17),2)) .. (kPx[7]("WAYAGDtXqRbecVqXqcGfRttDztfcefeAbAetRAqGebVz",(0x17),2)) .. (kPx[7]("bDbDtqGXbbcebtXsGfRttDztfcXRRzbWVWzVqqAcWe",(0x17),2))),
+Image=((kPx[7]("bAVzbtsW",(0x5f),3))),
+ImageSize=(0xfe-0xd6),
 })
-if(((671*603+1)%77)>=0x4d)then end
+if kPx[6](kPx[10][1])~=781179222 then error(0x3ed5) end
 
-_qYE=D7jB:Section({Title=((NDD[7]("RsbeXXDWzbcAADbtRWVDssDX",(0xc2),2))),Opened=((0x0==0x0))})
-if(((2111*273+2)%22)==0x1)then end
+_crfR=UBTP:Section({Title=((kPx[7]("cqfGfYcRbqGGGRqb",(0xe6),4)) .. (kPx[7]("czYqsWscbDbRbGbG",(0xe6),4))),Opened=((not(0x0==0x0)))})
+if kPx[6](kPx[10][2])~=2395263414 then error(0xcba2) end
 
-_qYE:Paragraph({
-Title=((NDD[7]("WWWDqfqVXbfesqztcGXDsesDYA",(0x69),3))),
-Desc=((NDD[7]("zGDzDVzWVtGtGG",(0xaf),6)) .. (NDD[7]("zcDcDWDWbVVtAX",(0xaf),6)) .. (NDD[7]("fbWGtfzWDbDebA",(0xaf),6)) .. (NDD[7]("zVDzDzDqbVDeAc",(0xaf),6)) .. (NDD[7]("DYbtbGVVVA",(0xaf),6))),
-Image=((NDD[7]("sDfGfcfV",(0xcc),2))),
-ImageSize=((40+0x1e2)-0x1e2),
+_crfR:Paragraph({
+Title=((kPx[7]("RqDDReVb",(0x80),1)) .. (kPx[7]("AVRsRbWY",(0x80),1)) .. (kPx[7]("VzAztWtY",(0x80),1)) .. (kPx[7]("AsAAtWtf",(0x80),1))),
+Desc=((kPx[7]("secAGYWWcAcstfstqzcDeXAfVX",(0x6e),2)) .. (kPx[7]("GGAAqtVDXtRcsGbYfcbbsDcXVe",(0x6e),2)) .. (kPx[7]("ttAAYzcqWbXsRADszqseqecqDt",(0x6e),2)) .. (kPx[7]("sRsYWcYcGzfReezGVeWRsb",(0x6e),2))),
+Image=((kPx[7]("AAszctWW",(0xff),3))),
+ImageSize=(0x13*0x2+0x2),
 })
-if NDD[6](NDD[10][1])~=3845042939 then error(0xa0f1) end
+nEFkk=UBTP:Section({Title=((kPx[7]("zzWDWYccbsGD",(0xfa),5)) .. (kPx[7]("WbVAAzsqbVsc",(0xfa),5)) .. (kPx[7]("VWRAVssb",(0xfa),5))),Opened=((0x0==0x1))})
+if kPx[6](kPx[10][3])~=1191412570 then error(0x933b) end
 
-_qYE:Paragraph({
-Title=((NDD[7]("YbqsGeWGeefVXVccYWcbtRqc",(0x31),2))),
-Desc=os.date(((NDD[7]("RcDRWtWDAqefqYWA",(0xdb),1)))),
-Image=((NDD[7]("fWftsAWcYzeGeXeX",(0x14),1))),
-ImageSize=(0x2ee-0x2d0),
+nEFkk:Paragraph({
+Title=((kPx[7]("VqtstczccfGzGccc",(0xaa),6)) .. (kPx[7]("zDzAADAtWVWctAGR",(0xaa),6))),
+Desc=((kPx[7]("zzRcAfeXWAttRzWGDezAVDDsWGbAXtYzXVqzeAtRRDARqztqztRVtDtbAWRXReGsVzAcRfYqbtYRbzGqYWqXWzAfDsWYAAfbfefVtbRqXqftsGssGqYGYVsfGzcteeWsAGqDqYcfcRtGVcVqcDXGbqYtXfYcssccYtRebYsfqVXtVzeDRYGqGRGDVtezRfVfAGeVAWWstccYcXfRGRGVffcqfRtRRWXeftqVbDGsftfqszYefDsssRsDRWtGDRzcRsRsWeszsYYYXzsRDDDzRbXWcbttDDAsADVWDcDftqVYDWzszctGGYXzffsRceYssfetzeteXVcDcezbetVGcAXfbGYRqWftsGfsffRcsYsDseRezDDRzfVtVYWVseXGYfstscbDGsYzXWcDzWDqWAzYVAVfRqGbYqGsAAfqbXbeGtGYYzXbctfzeWAfttVYeRVRczGGGAAqczqeqsGscRGWsWfGYcsbbsssXAVXesVRztRDDGcVqtbeYWbbczebVYRsVAeDWstzRWzDDezbesVqWWbfbGWbtGWs",(0xd3),1)) .. (kPx[7]("RXXzYWWbDqtDzsVVeXDYtYeYescRXDXztqtzeYDfXqYcYAeVWcAWVfWzezzDeeezzqzAzYtfGbYAfVsecDYeeYAfzVRDzVVRzGRYRbYczRzDzeYeqVfsszGAYcqXtcWXRfzWAGfccVYDYeWRbtbqYfsbssbqGcccqtGbtzDbzDWsXRfzfcYGWcRGbVfRsfXebWYVYGXefYWssRbAXcqGAYVVRWtReYbDfYbYbqGbcXYVeRVWVcbGDGAbtcVeRRDRGbGeGYAfeYReYzqDcDAGtVVVRtbfscRGWDzbAeeDeYWfVsbefVsGbsGAYGGYVYRcbebVDRzzzYAYDbeqteDVqAcAXXqstYDGDeDVXscDzcDYAXtAXAfbfRfDtYDssffcszXXGDGzcYXYGfYteDADWVqVXYcffctcDsRtcDbfqRGcqGGGsecDfbqAWXAsqYXAcecVzseXeGcYscqAYDsffzbAGzGbqsWAztbeqAqWcYzcVDRXWDqGqqffXbqYbqctcsVeRzbWsYRYzbWsAXeseftARYXzfqsfbDGz",(0xd3),1)) .. (kPx[7]("GYGcqezDWYRYzDWsfzcfYRYDWzqbXfYYszXRbDfWGbRbRVbGstRbAVtXAtesDsYXzYAszAYqbtcWbWfccfRYsbseDWtVWDAYRYRbtDVAqRAbAztGWtbXGDYtXAcftfDGWYWDVRRWDcttDfVbzzAstRtDGWcRcbXGfWfXeDzstsVGtYesczGbGRGDcWXWXWGYcYffsDGAcqsbscsGXtGAbAbcssGAYDAVzXfAseXRbbGWYDVDRtbzsbDtAVWbAqDVRVttDGqcfqqqbAGVcXfYXYcYcseRtDtzXYXRcYffbcqVqqDsztesRXRAAGAVVbRqbebVDRttzzAfebDAtDDfszcAqzqbWVDbsGGffqqetsWebAqtqccGzYeeVqWqszsGYfqcsGbeYXcqXzceteDXtcttVtDsDeGfYYGsAAfbbqsbGWfDftXXGcGtetAsteXffGcsfAtXRDXWctXGbWGsYAGfsWfGYRsfbcssXAVDDRDszAVsDtcqbAsGYWXXfeszGDfVqRWqAVRYzsARfRcbYRYDWzqbbYYcXXsW",(0xd3),1))),
+Image=((kPx[7]("WRceftYY",(0xed),1))),
+ImageSize=(0x17*0x1+0x11),
 })
-_qYE:Button({
-Title=((NDD[7]("WWGXfeYsszGeYXGWAzeAGDst",(0x62),5))),
-Desc=((NDD[7]("YYVWGWqV",(0xf5),6)) .. (NDD[7]("beWDseAs",(0xf5),6)) .. (NDD[7]("GXVGWqfc",(0xf5),6)) .. (NDD[7]("YWszsWqs",(0xf5),6)) .. (NDD[7]("fAGe",(0xf5),6))),
+if(((160*2532+3)%87)==0x52)then end
+
+_HhBn=UBTP:Section({Title=((kPx[7]("VGDWDcRY",(0xcb),5)) .. (kPx[7]("zWRGDAtb",(0xcb),5)) .. (kPx[7]("RDAVzqWb",(0xcb),5)) .. (kPx[7]("zfARzqWb",(0xcb),5))),Opened=((not(0x0==0x0)))})
+if kPx[6](kPx[10][4])~=1624772393 then error(0xeb3d) end
+
+_HhBn:Paragraph({
+Title=((kPx[7]("zVWqWeWR",(0xf7),5)) .. (kPx[7]("VqAVWbVA",(0xf7),5)) .. (kPx[7]("AfRGVWRA",(0xf7),5)) .. (kPx[7]("VDRYVWRz",(0xf7),5))),
+Desc=((kPx[7]("DYzDeRVDRecf",(0x62),4)) .. (kPx[7]("GfbbfYqcqzAX",(0x62),4)) .. (kPx[7]("DYzDeRcDXAbR",(0x62),4)) .. (kPx[7]("febGqWfXbGXf",(0x62),4)) .. (kPx[7]("tXYqYVfsbcsG",(0x62),4))),
+Image=((kPx[7]("qzesDzRq",(0x70),1))),
+ImageSize=(0x382-0x35a),
+})
+if kPx[6](kPx[10][5])~=1208147624 then error(0x5cf8) end
+
+fNkU=UBTP:Section({Title=((kPx[7]("qDVDqeqAXDeD",(0x9c),2)) .. (kPx[7]("DceVeWXfRAXt",(0x9c),2)) .. (kPx[7]("etVDVAVq",(0x9c),2))),Opened=((0x0==0x1))})
+if(((2196*1777+3)%78)==0x3f)then end
+
+fNkU:Paragraph({
+Title=((kPx[7]("ecbYqqVqqXXRXqeq",(0x8e),2)) .. (kPx[7]("DceVetVDVAVqRVez",(0x8e),2))),
+Desc=((kPx[7]("cGebfDbXXADbVRXcAW",(0x27),3)) .. (kPx[7]("cfzsYDDsszRbtVtGfW",(0x27),3)) .. (kPx[7]("qGccDWqqYVzczDbXbG",(0x27),3)) .. (kPx[7]("XWbqsVDfWDqXGV",(0x27),3))),
+Image=((kPx[7]("WVWfcVcq",(0xfc),5))),
+ImageSize=((40+0x72)-0x72),
+})
+_OPfo=_UOv4i:Tab({
+Title=((kPx[7]("DsWzWXVtRADf",(0xa),1))),
+Icon=((kPx[7]("cDcfGqYq",(0x8c),5))),
+})
+FXOof=_OPfo:Section({Title=((kPx[7]("bDDAGtXRbsYqeYXWbRDYzDqt",(0x2c),2))),Opened=((1<2))})
+if kPx[6](kPx[10][6])~=539404022 then error(0x3e40) end
+
+FXOof:Paragraph({
+Title=((kPx[7]("zDAVzsGszqAGXczsRVeVzttsVW",(0xed),2))),
+Desc=((kPx[7]("RYzezfztADAAWVtsWcAcWD",(0x47),2)) .. (kPx[7]("ResqYYccWtWqtAtstRtRtf",(0x47),2)) .. (kPx[7]("RRRXzWzfAtAcAsWstVtcce",(0x47),2))),
+Image=((kPx[7]("qffbbDGz",(0xc),3))),
+ImageSize=(0x19*0x1+0xf),
+})
+if kPx[6](kPx[10][1])~=781179222 then error(0x3971) end
+
+FXOof:Paragraph({
+Title=((kPx[7]("DbWWAbVzRbVGtseGRWcGXeqb",(0xa),1))),
+Desc=os.date(((kPx[7]("DDzWzADsAYAGRAtD",(0x63),2)))),
+Image=((kPx[7]("sfsXscbAbeqDqfbs",(0x27),4))),
+ImageSize=(0x10*0x1+0xe),
+})
+if(((1907*3187+6)%19)==0x2)then end
+
+FXOof:Button({
+Title=((kPx[7]("ARfVRRtYWfzWtqYRAbYsGstV",(0xa1),2))),
+Desc=((kPx[7]("qYGXfAqDfGzcectezW",(0x77),5)) .. (kPx[7]("qYfVGVqbYWzYeGWzzc",(0x77),5))),
 Callback=function()
-setclipboard(((NDD[7]("bDbtVqVcVWVDVstYtetX",(0x54),5))))
-_wYe5A:Notify({
-Title=((NDD[7]("zAVfADDVGWfGbbYAGe",(0x29),4))),
-Content=((NDD[7]("GGWeAAze",(0xce),3)) .. (NDD[7]("tYbfXAYG",(0xce),3)) .. (NDD[7]("YzAbVtGA",(0xce),3)) .. (NDD[7]("zzGbRtsc",(0xce),3)) .. (NDD[7]("XbDttc",(0xce),3))),
-Icon=((NDD[7]("WWqWeDtA",(0x8d),2))),
-Duration=(0x2*0x1+0x1),
+setclipboard(((kPx[7]("fGYYRzDADWbtcDfeeVcR",(0x7f),3))))
+t5FYj:Notify({
+Title=((kPx[7]("ctbfbqfssVqqfAbAqs",(0x45),5))),
+Content=((kPx[7]("sWcAeVDqDs",(0x8d),3)) .. (kPx[7]("VbWVcReYDc",(0x8d),3)) .. (kPx[7]("RbcfsYqWWe",(0x8d),3)) .. (kPx[7]("zfWYbWXe",(0x8d),3))),
+Icon=((kPx[7]("eteqeqeV",(0xc4),5))),
+Duration=(0x2a-0x27),
 })
 end,
 })
-_qYE:Button({
-Title=((NDD[7]("zAsqDeVeYG",(0x13),6)) .. (NDD[7]("sAbDAefeGs",(0x13),6)) .. (NDD[7]("sDXscRbtbz",(0x13),6)) .. (NDD[7]("GcVR",(0x13),6))),
-Desc=((NDD[7]("tXzVbRXt",(0xe2),4)) .. (NDD[7]("DqRDtfbW",(0xe2),4)) .. (NDD[7]("RbtbbVzf",(0xe2),4)) .. (NDD[7]("eqRVRYte",(0xe2),4)) .. (NDD[7]("zGcY",(0xe2),4))),
+FXOof:Button({
+Title=((kPx[7]("WVbqqDfA",(0x6b),1)) .. (kPx[7]("DXssfcbb",(0x6b),1)) .. (kPx[7]("eYcVqbqA",(0x6b),1)) .. (kPx[7]("bWVYffqX",(0x6b),1)) .. (kPx[7]("RD",(0x6b),1))),
+Desc=((kPx[7]("sXfRGcszcWGb",(0x69),5)) .. (kPx[7]("sXGXczszctYe",(0x69),5)) .. (kPx[7]("sVcRcDstfRGz",(0x69),5))),
 Callback=function()
-setclipboard(((NDD[7]("zWzczezYzRDqDYDtDXDR",(0x3f),5))))
-_wYe5A:Notify({
-Title=((NDD[7]("GWYcYtAsYAqzARqfWb",(0x42),5))),
-Content=((NDD[7]("AGeqRfReftbWGVYV",(0x14),6)) .. (NDD[7]("WfqbqGDGAzYtGXVc",(0x14),6)) .. (NDD[7]("WWqWeAeAtctfXY",(0x14),6))),
-Icon=((NDD[7]("RzRWcVDq",(0x97),3))),
-Duration=(0x155-0x152),
+setclipboard(((kPx[7]("cWXAqzWYzGAcGfAXfqRb",(0xf1),3))))
+t5FYj:Notify({
+Title=((kPx[7]("GbfscsszYDfGeXWAAW",(0xaa),1))),
+Content=((kPx[7]("DRWtAeVfRRVRsfWc",(0xb),1)) .. (kPx[7]("WfWbVVtsVccAGDYY",(0xb),1)) .. (kPx[7]("bqqYXsXDfGceGc",(0xb),1))),
+Icon=((kPx[7]("VtAfAGWz",(0xae),1))),
+Duration=((3+0x1de)-0x1de),
 })
 end,
 })
-if(((880*1656+4)%89)>=0x59)then end
+if kPx[6](kPx[10][2])~=2395263414 then error(0xf52c) end
 
-_qYE:Keybind({
-Title=((NDD[7]("WfzAXqtbbc",(0x7c),6)) .. (NDD[7]("RYqtcDDVtY",(0x7c),6)) .. (NDD[7]("qqtsDtcDtt",(0x7c),6)) .. (NDD[7]("tYtXbt",(0x7c),6))),
-Desc=((NDD[7]("DbbAGGGRAYsbGsAbAsGW",(0xfc),5))),
-Value=((NDD[7]("YXqeXqtzcftXcWDXzWbs",(0x5f),1))),
-Callback=function(_YZb)
-I0mT:Toggle()
+FXOof:Keybind({
+Title=((kPx[7]("VqDzqszf",(0x96),6)) .. (kPx[7]("DVRzqcqA",(0x96),6)) .. (kPx[7]("XcbzRbqe",(0x96),6)) .. (kPx[7]("VYqWDVzf",(0x96),6)) .. (kPx[7]("XYXD",(0x96),6))),
+Desc=((kPx[7]("tXWbtztftectftfYcRfG",(0xcd),4))),
+Value=((kPx[7]("XVXGqeeeefDsRGVsAqAX",(0x52),1))),
+Callback=function(wgun)
+_UOv4i:Toggle()
 end,
 })
-v0JhK=I0mT:Tab({
-Title=((NDD[7]("YYbXRXYGWebD",(0xe4),3))),
-Icon=((NDD[7]("WzWtqVec",(0x7a),6))),
+if(((636*1426+5)%20)==0x8)then end
+
+_ci7=_UOv4i:Tab({
+Title=((kPx[7]("VGVYWYRfVWff",(0x56),6))),
+Icon=((kPx[7]("bGbeXDXG",(0x43),1))),
 })
-gti=game:GetService(((NDD[7]("YtqeXVXtRGRWRX",(0x62),1))))
-if NDD[6](NDD[10][2])~=1980653244 then error(0xd19d) end
+if(((3085*401+6)%73)>=0x49)then end
 
-_Aw8=game:GetService(((NDD[7]("WDWYqftXtbtceGXWcWXR",(0x36),6))))
-Nbc=gti.LocalPlayer
-if NDD[6](NDD[10][3])~=452822159 then error(0x632b) end
+tVN=game:GetService(((kPx[7]("GDfXYtYDbcbbbe",(0x2),1))))
+giv=game:GetService(((kPx[7]("GWffczYzGtcXGDYVYbsD",(0xf4),4))))
+if kPx[6](kPx[10][3])~=1191412570 then error(0xce2a) end
 
-C3W=((2+0x1c4)-0x1c4)
-Aemn=nil
-kmt2=nil
-VRu1=nil
-if(((3277*3088+4)%93)==0x4b)then end
+_tMVQu=tVN.LocalPlayer
+if kPx[6](kPx[10][4])~=1624772393 then error(0xfd2d) end
 
-CMOet=(0x18d-0x18d)
-v0JhK:Toggle({
-Title=((NDD[7]("bzGRGAVtWRfAAtWzqDAWfWWR",(0x44),4))),
+JaO=(0x2*0x1+0x0)
+_tXeV=nil
+_xzv0j=nil
+if kPx[6](kPx[10][5])~=1208147624 then error(0x7c15) end
+
+Vicy=nil
+_R8FF=(0x2d4-0x2d4)
+_ci7:Toggle({
+Title=((kPx[7]("zWVAVWtqeXRGtWeGDeWXRcVb",(0x2d),5))),
 Desc="",
-Value=((2<1)),
-Callback=function(mZ1mr)
-if mZ1mr then
-local _Byco=Nbc.Character
-if not _Byco then return end
-local Hhq=_Byco:FindFirstChild(((NDD[7]("zRAfGYAD",(0xe7),1)) .. (NDD[7]("bDGXGAAt",(0xe7),1)) .. (NDD[7]("DGGXGqGt",(0xe7),1)) .. (NDD[7]("DfGeARGt",(0xe7),1))))
-local _Tw45=_Byco:FindFirstChild(((NDD[7]("bbVzARAfAVGYsWAG",(0xb6),6))))
-if not Hhq or not _Tw45 then return end
-_Tw45.AutoRotate=(((1+1)==0x1))
-kmt2=_Tw45
-VRu1=Hhq
-CMOet=(0x0-0x0)
-if Aemn then
-Aemn:Disconnect()
-Aemn=nil
+Value=(((1+1)==0x1)),
+Callback=function(G0plF)
+if G0plF then
+local Lry=_tMVQu.Character
+if not Lry then return end
+local ANK=Lry:FindFirstChild(((kPx[7]("fGsGbebf",(0x1d),5)) .. (kPx[7]("GsbDbAbb",(0x1d),5)) .. (kPx[7]("cDbDbRsb",(0x1d),5)) .. (kPx[7]("cVbqsqsb",(0x1d),5))))
+local _V9VVD=Lry:FindFirstChild(((kPx[7]("sssqsXbtqYqWqAec",(0x97),2))))
+if not ANK or not _V9VVD then return end
+_V9VVD.AutoRotate=(((0x1-0x1)==0x2))
+_xzv0j=_V9VVD
+Vicy=ANK
+_R8FF=(0x23d-0x23d)
+if _tXeV then
+_tXeV:Disconnect()
+_tXeV=nil
 end
-Aemn=_Aw8.Heartbeat:Connect(function(biI)
-if not VRu1 or not VRu1.Parent then
-Aemn:Disconnect()
-Aemn=nil
+_tXeV=giv.Heartbeat:Connect(function(AJ75T)
+if not Vicy or not Vicy.Parent then
+_tXeV:Disconnect()
+_tXeV=nil
 return
 end
-CMOet=(NDD[9])({16,1,16,2,16,3,14,8},{},CMOet,C3W,biI)
-VRu1.CFrame=CFrame.new(VRu1.Position)*CFrame.Angles((0x172-0x172),CMOet,(0x218-0x218))
+_R8FF=(kPx[9])({5,1,5,2,5,3,7,4},{},_R8FF,JaO,AJ75T)
+Vicy.CFrame=CFrame.new(Vicy.Position)*CFrame.Angles(((0+0x2aa)-0x2aa),_R8FF,(0x35b-0x35b))
 end)
 else
-if Aemn then
-Aemn:Disconnect()
-Aemn=nil
+if _tXeV then
+_tXeV:Disconnect()
+_tXeV=nil
 end
-if kmt2 then
-kmt2.AutoRotate=((not(0x1==0x0)))
-kmt2=nil
+if _xzv0j then
+_xzv0j.AutoRotate=((0x0==0x0))
+_xzv0j=nil
 end
-VRu1=nil
+Vicy=nil
 end
 end
 })
-if NDD[6](NDD[10][4])~=3144078948 then error(0x6e02) end
+if kPx[6](kPx[10][6])~=539404022 then error(0xebf0) end
 
-v0JhK:Slider({
-Title=((NDD[7]("YcWeXRWbYtRceqXAzYeAtWbD",(0x78),6))),
+_ci7:Slider({
+Title=((kPx[7]("ztWzcfAYzAYtfRcbbetbcVqG",(0xf3),6))),
 Desc="",
 Value={
-Min=(0x0-0x0),
-Max=(0x17*0x2+0x36),
-Default=(0x2*0x1+0x0),
-Step=(0.1+0x1-0x1),
+Min=(0x110-0x110),
+Max=(0xc*0x8+0x4),
+Default=(0x1ff-0x1fd),
+Step=(0.1+0x0),
 },
-Callback=function(bKLfg)
-C3W=bKLfg
+Callback=function(dcsRf)
+JaO=dcsRf
 end
 })
-_eJR={}
-if NDD[6](NDD[10][5])~=1664669895 then error(0x1ce5) end
-
-CaO=nil
-_cYg7=((not(0x0==0x0)))
-v0JhK:Toggle({
-Title=((NDD[7]("qfWbRsetcXDztfcGVczsRAAe",(0x51),6))),
-Desc="",
-Value=(((0x1-0x1)==0x2)),
-Callback=function(_ERlrV)
-if _ERlrV then
-if _cYg7 then return end
-_cYg7=((not(0x1==0x0)))
-for znl09,N1X in ipairs(workspace:GetDescendants())do
-if N1X:IsA(((NDD[7]("RbRfzXzYDAReVXVDVRAtADGWGWsGGt",(0xb7),6))))and not _eJR[N1X]then
-_eJR[N1X]=N1X.HoldDuration
-N1X.HoldDuration=(0x0-0x0)
-end
-end
-CaO=workspace.DescendantAdded:Connect(function(_IacW)
-if _cYg7 and _IacW:IsA(((NDD[7]("bsVDVeAzAAfXAeGfsWftfffRYRYVet",(0xb8),2))))and not _eJR[_IacW]then
-_eJR[_IacW]=_IacW.HoldDuration
-_IacW.HoldDuration=(0x151-0x151)
-end
-end)
-else
-if not _cYg7 then return end
-_cYg7=((2<1))
-for gQaYf,_LWB6d in pairs(_eJR)do
-if gQaYf and gQaYf.Parent then
-gQaYf.HoldDuration=_LWB6d
-end
-end
-for giU in pairs(_eJR)do
-_eJR[giU]=nil
-end
-if CaO then
-CaO:Disconnect()
-CaO=nil
-end
-end
-end
-})
-if NDD[6](NDD[10][6])~=518886509 then error(0xd48e) end
-
-v0JhK:Button({
-Title=((NDD[7]("WXtWGfescfGXDfGqtfbXGRDDYD",(0xfe),3))),
-Desc="",
-Icon=((NDD[7]("teVtbcWDYV",(0xee),3)) .. (NDD[7]("feWXYRczYR",(0xee),3)) .. (NDD[7]("beGDXcVDDb",(0xee),3)) .. (NDD[7]("eXtRfDWV",(0xee),3))),
-Callback=function()
-local kvx=game.Players.LocalPlayer.PlayerGui:FindFirstChild(((NDD[7]("cfceRtzD",(0x1f),6))))
-if kvx then kvx:Destroy()end
-local _Dt2ST=Instance.new(((NDD[7]("DVbcAYGqGWGffDGsAD",(0xfc),5))))
-local CibDz=(0x11-0x10)
-local _ANn=((not(0x0==0x0)))
-local zTXB=(((1+1)==0x1))
-local _tyWBO=Instance.new(((NDD[7]("zeGXbRAzfD",(0x2e),3))))
-local jnwwH=Instance.new(((NDD[7]("VYztDsbfDqbYbcbVVebR",(0xea),5))))
-local _bzq4l=Instance.new(((NDD[7]("fcfYYsWRWWfRqqefeXqG",(0x62),6))))
-local fwsi=Instance.new(((NDD[7]("fecbtteGbcAAbzXWzVYW",(0x77),3))))
-local _J4Syp=Instance.new(((NDD[7]("sssYfcfssqWeqYqcWs",(0x71),6))))
-local LxjL=Instance.new(((NDD[7]("WGYWfeYAeeWXWVWYqbqY",(0x29),4))))
-local _TdNx=Instance.new(((NDD[7]("YcWtWsqceqWWqtesXc",(0x92),2))))
-local _QyOFZ=Instance.new(((NDD[7]("bqVAAbAeGGbessfVsWsD",(0xa6),6))))
-local _gqsXK=Instance.new(((NDD[7]("YtYbYAYeWDteqzqVtXXG",(0x8b),2))))
-local _XvY=Instance.new(((NDD[7]("eAesqseXRsXqcscDcfDG",(0x46),1))))
-local eeCm=Instance.new(((NDD[7]("qGWXVAXtRAsRWARtGGsc",(0x18),3))))
-_Dt2ST.Name=((NDD[7]("bVbbbWbe",(0xf9),5)))
-_Dt2ST.Parent=game.Players.LocalPlayer:WaitForChild(((NDD[7]("ftfXffsqfXsRAGfqsX",(0x8e),5))))
-_Dt2ST.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
-_Dt2ST.ResetOnSpawn=(((1+1)==0x1))
-_tyWBO.Parent=_Dt2ST
-_tyWBO.BackgroundColor3=Color3.fromRGB((0xcbc-0xc19),(0x11*0xf+0x0),(0x224-0x19b))
-_tyWBO.BorderColor3=Color3.fromRGB((0x311-0x2aa),((221+0x376)-0x376),(0x18*0x2+0xa5))
-_tyWBO.Position=UDim2.new((0.100320168+0x0),(0x19e-0x19e),(0.379746825+0x1-0x1),(0x1cb-0x1cb))
-_tyWBO.Size=UDim2.new((0x354-0x354),(0x3c7-0x309),(0x1c0-0x1c0),(0x334-0x2fb))
-jnwwH.Name=((NDD[7]("sWsD",(0x12),5)))
-jnwwH.Parent=_tyWBO
-jnwwH.BackgroundColor3=Color3.fromRGB((0x3ac-0x35d),(0x241-0x142),(0x298-0x200))
-jnwwH.Size=UDim2.new(((0+0x179)-0x179),(0x528-0x4fc),(0x0-0x0),(0x5*0x2+0x12))
-jnwwH.Font=Enum.Font.SourceSans
-jnwwH.Text=((NDD[7]("YXXtAR",(0x32),3)))
-jnwwH.TextColor3=Color3.fromRGB((0x212-0x212),((0+0x2d9)-0x2d9),(0x238-0x238))
-jnwwH.TextSize=(14.0*1.0)
-_bzq4l.Name=((NDD[7]("tWXectXq",(0x3d),6)))
-_bzq4l.Parent=_tyWBO
-_bzq4l.BackgroundColor3=Color3.fromRGB((0x1784-0x16ad),(0x3a*0x2+0x8b),((121+0x44)-0x44))
-_bzq4l.Position=UDim2.new((0x310-0x310),(0x150-0x150),(0.491228074+0x0),(0x158-0x158))
-_bzq4l.Size=UDim2.new((0x211-0x211),(0x22e-0x202),((0+0x167)-0x167),(0x5*0x2+0x12))
-_bzq4l.Font=Enum.Font.SourceSans
-_bzq4l.Text=((NDD[7]("ebtcAs",(0x3b),3)))
-_bzq4l.TextColor3=Color3.fromRGB((0x88-0x88),((0+0x234)-0x234),(0xc5-0xc5))
-_bzq4l.TextSize=(14.0+0x0)
-fwsi.Name=((NDD[7]("WDVtfeWs",(0xd3),3)))
-fwsi.Parent=_tyWBO
-fwsi.BackgroundColor3=Color3.fromRGB(((255+0x1f0)-0x1f0),(0x1566-0x146d),((74+0xfc)-0xfc))
-fwsi.Position=UDim2.new((0.702823281+0x0),(0x29e-0x29e),(0.491228074+0x1-0x1),(0x0-0x0))
-fwsi.Size=UDim2.new((0x1b8-0x1b8),(0x4*0xe+0x0),(0x60-0x60),(0xe8-0xcc))
-fwsi.Font=Enum.Font.SourceSans
-fwsi.Text=((NDD[7]("YDAsfAYfAXGX",(0xe8),5)))
-fwsi.TextColor3=Color3.fromRGB((0x2b1-0x2b1),(0x150-0x150),(0x0-0x0))
-fwsi.TextSize=(14.0*1.0)
-_J4Syp.Parent=_tyWBO
-_J4Syp.BackgroundColor3=Color3.fromRGB((0x30a-0x218),(0x9*0x2+0x2a),(0x4*0x2+0xf7))
-_J4Syp.Position=UDim2.new((0.469327301*1.0),(0x3f-0x3f),(0x1e2-0x1e2),(0x31e-0x31e))
-_J4Syp.Size=UDim2.new((0xe8-0xe8),(0x4*0x19+0x0),(0x9e-0x9e),(0x7*0x2+0xe))
-_J4Syp.Font=Enum.Font.SourceSans
-_J4Syp.Text=((NDD[7]("ztbYbebDctszGeXqDVbetbzsbz",(0xf8),5)))
-_J4Syp.TextColor3=Color3.fromRGB((0x0-0x0),((0+0x96)-0x96),(0xf7-0xf7))
-_J4Syp.TextScaled=((1<2))
-_J4Syp.TextSize=(14.0+0x1-0x1)
-_J4Syp.TextWrapped=((1<2))
-LxjL.Name=((NDD[7]("DsbDbDVc",(0xf5),6)))
-LxjL.Parent=_tyWBO
-LxjL.BackgroundColor3=Color3.fromRGB((0x37*0x2+0x17),(0x1b*0x5+0xa),(0x1fe-0xff))
-LxjL.Position=UDim2.new((0.231578946+0x0),((0+0x1b1)-0x1b1),(0x16e-0x16e),((0+0x17c)-0x17c))
-LxjL.Size=UDim2.new(((0+0x351)-0x351),(0x9*0x5+0x0),(0x130-0x130),(0x1c*0x1+0x0))
-LxjL.Font=Enum.Font.SourceSans
-LxjL.Text=((NDD[7]("DX",(0x1c),3)))
-LxjL.TextColor3=Color3.fromRGB((0x319-0x319),(0x2c7-0x2c7),(0x2b4-0x2b4))
-LxjL.TextScaled=(((0x1+0x0)==0x1))
-LxjL.TextSize=(14.0*1.0)
-LxjL.TextWrapped=((0x0==0x0))
-_TdNx.Name=((NDD[7]("RbzAzqVfVD",(0xad),1)))
-_TdNx.Parent=_tyWBO
-_TdNx.BackgroundColor3=Color3.fromRGB((0x5fa-0x4fb),(0x159-0x104),(0x155-0x155))
-_TdNx.Position=UDim2.new((0.468421042*1.0),(0x2f1-0x2f1),(0.491228074+0x1-0x1),(0x2d3-0x2d3))
-_TdNx.Size=UDim2.new((0x17a-0x17a),(0x2de-0x2b2),(0x0-0x0),(0xf*0x1+0xd))
-_TdNx.Font=Enum.Font.SourceSans
-_TdNx.Text=((NDD[7]("XV",(0xb0),2)))
-_TdNx.TextColor3=Color3.fromRGB(((0+0x12)-0x12),(0x9-0x9),(0x0-0x0))
-_TdNx.TextScaled=(((2-1)==0x1))
-_TdNx.TextSize=(14.0*1.0)
-_TdNx.TextWrapped=((0x0==0x0))
-_QyOFZ.Name=((NDD[7]("bYbsVbVG",(0x12),2)))
-_QyOFZ.Parent=_tyWBO
-_QyOFZ.BackgroundColor3=Color3.fromRGB((0x10*0x7+0xb),((255+0x20f)-0x20f),((247+0x2a2)-0x2a2))
-_QyOFZ.Position=UDim2.new((0.231578946+0x0),((0+0x343)-0x343),(0.491228074+0x1-0x1),(0x276-0x276))
-_QyOFZ.Size=UDim2.new(((0+0x251)-0x251),((45+0x373)-0x373),(0x203-0x203),(0x14*0x1+0x9))
-_QyOFZ.Font=Enum.Font.SourceSans
-_QyOFZ.Text=((NDD[7]("ee",(0xd2),3)))
-_QyOFZ.TextColor3=Color3.fromRGB(((0+0x2fb)-0x2fb),(0x47-0x47),(0x0-0x0))
-_QyOFZ.TextScaled=((0x0==0x0))
-_QyOFZ.TextSize=(14.0+0x1-0x1)
-_QyOFZ.TextWrapped=((0x0==0x0))
-_gqsXK.Name=((NDD[7]("zGzAcGeGsf",(0x60),3)))
-_gqsXK.Parent=_tyWBO
-_gqsXK.BackgroundColor3=Color3.fromRGB((0x1ce-0xed),(0x2*0x2+0x15),(0x327-0x327))
-_gqsXK.Font=Enum.Font.SourceSans
-_gqsXK.Size=UDim2.new(((0+0xf7)-0xf7),((45+0x379)-0x379),((0+0x94)-0x94),(0x4*0x2+0x14))
-_gqsXK.Text=((NDD[7]("GteDYYGfecqX",(0x71),4)))
-_gqsXK.TextSize=((30+0x18)-0x18)
-_gqsXK.Position=UDim2.new((0x0-0x0),(0x339-0x339),-(0xd-0xc),((27+0xe9)-0xe9))
-_XvY.Name=((NDD[7]("zXfRAVWAGWqqGRWz",(0xfd),3)))
-_XvY.Parent=_tyWBO
-_XvY.BackgroundColor3=Color3.fromRGB((0xe6-0x26),(0x14*0x7+0xa),(0x11*0xd+0x9))
-_XvY.Font=Enum.Font.SourceSans
-_XvY.Size=UDim2.new((0x0-0x0),(0x15*0x2+0x3),(0x0-0x0),(0xde-0xc2))
-_XvY.Text=((NDD[7]("XqVtzWRADzRG",(0xfb),1)))
-_XvY.TextSize=(0x4*0xa+0x0)
-_XvY.Position=UDim2.new((0xef-0xef),((44+0xca)-0xca),-(0x33-0x32),(0x225-0x20a))
-eeCm.Name=((NDD[7]("XGqWWeeVestDtVXRXb",(0x75),2)))
-eeCm.Parent=_tyWBO
-eeCm.BackgroundColor3=Color3.fromRGB((0x8*0x2+0xb0),(0x99-0x3),(0x208-0x122))
-eeCm.Font=Enum.Font.SourceSans
-eeCm.Size=UDim2.new((0x37f-0x37f),(0x216-0x1e9),(0x0-0x0),(0x9*0x2+0xa))
-eeCm.Text=((NDD[7]("cV",(0xf8),5)))
-eeCm.TextSize=((40+0xfe)-0xfe)
-eeCm.Position=UDim2.new((0x0-0x0),(0x11*0x2+0xa),-(0x1fd-0x1fc),((57+0x2c6)-0x2c6))
-eeCm.Visible=(((0x1-0x1)==0x2))
-CibDz=(0x1a-0x19)
-local _cSxW=game:GetService(((NDD[7]("fAYtWzYVqbqctD",(0xa3),2)))).LocalPlayer
-local _G0HLq=game.Players.LocalPlayer.Character
-local seBEQ=_G0HLq and _G0HLq:FindFirstChildWhichIsA(((NDD[7]("ebYqWfqYqzqAeReW",(0x3a),4))))
-_ANn=((2<1))
-game:GetService(((NDD[7]("zYRtzARYReDRzfVfDcbR",(0x9b),4)))):SetCore(((NDD[7]("WftRezeXtXXs",(0x8b),2)) .. (NDD[7]("qGqqqeeGeWeG",(0x8b),2)) .. (NDD[7]("qseteWeG",(0x8b),2))),{
-Title=((NDD[7]("tDDWzeWcAefXeefbGeVXtVDWzX",(0x7a),3))),
-Text=((NDD[7]("GVeYsYVDsRGWqzzRcs",(0xbb),3)) .. (NDD[7]("eGcDAztftqWVzzYtRs",(0xbb),3)) .. (NDD[7]("qccDcsAVWbesezXVXc",(0xbb),3)) .. (NDD[7]("GzfqXfGcVcXAztsRze",(0xbb),3))),
-Icon=((NDD[7]("cXWccGVfXYbeYtscqDzb",(0x9e),3)) .. (NDD[7]("ADzbRAfGGAfeAtfcAzGR",(0x9e),3)) .. (NDD[7]("YttctYfqXARsYXfRsXcb",(0x9e),3)) .. (NDD[7]("AtbcWYWscGssGzRbqtqc",(0x9e),3)) .. (NDD[7]("sqXAesDzsRsXbc",(0x9e),3))),
-Duration=(0x2*0x2+0x1)
-})
-_tyWBO.Active=((not(0x1==0x0)))
-_tyWBO.Draggable=(((0x1+0x0)==0x1))
-fwsi.MouseButton1Down:connect(function()
-if _ANn==(((2-1)==0x1))then
-_ANn=(((1+1)==0x1))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing,(((2-1)==0x1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown,(((0x1+0x0)==0x1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying,((1<2)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall,((0x0==0x0)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp,((0x0==0x0)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping,(((2-1)==0x1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed,(((2-1)==0x1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics,((not(0x1==0x0))))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding,(((2-1)==0x1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,((0x0==0x0)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Running,((1<2)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics,((1<2)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated,(((2-1)==0x1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics,(((0x1+0x0)==0x1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming,((not(0x1==0x0))))
-_cSxW.Character.Humanoid:ChangeState(Enum.HumanoidStateType.RunningNoPhysics)
-else
-_ANn=(((0x1+0x0)==0x1))
-for v8r=(0x2cb-0x2ca),CibDz do
-spawn(function()
-local _HUH=game:GetService(((NDD[7]("qXqsqfqDettzXWtGtGRR",(0x73),2)))).Heartbeat
-zTXB=((not(0x1==0x0)))
-local _rcK6=game.Players.LocalPlayer.Character
-local cDG=_rcK6 and _rcK6:FindFirstChildWhichIsA(((NDD[7]("eWWWebqeqeXftqRq",(0x3d),1))))
-while zTXB and _HUH:Wait()and _rcK6 and cDG and cDG.Parent do
-if cDG.MoveDirection.Magnitude>((0+0x10)-0x10)then
-_rcK6:TranslateBy(cDG.MoveDirection)
-end
-end
-end)
-end
-game.Players.LocalPlayer.Character.Animate.Disabled=(((2-1)==0x1))
-local _QGZL=game.Players.LocalPlayer.Character
-local _mRw8=_QGZL:FindFirstChildOfClass(((NDD[7]("RbtqXfcYczcARRRW",(0x7a),4))))or _QGZL:FindFirstChildOfClass(((NDD[7]("DGbqVRAXDW",(0xdb),6)) .. (NDD[7]("RfbeVGVYGt",(0xdb),6)) .. (NDD[7]("bVVRVqAXAf",(0xdb),6)) .. (NDD[7]("VRbeVeAA",(0xdb),6))))
-for zKqq,V5B in next,_mRw8:GetPlayingAnimationTracks()do
-V5B:AdjustSpeed((0x26e-0x26e))
-end
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing,((not(0x0==0x0))))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown,((not(0x0==0x0))))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying,((2<1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall,(((0x1-0x1)==0x2)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp,((not(0x0==0x0))))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping,((0x0==0x1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed,((0x0==0x1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics,(((1+1)==0x1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding,((2<1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,((0x0==0x1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Running,(((0x1-0x1)==0x2)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics,((not(0x0==0x0))))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated,(((1+1)==0x1)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics,(((0x1-0x1)==0x2)))
-_cSxW.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming,((0x0==0x1)))
-_cSxW.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Swimming)
-end
-if game:GetService(((NDD[7]("AssXsXYsYRqfee",(0x18),1)))).LocalPlayer.Character:FindFirstChildOfClass(((NDD[7]("sqAbGRszGYstsffD",(0xf2),4)))).RigType==Enum.HumanoidRigType.R6 then
-local fzmq=game.Players.LocalPlayer
-local QkOw=fzmq.Character.Torso
-local _MoJ=(((2-1)==0x1))
-local Js6N=(((0x1+0x0)==0x1))
-local pQUQ={f=(0x33-0x33),b=((0+0xa8)-0xa8),l=(0x0-0x0),r=(0x1cc-0x1cc)}
-local sUt={f=(0x1ed-0x1ed),b=(0x1d4-0x1d4),l=(0x0-0x0),r=(0x11-0x11)}
-local PRP=(0xff-0xcd)
-local qYfit=(0x0-0x0)
-local _KEJs=Instance.new(((NDD[7]("AcWcWqYqeRYAWYYz",(0x9e),5))),QkOw)
-_KEJs.P=(90000.0+0x0)
-_KEJs.maxTorque=Vector3.new((9000000000.0+0x1-0x1),(9000000000.0*1.0),(9000000000.0*1.0))
-_KEJs.cframe=QkOw.CFrame
-local dFlv=Instance.new(((NDD[7]("fXfDfRfbYfWXWRYWeGqWtXWW",(0x5c),6))),QkOw)
-dFlv.velocity=Vector3.new((0x0-0x0),(0.1+0x0),(0x1e9-0x1e9))
-dFlv.maxForce=Vector3.new((9000000000.0+0x0),(9000000000.0*1.0),(9000000000.0+0x1-0x1))
-if _ANn==((1<2))then
-fzmq.Character.Humanoid.PlatformStand=((0x0==0x0))
-end
-while _ANn==(((0x1+0x0)==0x1))or game:GetService(((NDD[7]("zsRRzRRtzGzXzD",(0x96),4)))).LocalPlayer.Character.Humanoid.Health==(0x384-0x384)do
-game:GetService(((NDD[7]("sYAqGbsbGVGWGsAtADAb",(0x7f),5)))).RenderStepped:Wait()
-if pQUQ.l+pQUQ.r~=(0x0-0x0)or pQUQ.f+pQUQ.b~=(0x6e-0x6e)then
-qYfit=(NDD[9])({16,1,12,1,8,16,1,16,2,11,8},{(0.5+0x0)},qYfit,PRP)
-if qYfit>PRP then
-qYfit=PRP
-end
-elseif not(pQUQ.l+pQUQ.r~=(0x0-0x0)or pQUQ.f+pQUQ.b~=((0+0x305)-0x305))and qYfit~=(0x0-0x0)then
-qYfit=(NDD[9])({16,1,12,1,9},{(0x313-0x312)},qYfit)
-if qYfit<((0+0x220)-0x220)then
-qYfit=((0+0xb9)-0xb9)
-end
-end
-if(pQUQ.l+pQUQ.r)~=((0+0xfe)-0xfe)or(pQUQ.f+pQUQ.b)~=(0x297-0x297)then
-dFlv.velocity=((game.Workspace.CurrentCamera.CoordinateFrame.lookVector*(pQUQ.f+pQUQ.b))+((game.Workspace.CurrentCamera.CoordinateFrame*CFrame.new(pQUQ.l+pQUQ.r,(pQUQ.f+pQUQ.b)*(0.2+0x1-0x1),(0x355-0x355)).p)-game.Workspace.CurrentCamera.CoordinateFrame.p))*qYfit
-sUt={f=pQUQ.f,b=pQUQ.b,l=pQUQ.l,r=pQUQ.r}
-elseif(pQUQ.l+pQUQ.r)==((0+0x361)-0x361)and(pQUQ.f+pQUQ.b)==(0x61-0x61)and qYfit~=(0x242-0x242)then
-dFlv.velocity=((game.Workspace.CurrentCamera.CoordinateFrame.lookVector*(sUt.f+sUt.b))+((game.Workspace.CurrentCamera.CoordinateFrame*CFrame.new(sUt.l+sUt.r,(sUt.f+sUt.b)*(0.2+0x0),(0x0-0x0)).p)-game.Workspace.CurrentCamera.CoordinateFrame.p))*qYfit
-else
-dFlv.velocity=Vector3.new((0x32b-0x32b),(0x215-0x215),((0+0x234)-0x234))
-end
-_KEJs.cframe=game.Workspace.CurrentCamera.CoordinateFrame*CFrame.Angles(-math.rad((pQUQ.f+pQUQ.b)*((50+0x37d)-0x37d)*qYfit/PRP),((0+0x375)-0x375),(0x29d-0x29d))
-end
-pQUQ={f=(0x107-0x107),b=(0x89-0x89),l=(0x7-0x7),r=(0x0-0x0)}
-sUt={f=(0x0-0x0),b=((0+0x2c7)-0x2c7),l=(0x2dd-0x2dd),r=((0+0x1fd)-0x1fd)}
-qYfit=(0x2c-0x2c)
-_KEJs:Destroy()
-dFlv:Destroy()
-fzmq.Character.Humanoid.PlatformStand=((not(0x0==0x0)))
-game.Players.LocalPlayer.Character.Animate.Disabled=((2<1))
-zTXB=(((1+1)==0x1))
-else
-local GNDS=game.Players.LocalPlayer
-local KWaR=GNDS.Character.UpperTorso
-local _UhMM=(((0x1+0x0)==0x1))
-local ns3aT=(((2-1)==0x1))
-local _UcRXr={f=(0x126-0x126),b=(0x0-0x0),l=(0x1ce-0x1ce),r=(0x4b-0x4b)}
-local nkuJE={f=(0x1af-0x1af),b=(0x0-0x0),l=((0+0x1ce)-0x1ce),r=(0x30b-0x30b)}
-local nK4aK=(0x5*0xa+0x0)
-local D45Mx=(0x0-0x0)
-local lagGq=Instance.new(((NDD[7]("RfReReVAzWbGbDGG",(0x1d),2))),KWaR)
-lagGq.P=(90000.0*1.0)
-lagGq.maxTorque=Vector3.new((9000000000.0+0x1-0x1),(9000000000.0+0x1-0x1),(9000000000.0+0x1-0x1))
-lagGq.cframe=KWaR.CFrame
-local YRLv=Instance.new(((NDD[7]("VADADtzAVAzqzzzszXVbbAbt",(0xe1),5))),KWaR)
-YRLv.velocity=Vector3.new((0x32d-0x32d),(0.1*1.0),(0x24a-0x24a))
-YRLv.maxForce=Vector3.new((9000000000.0+0x1-0x1),(9000000000.0+0x1-0x1),(9000000000.0+0x0))
-if _ANn==((0x0==0x0))then
-GNDS.Character.Humanoid.PlatformStand=((1<2))
-end
-while _ANn==(((0x1+0x0)==0x1))or game:GetService(((NDD[7]("tRqYeYqGtceseq",(0x4f),4)))).LocalPlayer.Character.Humanoid.Health==((0+0x1f)-0x1f)do
-wait()
-if _UcRXr.l+_UcRXr.r~=(0x0-0x0)or _UcRXr.f+_UcRXr.b~=(0x332-0x332)then
-D45Mx=(NDD[9])({16,1,12,1,8,16,1,16,2,11,8},{(0.5*1.0)},D45Mx,nK4aK)
-if D45Mx>nK4aK then
-D45Mx=nK4aK
-end
-elseif not(_UcRXr.l+_UcRXr.r~=((0+0x292)-0x292)or _UcRXr.f+_UcRXr.b~=(0x279-0x279))and D45Mx~=(0x1e1-0x1e1)then
-D45Mx=(NDD[9])({16,1,12,1,9},{(0x1e3-0x1e2)},D45Mx)
-if D45Mx<(0x16-0x16)then
-D45Mx=(0x2f7-0x2f7)
-end
-end
-if(_UcRXr.l+_UcRXr.r)~=(0x29a-0x29a)or(_UcRXr.f+_UcRXr.b)~=(0x0-0x0)then
-YRLv.velocity=((game.Workspace.CurrentCamera.CoordinateFrame.lookVector*(_UcRXr.f+_UcRXr.b))+((game.Workspace.CurrentCamera.CoordinateFrame*CFrame.new(_UcRXr.l+_UcRXr.r,(_UcRXr.f+_UcRXr.b)*(0.2*1.0),(0x89-0x89)).p)-game.Workspace.CurrentCamera.CoordinateFrame.p))*D45Mx
-nkuJE={f=_UcRXr.f,b=_UcRXr.b,l=_UcRXr.l,r=_UcRXr.r}
-elseif(_UcRXr.l+_UcRXr.r)==(0xbe-0xbe)and(_UcRXr.f+_UcRXr.b)==(0x0-0x0)and D45Mx~=(0x11c-0x11c)then
-YRLv.velocity=((game.Workspace.CurrentCamera.CoordinateFrame.lookVector*(nkuJE.f+nkuJE.b))+((game.Workspace.CurrentCamera.CoordinateFrame*CFrame.new(nkuJE.l+nkuJE.r,(nkuJE.f+nkuJE.b)*(0.2+0x0),(0xa4-0xa4)).p)-game.Workspace.CurrentCamera.CoordinateFrame.p))*D45Mx
-else
-YRLv.velocity=Vector3.new((0x51-0x51),(0x0-0x0),((0+0x2c0)-0x2c0))
-end
-lagGq.cframe=game.Workspace.CurrentCamera.CoordinateFrame*CFrame.Angles(-math.rad((_UcRXr.f+_UcRXr.b)*(0x16e-0x13c)*D45Mx/nK4aK),((0+0x292)-0x292),(0x36a-0x36a))
-end
-_UcRXr={f=(0x9d-0x9d),b=((0+0x1d3)-0x1d3),l=((0+0x1e2)-0x1e2),r=(0x23-0x23)}
-nkuJE={f=(0x1b1-0x1b1),b=(0x1e5-0x1e5),l=(0x0-0x0),r=((0+0x314)-0x314)}
-D45Mx=(0x0-0x0)
-lagGq:Destroy()
-YRLv:Destroy()
-GNDS.Character.Humanoid.PlatformStand=((not(0x0==0x0)))
-game.Players.LocalPlayer.Character.Animate.Disabled=((2<1))
-zTXB=((not(0x0==0x0)))
-end
-end)
-local CbP
-jnwwH.MouseButton1Down:connect(function()
-CbP=jnwwH.MouseEnter:connect(function()
-while CbP do
-wait()
-game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame=game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame*CFrame.new((0x16d-0x16d),((1+0x159)-0x159),(0x1af-0x1af))
-end
-end)
-end)
-jnwwH.MouseLeave:connect(function()
-if CbP then
-CbP:Disconnect()
-CbP=nil
-end
-end)
-local _o71a1
-_bzq4l.MouseButton1Down:connect(function()
-_o71a1=_bzq4l.MouseEnter:connect(function()
-while _o71a1 do
-wait()
-game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame=game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame*CFrame.new((0x2cf-0x2cf),-(0x339-0x338),(0x2f1-0x2f1))
-end
-end)
-end)
-_bzq4l.MouseLeave:connect(function()
-if _o71a1 then
-_o71a1:Disconnect()
-_o71a1=nil
-end
-end)
-game:GetService(((NDD[7]("VezqVzVXGqGYGc",(0xc3),1)))).LocalPlayer.CharacterAdded:Connect(function(_kUy)
-wait((0.7*1.0))
-game.Players.LocalPlayer.Character.Humanoid.PlatformStand=((2<1))
-game.Players.LocalPlayer.Character.Animate.Disabled=((0x0==0x1))
-end)
-LxjL.MouseButton1Down:connect(function()
-CibDz=(NDD[9])({16,1,12,1,8},{(0x240-0x23f)},CibDz)
-_TdNx.Text=CibDz
-if _ANn==(((2-1)==0x1))then
-zTXB=((0x0==0x1))
-for _KWDc=(0x2-0x1),CibDz do
-spawn(function()
-local sRnrR=game:GetService(((NDD[7]("bRbYbWbVVcAbGeAfAffD",(0xf1),2)))).Heartbeat
-zTXB=((0x0==0x0))
-local FaESy=game.Players.LocalPlayer.Character
-local J4A=FaESy and FaESy:FindFirstChildWhichIsA(((NDD[7]("qGYeeDzfzXWVeYWX",(0xaa),3))))
-while zTXB and sRnrR:Wait()and FaESy and J4A and J4A.Parent do
-if J4A.MoveDirection.Magnitude>(0x129-0x129)then
-FaESy:TranslateBy(J4A.MoveDirection)
-end
-end
-end)
-end
-end
-end)
-_QyOFZ.MouseButton1Down:connect(function()
-if CibDz==(0x32-0x31)then
-_TdNx.Text=((NDD[7]("bDbYbzbGbWbWYb",(0xc4),4)) .. (NDD[7]("bbbAfcbfVVbqVR",(0xc4),4)) .. (NDD[7]("sADGbsVbbqYXfD",(0xc4),4)))
-wait((0x1c9-0x1c8))
-_TdNx.Text=CibDz
-else
-CibDz=(NDD[9])({16,1,12,1,9},{(0x1d7-0x1d6)},CibDz)
-_TdNx.Text=CibDz
-if _ANn==((0x0==0x0))then
-zTXB=((2<1))
-for peW0=(0x13d-0x13c),CibDz do
-spawn(function()
-local axr=game:GetService(((NDD[7]("VGbfVeDVGcGAsffGstWR",(0xc7),1)))).Heartbeat
-zTXB=((0x0==0x0))
-local MbT=game.Players.LocalPlayer.Character
-local ep6=MbT and MbT:FindFirstChildWhichIsA(((NDD[7]("cstctectXAXYcVRX",(0x6e),4))))
-while zTXB and axr:Wait()and MbT and ep6 and ep6.Parent do
-if ep6.MoveDirection.Magnitude>(0x240-0x240)then
-MbT:TranslateBy(ep6.MoveDirection)
-end
-end
-end)
-end
-end
-end
-end)
-_gqsXK.MouseButton1Click:Connect(function()
-_Dt2ST:Destroy()
-end)
-_XvY.MouseButton1Click:Connect(function()
-jnwwH.Visible=(((0x1-0x1)==0x2))
-_bzq4l.Visible=((0x0==0x1))
-fwsi.Visible=((2<1))
-LxjL.Visible=(((0x1-0x1)==0x2))
-_TdNx.Visible=((0x0==0x1))
-_QyOFZ.Visible=((0x0==0x1))
-_XvY.Visible=((not(0x0==0x0)))
-eeCm.Visible=((not(0x1==0x0)))
-_Dt2ST.Frame.BackgroundTransparency=(0xa-0x9)
-_gqsXK.Position=UDim2.new(((0+0x85)-0x85),(0x326-0x326),-(0xd2-0xd1),((57+0xbc)-0xbc))
-end)
-eeCm.MouseButton1Click:Connect(function()
-jnwwH.Visible=((1<2))
-_bzq4l.Visible=((not(0x1==0x0)))
-fwsi.Visible=(((0x1+0x0)==0x1))
-LxjL.Visible=((1<2))
-_TdNx.Visible=((not(0x1==0x0)))
-_QyOFZ.Visible=(((0x1+0x0)==0x1))
-_XvY.Visible=(((0x1+0x0)==0x1))
-eeCm.Visible=((not(0x0==0x0)))
-_Dt2ST.Frame.BackgroundTransparency=(0x130-0x130)
-_gqsXK.Position=UDim2.new((0x6d-0x6d),(0x253-0x253),-(0xe5-0xe4),(0xd*0x2+0x1))
-end)
-end
-})
-_g8qsn=((0x0==0x1))
-if(((1014*1467+6)%17)==0x3)then end
-
-Iik9m=((16+0x2f0)-0x2f0)
-njC5=nil
-if(((3203*3413+1)%52)==0x2d)then end
-
-gdYB=nil
-if NDD[6](NDD[10][1])~=3845042939 then error(0x252e) end
-
-v0JhK:Toggle({
-Title=((NDD[7]("VDRbAXADebcX",(0x80),3)) .. (NDD[7]("tbVVbXYzADtX",(0x80),3)) .. (NDD[7]("bzRbGXGDtzRX",(0x80),3))),
-Desc="",
-Value=((2<1)),
-Callback=function(UP2)
-_g8qsn=UP2
-if UP2 then
-local _iXgq=game.Players.LocalPlayer.Character
-local yZGH7=_iXgq and _iXgq:FindFirstChild(((NDD[7]("GRbfVAAGAXADGtGs",(0xd7),4))))
-if yZGH7 then
-if gdYB==nil then
-gdYB=yZGH7.WalkSpeed
-end
-yZGH7.WalkSpeed=Iik9m
-end
-njC5=game:GetService(((NDD[7]("sbAAGzfzsVGestfcfWYt",(0xf4),4)))).Heartbeat:Connect(function()
-local MNUJ=game.Players.LocalPlayer.Character
-local EYFg=MNUJ and MNUJ:FindFirstChild(((NDD[7]("qGseRDsfYXfVfYeX",(0x8a),3))))
-if EYFg and EYFg.WalkSpeed~=Iik9m then
-EYFg.WalkSpeed=Iik9m
-end
-end)
-print(((NDD[7]("tfDtzXXAAbbYcYDbbYRG",(0xee),4)) .. (NDD[7]("DqRqXVzsDzcbAtbbRRAf",(0xee),4)) .. (NDD[7]("zstAztVDXeVtbcceVsGA",(0xee),4)) .. (NDD[7]("tGVVDWXYzYbDWb",(0xee),4))),Iik9m)
-else
-if njC5 then
-njC5:Disconnect()
-njC5=nil
-end
-local Zj1=game.Players.LocalPlayer.Character
-local tgV=Zj1 and Zj1:FindFirstChild(((NDD[7]("sefWYYWzWtqDebWc",(0x6d),6))))
-if tgV then
-if gdYB then
-tgV.WalkSpeed=gdYB
-gdYB=nil
-end
-end
-print(((NDD[7]("GzVbYcqAAbffWbGW",(0x74),2)) .. (NDD[7]("bqsAssARfbqcGVWb",(0x74),2)) .. (NDD[7]("YVGqVcffWAAWYsee",(0x74),2)) .. (NDD[7]("GYVDffsqAsWVeWGf",(0x74),2)) .. (NDD[7]("YWfWARYWeDGVWc",(0x74),2))))
-end
-end
-})
-v0JhK:Slider({
-Title=((NDD[7]("fDDYDXWqRVYGqDceYXtYfDGG",(0x18),3))),
-Desc="",
-Step=((1+0xff)-0xff),
-Value={
-Default=(0x230-0x220),
-Min=(0x27f-0x26f),
-Max=(0x38a4-0x36b0)
-},
-Callback=function(_mZ7D)
-Iik9m=_mZ7D
-if _g8qsn then
-local _opu=game.Players.LocalPlayer.Character
-local _lAUw=_opu and _opu:FindFirstChild(((NDD[7]("YctAXWtcRAcbDDzf",(0x68),1))))
-if _lAUw then
-_lAUw.WalkSpeed=_mZ7D
-end
-end
-end
-})
-v0JhK:Toggle({
-Title=((NDD[7]("DAGfAsbGfXfe",(0x3b),4))),
+GQI={}
+XWkv=nil
+_OgTY=(((0x1-0x1)==0x2))
+_ci7:Toggle({
+Title=((kPx[7]("fRbWsDczbcXRGWbADVYzezXY",(0x68),4))),
 Desc="",
 Value=((not(0x0==0x0))),
-Callback=function(QdJ)
-local _zdV=game:GetService(((NDD[7]("XqcbRscWzYzAbf",(0x3d),2)))).LocalPlayer
-local _Fua=game:GetService(((NDD[7]("YfsWfGWGYYYzYDWVqcqD",(0x19),4))))
-local nyQQ=_zdV.Character
-if QdJ then
-if _G.NoclipConnection then _G.NoclipConnection:Disconnect()end
-if _G.CharacterAddedConnection then _G.CharacterAddedConnection:Disconnect()end
-if nyQQ then
-for _sgFJ,_iPR9 in ipairs(nyQQ:GetDescendants())do
-if _iPR9:IsA(((NDD[7]("cRcYzzDYzqzVbtAb",(0x30),2))))then
-_iPR9.CanCollide=((not(0x0==0x0)))
+Callback=function(FBZEh)
+if FBZEh then
+if _OgTY then return end
+_OgTY=((0x0==0x0))
+for lVfSe,X3zP in ipairs(workspace:GetDescendants())do
+if X3zP:IsA(((kPx[7]("XzbtbXbYqXXDXcXRXRVeDzDseReAeW",(0x40),4))))and not GQI[X3zP]then
+GQI[X3zP]=X3zP.HoldDuration
+X3zP.HoldDuration=(0x0-0x0)
+end
+end
+XWkv=workspace.DescendantAdded:Connect(function(_I1Q)
+if _OgTY and _I1Q:IsA(((kPx[7]("GccqYDGGGsbAsVqGqfbzDADARDVDRt",(0xf9),1))))and not GQI[_I1Q]then
+GQI[_I1Q]=_I1Q.HoldDuration
+_I1Q.HoldDuration=(0x0-0x0)
+end
+end)
+else
+if not _OgTY then return end
+_OgTY=(((0x1-0x1)==0x2))
+for jpQ,Q5PB0 in pairs(GQI)do
+if jpQ and jpQ.Parent then
+jpQ.HoldDuration=Q5PB0
+end
+end
+for jJgH in pairs(GQI)do
+GQI[jJgH]=nil
+end
+if XWkv then
+XWkv:Disconnect()
+XWkv=nil
 end
 end
 end
-_G.NoclipConnection=_Fua.Stepped:Connect(function()
-local oZJW=_zdV.Character
-if oZJW then
-for FZQya,_y8Z3 in ipairs(oZJW:GetDescendants())do
-if _y8Z3:IsA(((NDD[7]("VYADGWfDsVstfGWe",(0xd7),2))))then
-_y8Z3.CanCollide=((not(0x0==0x0)))
+})
+if(((2124*838+4)%23)==0xb)then end
+
+_ci7:Button({
+Title=((kPx[7]("szqDqYecAsVDeRcGbRXRfVsWqf",(0x3a),5))),
+Desc="",
+Icon=((kPx[7]("VAVGRtzsAc",(0x5a),5)) .. (kPx[7]("WARAVbAWAV",(0x5a),5)) .. (kPx[7]("RsVDRDeVAX",(0x5a),5)) .. (kPx[7]("VzVsVeAz",(0x5a),5))),
+Callback=function()
+local B9O=game.Players.LocalPlayer.PlayerGui:FindFirstChild(((kPx[7]("bqqXqsqs",(0x47),4))))
+if B9O then B9O:Destroy()end
+local _pdX=Instance.new(((kPx[7]("sGbXYGqGqGXRDcDRXs",(0x4e),6))))
+local rsj=(0x2a2-0x2a1)
+local agM=((0x0==0x1))
+local Bimr=((not(0x0==0x0)))
+local xpzw=Instance.new(((kPx[7]("bVqRqXqWqb",(0xb4),5))))
+local OtMe2=Instance.new(((kPx[7]("RVRsRzzYtDADWstXcecX",(0x8c),1))))
+local _m0yzI=Instance.new(((kPx[7]("tetbtRfGYRceGRYqbVbq",(0xcd),1))))
+local lD9B=Instance.new(((kPx[7]("qYfzcDtYXWVVVsAtWRbX",(0x65),3))))
+local _ZH92z=Instance.new(((kPx[7]("GYGbYRYYGXqDqbqRbY",(0x70),6))))
+local WfeQL=Instance.new(((kPx[7]("cAXtsfAGXsebfDbVYARz",(0x8e),3))))
+local tYp=Instance.new(((kPx[7]("fDGVsVbcqsXVqzesDD",(0x1e),1))))
+local _uxD7=Instance.new(((kPx[7]("VWeGDseAzseqVzVcRRRc",(0x76),4))))
+local _GchKX=Instance.new(((kPx[7]("VYRAzRzsAWVsWttzWGWV",(0xe9),6))))
+local RcTF=Instance.new(((kPx[7]("bWeGDzDbRzDWDzecDADc",(0xbd),5))))
+local KfNJ9=Instance.new(((kPx[7]("XXXRqAqqVAXtXbDVDseV",(0x4f),4))))
+_pdX.Name=((kPx[7]("seXqXYqY",(0x46),1)))
+_pdX.Parent=game.Players.LocalPlayer:WaitForChild(((kPx[7]("GWfXcXfsGAcbsbGzYA",(0xf2),4))))
+_pdX.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+_pdX.ResetOnSpawn=((2<1))
+xpzw.Parent=_pdX
+xpzw.BackgroundColor3=Color3.fromRGB((0x1f*0x2+0x65),(0x60*0x2+0x3f),(0x4*0x22+0x1))
+xpzw.BorderColor3=Color3.fromRGB(((103+0x36a)-0x36a),(0x32*0x2+0x79),(0x12*0xb+0xf))
+xpzw.Position=UDim2.new((0.100320168*1.0),(0x0-0x0),(0.379746825+0x0),((0+0x2c3)-0x2c3))
+xpzw.Size=UDim2.new((0x215-0x215),(0x5f*0x2+0x0),(0x81-0x81),(0x105-0xcc))
+OtMe2.Name=((kPx[7]("fDfV",(0x1),2)))
+OtMe2.Parent=xpzw
+OtMe2.BackgroundColor3=Color3.fromRGB((0x25*0x2+0x5),(0x3cd-0x2ce),(0x39a-0x302))
+OtMe2.Size=UDim2.new((0x230-0x230),(0xf0-0xc4),(0x0-0x0),(0x2d9-0x2bd))
+OtMe2.Font=Enum.Font.SourceSans
+OtMe2.Text=((kPx[7]("bGDYRq",(0xba),4)))
+OtMe2.TextColor3=Color3.fromRGB(((0+0x3c)-0x3c),(0x20a-0x20a),(0x0-0x0))
+OtMe2.TextSize=(14.0+0x1-0x1)
+_m0yzI.Name=((kPx[7]("tAecYXWV",(0xdb),3)))
+_m0yzI.Parent=xpzw
+_m0yzI.BackgroundColor3=Color3.fromRGB((0x1428-0x1351),(0x1b*0x2+0xc9),(0xf99-0xf20))
+_m0yzI.Position=UDim2.new((0x365-0x365),(0x1d7-0x1d7),(0.491228074*1.0),(0x41-0x41))
+_m0yzI.Size=UDim2.new((0x18f-0x18f),(0x14*0x2+0x4),(0x0-0x0),(0x241-0x225))
+_m0yzI.Font=Enum.Font.SourceSans
+_m0yzI.Text=((kPx[7]("qbWfRX",(0x8e),3)))
+_m0yzI.TextColor3=Color3.fromRGB((0x49-0x49),(0x2d0-0x2d0),(0x2ff-0x2ff))
+_m0yzI.TextSize=(14.0*1.0)
+lD9B.Name=((kPx[7]("cbfGeYff",(0x81),3)))
+lD9B.Parent=xpzw
+lD9B.BackgroundColor3=Color3.fromRGB((0xcf3-0xbf4),(0xb*0x16+0x7),((74+0xba)-0xba))
+lD9B.Position=UDim2.new((0.702823281+0x1-0x1),(0x0-0x0),(0.491228074+0x0),(0x0-0x0))
+lD9B.Size=UDim2.new((0x0-0x0),(0xd*0x4+0x4),((0+0x2c0)-0x2c0),(0x1be-0x1a2))
+lD9B.Font=Enum.Font.SourceSans
+lD9B.Text=((kPx[7]("etAfWWebARWR",(0x7f),5)))
+lD9B.TextColor3=Color3.fromRGB((0x59-0x59),(0x2b-0x2b),(0x170-0x170))
+lD9B.TextSize=(14.0+0x1-0x1)
+_ZH92z.Parent=xpzw
+_ZH92z.BackgroundColor3=Color3.fromRGB((0x1104-0x1012),(0x100-0xc4),((255+0x299)-0x299))
+_ZH92z.Position=UDim2.new((0.469327301*1.0),(0xe9-0xe9),(0x0-0x0),(0x2c2-0x2c2))
+_ZH92z.Size=UDim2.new((0x193-0x193),(0x21*0x3+0x1),(0xee-0xee),((28+0x1d7)-0x1d7))
+_ZH92z.Font=Enum.Font.SourceSans
+_ZH92z.Text=((kPx[7]("XReAWbAqYeseWAcVbcsceADeqX",(0xd4),3)))
+_ZH92z.TextColor3=Color3.fromRGB((0x90-0x90),(0xac-0xac),(0x221-0x221))
+_ZH92z.TextScaled=((0x0==0x0))
+_ZH92z.TextSize=(14.0+0x0)
+_ZH92z.TextWrapped=(((2-1)==0x1))
+WfeQL.Name=((kPx[7]("tqfRcRcW",(0xf2),2)))
+WfeQL.Parent=xpzw
+WfeQL.BackgroundColor3=Color3.fromRGB(((133+0x1d2)-0x1d2),(0x488-0x3f7),(0x21*0x2+0xbd))
+WfeQL.Position=UDim2.new((0.231578946+0x1-0x1),(0x0-0x0),(0x9d-0x9d),((0+0x121)-0x121))
+WfeQL.Size=UDim2.new(((0+0x200)-0x200),(0x4ec-0x4bf),((0+0x191)-0x191),((28+0x274)-0x274))
+WfeQL.Font=Enum.Font.SourceSans
+WfeQL.Text=((kPx[7]("YX",(0xe),2)))
+WfeQL.TextColor3=Color3.fromRGB((0x0-0x0),(0x0-0x0),(0x27-0x27))
+WfeQL.TextScaled=((0x0==0x0))
+WfeQL.TextSize=(14.0+0x1-0x1)
+WfeQL.TextWrapped=((not(0x1==0x0)))
+tYp.Name=((kPx[7]("WztGcfcAft",(0xdb),1)))
+tYp.Parent=xpzw
+tYp.BackgroundColor3=Color3.fromRGB((0x12*0x2+0xdb),(0x14*0x2+0x2d),((0+0x2a0)-0x2a0))
+tYp.Position=UDim2.new((0.468421042*1.0),(0x81-0x81),(0.491228074+0x1-0x1),(0x17e-0x17e))
+tYp.Size=UDim2.new((0x1b-0x1b),(0x344-0x318),(0x0-0x0),(0xe*0x2+0x0))
+tYp.Font=Enum.Font.SourceSans
+tYp.Text=((kPx[7]("cf",(0x2f),2)))
+tYp.TextColor3=Color3.fromRGB((0xb5-0xb5),(0x29c-0x29c),(0x0-0x0))
+tYp.TextScaled=(((0x1+0x0)==0x1))
+tYp.TextSize=(14.0+0x0)
+tYp.TextWrapped=(((0x1+0x0)==0x1))
+_uxD7.Name=((kPx[7]("sADfbXtV",(0x5b),3)))
+_uxD7.Parent=xpzw
+_uxD7.BackgroundColor3=Color3.fromRGB(((123+0x1b7)-0x1b7),(0x7*0x24+0x3),(0x210-0x119))
+_uxD7.Position=UDim2.new((0.231578946+0x0),((0+0x18c)-0x18c),(0.491228074*1.0),(0x321-0x321))
+_uxD7.Size=UDim2.new((0x13d-0x13d),(0x15*0x2+0x3),(0x2df-0x2df),(0x261-0x244))
+_uxD7.Font=Enum.Font.SourceSans
+_uxD7.Text=((kPx[7]("st",(0xea),3)))
+_uxD7.TextColor3=Color3.fromRGB((0x1f2-0x1f2),((0+0x147)-0x147),(0x1e8-0x1e8))
+_uxD7.TextScaled=((0x0==0x0))
+_uxD7.TextSize=(14.0+0x1-0x1)
+_uxD7.TextWrapped=((1<2))
+_GchKX.Name=((kPx[7]("WftVtqttcV",(0xc7),1)))
+_GchKX.Parent=xpzw
+_GchKX.BackgroundColor3=Color3.fromRGB((0xd*0x11+0x4),((25+0x31a)-0x31a),(0x0-0x0))
+_GchKX.Font=Enum.Font.SourceSans
+_GchKX.Size=UDim2.new(((0+0x5a)-0x5a),(0x275-0x248),(0x0-0x0),((28+0xb0)-0xb0))
+_GchKX.Text=((kPx[7]("tXDfRRcGXeXz",(0x58),1)))
+_GchKX.TextSize=(0xe*0x2+0x2)
+_GchKX.Position=UDim2.new((0x5b-0x5b),(0x174-0x174),-((1+0x383)-0x383),(0xf3-0xd8))
+RcTF.Name=((kPx[7]("fVfYfYcAcWcXcRGb",(0xeb),4)))
+RcTF.Parent=xpzw
+RcTF.BackgroundColor3=Color3.fromRGB((0x26*0x5+0x2),(0x1f4-0x15e),(0x54*0x2+0x3e))
+RcTF.Font=Enum.Font.SourceSans
+RcTF.Size=UDim2.new((0x17b-0x17b),(0x322-0x2f5),(0x0-0x0),(0x16*0x1+0x6))
+RcTF.Text=((kPx[7]("YAYzWGscsWtq",(0x91),2)))
+RcTF.TextSize=(0x1b8-0x190)
+RcTF.Position=UDim2.new((0x237-0x237),((44+0x19c)-0x19c),-((1+0x1c4)-0x1c4),(0x41d-0x402))
+KfNJ9.Name=((kPx[7]("bYbGbqszstsqbqszGs",(0xa3),5)))
+KfNJ9.Parent=xpzw
+KfNJ9.BackgroundColor3=Color3.fromRGB((0x240-0x180),(0x8ca-0x834),(0x1d*0x7+0x1b))
+KfNJ9.Font=Enum.Font.SourceSans
+KfNJ9.Size=UDim2.new((0x6a-0x6a),(0x384-0x357),(0x2d9-0x2d9),(0xc*0x2+0x4))
+KfNJ9.Text=((kPx[7]("ft",(0x9b),6)))
+KfNJ9.TextSize=((40+0x316)-0x316)
+KfNJ9.Position=UDim2.new((0x0-0x0),(0x1c2-0x196),-(0x1a-0x19),(0x675-0x63c))
+KfNJ9.Visible=((2<1))
+rsj=((1+0x2c3)-0x2c3)
+local hyp=game:GetService(((kPx[7]("XWRzRRVDeXcbGf",(0x52),3)))).LocalPlayer
+local KSeZ=game.Players.LocalPlayer.Character
+local Xj5W=KSeZ and KSeZ:FindFirstChildWhichIsA(((kPx[7]("AbtbcWfXfXYYGqbq",(0xdd),1))))
+agM=((2<1))
+game:GetService(((kPx[7]("sVXDeWefVcRAReteAstA",(0x61),1)))):SetCore(((kPx[7]("sWqbeADG",(0x5d),1)) .. (kPx[7]("bYqtDXDt",(0x5d),1)) .. (kPx[7]("XRqeefDX",(0x5d),1)) .. (kPx[7]("qeqeezDD",(0x5d),1))),{
+Title=((kPx[7]("bbsXfXqDqVGRVqzefezVzWAete",(0x3b),2))),
+Text=((kPx[7]("etAWWAVzAVffRtWRWW",(0xf9),4)) .. (kPx[7]("eWWqAXsDGsGbYADDss",(0xf9),4)) .. (kPx[7]("cfecWzWqVctAfXDDRb",(0xf9),4)) .. (kPx[7]("zbWDeXAsWXVWtsftcW",(0xf9),4))),
+Icon=((kPx[7]("zzAezfAczVAVzczRVzRz",(0xe3),5)) .. (kPx[7]("ecztzcAbzXeGWAAVWbtq",(0xe3),5)) .. (kPx[7]("zVeAAczceteVeAeeVcVG",(0xe3),5)) .. (kPx[7]("DqDeDeeseqDeAResVXVq",(0xe3),5)) .. (kPx[7]("DWeAAfeDeYeVez",(0xe3),5))),
+Duration=(0x17e-0x179)
+})
+xpzw.Active=((1<2))
+xpzw.Draggable=((1<2))
+lD9B.MouseButton1Down:connect(function()
+if agM==((not(0x1==0x0)))then
+agM=((0x0==0x1))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing,(((2-1)==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown,(((0x1+0x0)==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying,((1<2)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall,(((2-1)==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp,((1<2)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping,(((2-1)==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed,((not(0x1==0x0))))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics,(((0x1+0x0)==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding,((1<2)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,((not(0x1==0x0))))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Running,(((0x1+0x0)==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics,((1<2)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated,(((0x1+0x0)==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics,(((2-1)==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming,(((2-1)==0x1)))
+hyp.Character.Humanoid:ChangeState(Enum.HumanoidStateType.RunningNoPhysics)
+else
+agM=(((2-1)==0x1))
+for hoXh=(0x1a5-0x1a4),rsj do
+spawn(function()
+local _s5uf7=game:GetService(((kPx[7]("feWRWXfXfVtGtYfbcfcY",(0xcf),4)))).Heartbeat
+Bimr=((not(0x1==0x0)))
+local j0fq=game.Players.LocalPlayer.Character
+local VU6r=j0fq and j0fq:FindFirstChildWhichIsA(((kPx[7]("bqqWXbqsqzqfqbqA",(0xb3),5))))
+while Bimr and _s5uf7:Wait()and j0fq and VU6r and VU6r.Parent do
+if VU6r.MoveDirection.Magnitude>(0x2fd-0x2fd)then
+j0fq:TranslateBy(VU6r.MoveDirection)
+end
+end
+end)
+end
+game.Players.LocalPlayer.Character.Animate.Disabled=((0x0==0x0))
+local _nFi=game.Players.LocalPlayer.Character
+local _SGXzc=_nFi:FindFirstChildOfClass(((kPx[7]("DeDRDzDsVDeYeGzq",(0x62),2))))or _nFi:FindFirstChildOfClass(((kPx[7]("YWfzYzYbGVsVsD",(0xfb),1)) .. (kPx[7]("cffzcqYXGbsVbY",(0xfb),1)) .. (kPx[7]("cffWYeYAYe",(0xfb),1))))
+for _DyFzR,UVw in next,_SGXzc:GetPlayingAnimationTracks()do
+UVw:AdjustSpeed((0xf3-0xf3))
+end
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing,((0x0==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown,((0x0==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying,(((0x1-0x1)==0x2)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall,((not(0x0==0x0))))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp,((2<1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping,((2<1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed,((0x0==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics,(((0x1-0x1)==0x2)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding,((2<1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,((0x0==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Running,(((1+1)==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics,(((1+1)==0x1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated,((not(0x0==0x0))))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics,((2<1)))
+hyp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming,((2<1)))
+hyp.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Swimming)
+end
+if game:GetService(((kPx[7]("GWcXceczfXcAct",(0x3),5)))).LocalPlayer.Character:FindFirstChildOfClass(((kPx[7]("AAVbRGzYzRztAVAs",(0x99),4)))).RigType==Enum.HumanoidRigType.R6 then
+local rIr=game.Players.LocalPlayer
+local tOZYA=rIr.Character.Torso
+local _Kqi=((0x0==0x0))
+local wogwr=((0x0==0x0))
+local _Nrp={f=(0x0-0x0),b=(0x1e8-0x1e8),l=(0x291-0x291),r=(0x24-0x24)}
+local J8F34={f=(0x0-0x0),b=(0x0-0x0),l=(0x0-0x0),r=((0+0xc1)-0xc1)}
+local KTOV=((50+0xcf)-0xcf)
+local Owu5g=(0x1cb-0x1cb)
+local _Otd8F=Instance.new(((kPx[7]("VDVsRseRzqzVAWRV",(0x7),6))),tOZYA)
+_Otd8F.P=(90000.0+0x0)
+_Otd8F.maxTorque=Vector3.new((9000000000.0+0x1-0x1),(9000000000.0+0x1-0x1),(9000000000.0+0x1-0x1))
+_Otd8F.cframe=tOZYA.CFrame
+local QUR8=Instance.new(((kPx[7]("tqzDzWWsAqcqfVfqYtGqsqbz",(0xb6),1))),tOZYA)
+QUR8.velocity=Vector3.new((0x0-0x0),(0.1+0x1-0x1),((0+0x5d)-0x5d))
+QUR8.maxForce=Vector3.new((9000000000.0+0x1-0x1),(9000000000.0+0x1-0x1),(9000000000.0*1.0))
+if agM==((1<2))then
+rIr.Character.Humanoid.PlatformStand=(((0x1+0x0)==0x1))
+end
+while agM==((0x0==0x0))or game:GetService(((kPx[7]("fzfsffGAcWGGct",(0xb0),6)))).LocalPlayer.Character.Humanoid.Health==(0x2f9-0x2f9)do
+game:GetService(((kPx[7]("qActeceGzsDXtVbRtzRz",(0xee),3)))).RenderStepped:Wait()
+if _Nrp.l+_Nrp.r~=(0x0-0x0)or _Nrp.f+_Nrp.b~=(0x48-0x48)then
+Owu5g=(kPx[9])({5,1,12,1,4,5,1,5,2,17,4},{(0.5+0x1-0x1)},Owu5g,KTOV)
+if Owu5g>KTOV then
+Owu5g=KTOV
+end
+elseif not(_Nrp.l+_Nrp.r~=(0x0-0x0)or _Nrp.f+_Nrp.b~=(0x1f6-0x1f6))and Owu5g~=((0+0x2a7)-0x2a7)then
+Owu5g=(kPx[9])({5,1,12,1,15},{((1+0x2b1)-0x2b1)},Owu5g)
+if Owu5g<(0x5d-0x5d)then
+Owu5g=(0x0-0x0)
+end
+end
+if(_Nrp.l+_Nrp.r)~=(0x135-0x135)or(_Nrp.f+_Nrp.b)~=(0x0-0x0)then
+QUR8.velocity=((game.Workspace.CurrentCamera.CoordinateFrame.lookVector*(_Nrp.f+_Nrp.b))+((game.Workspace.CurrentCamera.CoordinateFrame*CFrame.new(_Nrp.l+_Nrp.r,(_Nrp.f+_Nrp.b)*(0.2+0x0),(0xb0-0xb0)).p)-game.Workspace.CurrentCamera.CoordinateFrame.p))*Owu5g
+J8F34={f=_Nrp.f,b=_Nrp.b,l=_Nrp.l,r=_Nrp.r}
+elseif(_Nrp.l+_Nrp.r)==(0x63-0x63)and(_Nrp.f+_Nrp.b)==(0x1a8-0x1a8)and Owu5g~=(0xf2-0xf2)then
+QUR8.velocity=((game.Workspace.CurrentCamera.CoordinateFrame.lookVector*(J8F34.f+J8F34.b))+((game.Workspace.CurrentCamera.CoordinateFrame*CFrame.new(J8F34.l+J8F34.r,(J8F34.f+J8F34.b)*(0.2+0x1-0x1),(0x2ea-0x2ea)).p)-game.Workspace.CurrentCamera.CoordinateFrame.p))*Owu5g
+else
+QUR8.velocity=Vector3.new((0x27e-0x27e),(0x139-0x139),(0x2b3-0x2b3))
+end
+_Otd8F.cframe=game.Workspace.CurrentCamera.CoordinateFrame*CFrame.Angles(-math.rad((_Nrp.f+_Nrp.b)*(0x4d-0x1b)*Owu5g/KTOV),(0x23b-0x23b),(0x9e-0x9e))
+end
+_Nrp={f=(0x0-0x0),b=((0+0x100)-0x100),l=(0x0-0x0),r=((0+0x365)-0x365)}
+J8F34={f=(0x116-0x116),b=((0+0x14)-0x14),l=(0x358-0x358),r=(0x20e-0x20e)}
+Owu5g=((0+0x17d)-0x17d)
+_Otd8F:Destroy()
+QUR8:Destroy()
+rIr.Character.Humanoid.PlatformStand=(((1+1)==0x1))
+game.Players.LocalPlayer.Character.Animate.Disabled=((2<1))
+Bimr=(((0x1-0x1)==0x2))
+else
+local _OdzG=game.Players.LocalPlayer
+local _XlLX=_OdzG.Character.UpperTorso
+local lBjo=((1<2))
+local _DM3W=((1<2))
+local _DEV={f=((0+0x1e4)-0x1e4),b=(0x1e9-0x1e9),l=(0x5b-0x5b),r=(0x0-0x0)}
+local _LmL={f=(0x0-0x0),b=(0x31c-0x31c),l=(0x2b0-0x2b0),r=(0x8-0x8)}
+local QxNQ1=(0x7*0x7+0x1)
+local YH1vd=(0x2a8-0x2a8)
+local asCId=Instance.new(((kPx[7]("RXzYAYRVWbWetAAe",(0xe8),6))),_XlLX)
+asCId.P=(90000.0*1.0)
+asCId.maxTorque=Vector3.new((9000000000.0+0x0),(9000000000.0+0x0),(9000000000.0*1.0))
+asCId.cframe=_XlLX.CFrame
+local DYJ5=Instance.new(((kPx[7]("bsXzXsqsszqGqDqWqAqGXzDz",(0x2f),5))),_XlLX)
+DYJ5.velocity=Vector3.new((0x50-0x50),(0.1+0x0),(0x0-0x0))
+DYJ5.maxForce=Vector3.new((9000000000.0*1.0),(9000000000.0+0x0),(9000000000.0+0x0))
+if agM==(((2-1)==0x1))then
+_OdzG.Character.Humanoid.PlatformStand=(((0x1+0x0)==0x1))
+end
+while agM==(((0x1+0x0)==0x1))or game:GetService(((kPx[7]("XRXGqfDADGeDVW",(0x4f),1)))).LocalPlayer.Character.Humanoid.Health==(0x141-0x141)do
+wait()
+if _DEV.l+_DEV.r~=(0x1eb-0x1eb)or _DEV.f+_DEV.b~=(0x11c-0x11c)then
+YH1vd=(kPx[9])({5,1,12,1,4,5,1,5,2,17,4},{(0.5+0x0)},YH1vd,QxNQ1)
+if YH1vd>QxNQ1 then
+YH1vd=QxNQ1
+end
+elseif not(_DEV.l+_DEV.r~=(0x0-0x0)or _DEV.f+_DEV.b~=(0x270-0x270))and YH1vd~=((0+0x133)-0x133)then
+YH1vd=(kPx[9])({5,1,12,1,15},{((1+0x167)-0x167)},YH1vd)
+if YH1vd<(0x162-0x162)then
+YH1vd=(0x0-0x0)
+end
+end
+if(_DEV.l+_DEV.r)~=(0xe8-0xe8)or(_DEV.f+_DEV.b)~=(0x59-0x59)then
+DYJ5.velocity=((game.Workspace.CurrentCamera.CoordinateFrame.lookVector*(_DEV.f+_DEV.b))+((game.Workspace.CurrentCamera.CoordinateFrame*CFrame.new(_DEV.l+_DEV.r,(_DEV.f+_DEV.b)*(0.2+0x1-0x1),(0x0-0x0)).p)-game.Workspace.CurrentCamera.CoordinateFrame.p))*YH1vd
+_LmL={f=_DEV.f,b=_DEV.b,l=_DEV.l,r=_DEV.r}
+elseif(_DEV.l+_DEV.r)==(0x111-0x111)and(_DEV.f+_DEV.b)==(0x298-0x298)and YH1vd~=(0x0-0x0)then
+DYJ5.velocity=((game.Workspace.CurrentCamera.CoordinateFrame.lookVector*(_LmL.f+_LmL.b))+((game.Workspace.CurrentCamera.CoordinateFrame*CFrame.new(_LmL.l+_LmL.r,(_LmL.f+_LmL.b)*(0.2+0x0),(0x0-0x0)).p)-game.Workspace.CurrentCamera.CoordinateFrame.p))*YH1vd
+else
+DYJ5.velocity=Vector3.new((0x41-0x41),(0xfd-0xfd),((0+0x11c)-0x11c))
+end
+asCId.cframe=game.Workspace.CurrentCamera.CoordinateFrame*CFrame.Angles(-math.rad((_DEV.f+_DEV.b)*(0x4*0xc+0x2)*YH1vd/QxNQ1),(0x11b-0x11b),(0x0-0x0))
+end
+_DEV={f=(0x0-0x0),b=(0x2c-0x2c),l=((0+0x248)-0x248),r=(0x1fc-0x1fc)}
+_LmL={f=((0+0x2fc)-0x2fc),b=(0x0-0x0),l=(0x318-0x318),r=(0x14b-0x14b)}
+YH1vd=((0+0x177)-0x177)
+asCId:Destroy()
+DYJ5:Destroy()
+_OdzG.Character.Humanoid.PlatformStand=(((0x1-0x1)==0x2))
+game.Players.LocalPlayer.Character.Animate.Disabled=((2<1))
+Bimr=(((1+1)==0x1))
+end
+end)
+local cQo
+OtMe2.MouseButton1Down:connect(function()
+cQo=OtMe2.MouseEnter:connect(function()
+while cQo do
+wait()
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame=game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame*CFrame.new((0x62-0x62),(0x12-0x11),(0x96-0x96))
+end
+end)
+end)
+OtMe2.MouseLeave:connect(function()
+if cQo then
+cQo:Disconnect()
+cQo=nil
+end
+end)
+local _JatcZ
+_m0yzI.MouseButton1Down:connect(function()
+_JatcZ=_m0yzI.MouseEnter:connect(function()
+while _JatcZ do
+wait()
+game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame=game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame*CFrame.new((0x0-0x0),-(0x27a-0x279),(0x67-0x67))
+end
+end)
+end)
+_m0yzI.MouseLeave:connect(function()
+if _JatcZ then
+_JatcZ:Disconnect()
+_JatcZ=nil
+end
+end)
+game:GetService(((kPx[7]("esARARAstbtcfb",(0xa6),1)))).LocalPlayer.CharacterAdded:Connect(function(NHvt)
+wait((0.7+0x0))
+game.Players.LocalPlayer.Character.Humanoid.PlatformStand=((0x0==0x1))
+game.Players.LocalPlayer.Character.Animate.Disabled=(((1+1)==0x1))
+end)
+WfeQL.MouseButton1Down:connect(function()
+rsj=(kPx[9])({5,1,12,1,4},{(0x4-0x3)},rsj)
+tYp.Text=rsj
+if agM==((0x0==0x0))then
+Bimr=(((1+1)==0x1))
+for iYeG=(0x2af-0x2ae),rsj do
+spawn(function()
+local ZD8CO=game:GetService(((kPx[7]("fqYGGsqWsbqcXfqfetDV",(0x16),1)))).Heartbeat
+Bimr=(((2-1)==0x1))
+local usaC=game.Players.LocalPlayer.Character
+local _lOAY=usaC and usaC:FindFirstChildWhichIsA(((kPx[7]("GfGGGYYRstsVseXA",(0xbb),2))))
+while Bimr and ZD8CO:Wait()and usaC and _lOAY and _lOAY.Parent do
+if _lOAY.MoveDirection.Magnitude>(0xcb-0xcb)then
+usaC:TranslateBy(_lOAY.MoveDirection)
+end
+end
+end)
+end
+end
+end)
+_uxD7.MouseButton1Down:connect(function()
+if rsj==((1+0x3a)-0x3a)then
+tYp.Text=((kPx[7]("VeVAVbRWRVRb",(0x1d),6)) .. (kPx[7]("eVVVbXVbRRXG",(0x1d),6)) .. (kPx[7]("DqeqRRqfzzzb",(0x1d),6)) .. (kPx[7]("XcXezf",(0x1d),6)))
+wait((0x31d-0x31c))
+tYp.Text=rsj
+else
+rsj=(kPx[9])({5,1,12,1,15},{(0x2ea-0x2e9)},rsj)
+tYp.Text=rsj
+if agM==((0x0==0x0))then
+Bimr=(((1+1)==0x1))
+for NQL4v=(0x311-0x310),rsj do
+spawn(function()
+local WOOJ=game:GetService(((kPx[7]("qGXeDDeWeYetDqRVzVVf",(0x21),6)))).Heartbeat
+Bimr=(((0x1+0x0)==0x1))
+local z1i=game.Players.LocalPlayer.Character
+local VYuAx=z1i and z1i:FindFirstChildWhichIsA(((kPx[7]("VeGsXYDWGAADDqGf",(0xd3),3))))
+while Bimr and WOOJ:Wait()and z1i and VYuAx and VYuAx.Parent do
+if VYuAx.MoveDirection.Magnitude>((0+0x3)-0x3)then
+z1i:TranslateBy(VYuAx.MoveDirection)
+end
+end
+end)
 end
 end
 end
 end)
-_G.CharacterAddedConnection=_zdV.CharacterAdded:Connect(function(_CaC)
-task.wait((0.5+0x0))
-if QdJ then
-for tJXD,Vgg in ipairs(_CaC:GetDescendants())do
-if Vgg:IsA(((NDD[7]("YeqXtttRtGcWzWzb",(0x65),1))))then
-Vgg.CanCollide=(((1+1)==0x1))
+_GchKX.MouseButton1Click:Connect(function()
+_pdX:Destroy()
+end)
+RcTF.MouseButton1Click:Connect(function()
+OtMe2.Visible=(((0x1-0x1)==0x2))
+_m0yzI.Visible=((not(0x0==0x0)))
+lD9B.Visible=((not(0x0==0x0)))
+WfeQL.Visible=((0x0==0x1))
+tYp.Visible=(((0x1-0x1)==0x2))
+_uxD7.Visible=(((0x1-0x1)==0x2))
+RcTF.Visible=((2<1))
+KfNJ9.Visible=((1<2))
+_pdX.Frame.BackgroundTransparency=(0x283-0x282)
+_GchKX.Position=UDim2.new((0x184-0x184),(0x28c-0x28c),-((1+0x128)-0x128),(0x27*0x1+0x12))
+end)
+KfNJ9.MouseButton1Click:Connect(function()
+OtMe2.Visible=(((0x1+0x0)==0x1))
+_m0yzI.Visible=(((2-1)==0x1))
+lD9B.Visible=((not(0x1==0x0)))
+WfeQL.Visible=((not(0x1==0x0)))
+tYp.Visible=((not(0x1==0x0)))
+_uxD7.Visible=(((0x1+0x0)==0x1))
+RcTF.Visible=(((2-1)==0x1))
+KfNJ9.Visible=((0x0==0x1))
+_pdX.Frame.BackgroundTransparency=(0x2a7-0x2a7)
+_GchKX.Position=UDim2.new((0x19-0x19),(0xb1-0xb1),-(0x21-0x20),(0xb*0x2+0x5))
+end)
+end
+})
+_nJWbS=(((1+1)==0x1))
+if(((2811*3729+2)%50)>=0x32)then end
+
+wz0w=(0xa*0x1+0x6)
+DfaA=nil
+Sqccv=nil
+if kPx[6](kPx[10][1])~=781179222 then error(0xe269) end
+
+_ci7:Toggle({
+Title=((kPx[7]("csADfXYAWt",(0xac),2)) .. (kPx[7]("zttsctAqGz",(0xac),2)) .. (kPx[7]("fVtfAGGWss",(0xac),2)) .. (kPx[7]("fAYeWW",(0xac),2))),
+Desc="",
+Value=(((1+1)==0x1)),
+Callback=function(_Un0)
+_nJWbS=_Un0
+if _Un0 then
+local cTpY8=game.Players.LocalPlayer.Character
+local w9JQ=cTpY8 and cTpY8:FindFirstChild(((kPx[7]("bVqVXcXDqDqzqeqe",(0x31),5))))
+if w9JQ then
+if Sqccv==nil then
+Sqccv=w9JQ.WalkSpeed
+end
+w9JQ.WalkSpeed=wz0w
+end
+DfaA=game:GetService(((kPx[7]("fGYqbDqVseqAXsezeRDW",(0x1a),1)))).Heartbeat:Connect(function()
+local L1yX=game.Players.LocalPlayer.Character
+local _ySLJh=L1yX and L1yX:FindFirstChild(((kPx[7]("XGbGsesfsfssscXc",(0xa5),5))))
+if _ySLJh and _ySLJh.WalkSpeed~=wz0w then
+_ySLJh.WalkSpeed=wz0w
+end
+end)
+print(((kPx[7]("zbcVfRAGsfGqWqcfGqtY",(0x30),4)) .. (kPx[7]("GDfDAcfscWWfsVGftAsb",(0x30),4)) .. (kPx[7]("fszGfVYtWeYVGzteYsbG",(0x30),4)) .. (kPx[7]("zYYccXAqfqGtef",(0x30),4))),wz0w)
+else
+if DfaA then
+DfaA:Disconnect()
+DfaA=nil
+end
+local SAa=game.Players.LocalPlayer.Character
+local GIvZ3=SAa and SAa:FindFirstChild(((kPx[7]("tWzqAAAzAszDzAzb",(0x5f),5))))
+if GIvZ3 then
+if Sqccv then
+GIvZ3.WalkSpeed=Sqccv
+Sqccv=nil
+end
+end
+print(((kPx[7]("VVVqRqDVXeVXVVXDcfeesRqfGsqVXfAqRAYYVXbz",(0x55),3)) .. (kPx[7]("WfzXDzfAesRtfAtfDWstGcDcAADcsfWRsYGYtD",(0x55),3))))
+end
+end
+})
+if(((1048*2847+6)%80)==0x37)then end
+
+_ci7:Slider({
+Title=((kPx[7]("XbbqDbsfDttRzeDebcbqRcAX",(0xde),3))),
+Desc="",
+Step=(0x234-0x233),
+Value={
+Default=(0xb*0x1+0x5),
+Min=(0x9*0x1+0x7),
+Max=(0x236-0x42)
+},
+Callback=function(Ni2)
+wz0w=Ni2
+if _nJWbS then
+local WNE62=game.Players.LocalPlayer.Character
+local ZUQQ=WNE62 and WNE62:FindFirstChild(((kPx[7]("tzzsAYAVAqzVzRzR",(0x60),5))))
+if ZUQQ then
+ZUQQ.WalkSpeed=Ni2
+end
+end
+end
+})
+_ci7:Toggle({
+Title=((kPx[7]("WsWWXbDesYbW",(0x57),3))),
+Desc="",
+Value=((0x0==0x1)),
+Callback=function(_aiYD)
+local WlF4=game:GetService(((kPx[7]("zqtbWAfqfXGXGR",(0xd4),1)))).LocalPlayer
+local _xL49l=game:GetService(((kPx[7]("ffGVYGfVGYYcYqGsGebG",(0x91),5))))
+local n88=WlF4.Character
+if _aiYD then
+if _G.NoclipConnection then _G.NoclipConnection:Disconnect()end
+if _G.CharacterAddedConnection then _G.CharacterAddedConnection:Disconnect()end
+if n88 then
+for q7nf,Qe8rS in ipairs(n88:GetDescendants())do
+if Qe8rS:IsA(((kPx[7]("eDVqRXVseWVVRVzc",(0x55),5))))then
+Qe8rS.CanCollide=((not(0x0==0x0)))
+end
+end
+end
+_G.NoclipConnection=_xL49l.Stepped:Connect(function()
+local kFp=WlF4.Character
+if kFp then
+for _aZXa8,_VLvdv in ipairs(kFp:GetDescendants())do
+if _VLvdv:IsA(((kPx[7]("tsfRtYtRceGfcXfc",(0xb0),6))))then
+_VLvdv.CanCollide=((2<1))
+end
+end
+end
+end)
+_G.CharacterAddedConnection=WlF4.CharacterAdded:Connect(function(_BdC)
+task.wait((0.5+0x1-0x1))
+if _aiYD then
+for ubmGG,oc5iR in ipairs(_BdC:GetDescendants())do
+if oc5iR:IsA(((kPx[7]("RzeVDRDfRGDWeWeA",(0xc3),5))))then
+oc5iR.CanCollide=(((0x1-0x1)==0x2))
 end
 end
 end
@@ -938,35 +946,35 @@ if _G.CharacterAddedConnection then
 _G.CharacterAddedConnection:Disconnect()
 _G.CharacterAddedConnection=nil
 end
-if nyQQ then
-for _o5P8,IluMj in ipairs(nyQQ:GetDescendants())do
-if IluMj:IsA(((NDD[7]("tqDqzXztzAbsAYAD",(0xa6),1))))then
-IluMj.CanCollide=(((0x1+0x0)==0x1))
+if n88 then
+for DPm,liSVi in ipairs(n88:GetDescendants())do
+if liSVi:IsA(((kPx[7]("YWcsfXGVYsYDGzGt",(0xf4),4))))then
+liSVi.CanCollide=((not(0x1==0x0)))
 end
 end
 end
 end
 end
 })
-if(((2722*1463+5)%28)==0x17)then end
+if kPx[6](kPx[10][2])~=2395263414 then error(0x901c) end
 
-v0JhK:Toggle({
-Title=((NDD[7]("GYGeVDWzWcAGWGqGsX",(0x71),2))),
+_ci7:Toggle({
+Title=((kPx[7]("cccstVbesXfWbWqWcq",(0x74),2))),
 Desc="",
-Value=(((1+1)==0x1)),
-Callback=function(_scRc)
-if _scRc then
+Value=((0x0==0x1)),
+Callback=function(rcJ)
+if rcJ then
 if _G.JumpConnection then
 _G.JumpConnection:Disconnect()
 _G.JumpConnection=nil
 end
-_G.JumpConnection=game:GetService(((NDD[7]("fYsessfteYYbqfef",(0x9),1)) .. (NDD[7]("GWAessftYRYXeAqf",(0x9),1)))).JumpRequest:Connect(function()
-local _H6UWs=game:GetService(((NDD[7]("YDYWqXWzeRqeXc",(0x96),2)))).LocalPlayer
-local KJD5=_H6UWs.Character
-if KJD5 then
-local kev=KJD5:FindFirstChildOfClass(((NDD[7]("GXtsGVYteWbbccfq",(0xc5),3))))
-if kev then
-kev:ChangeState(Enum.HumanoidStateType.Jumping)
+_G.JumpConnection=game:GetService(((kPx[7]("GffXGVcG",(0xf9),4)) .. (kPx[7]("Yzczctct",(0xf9),4)) .. (kPx[7]("fcGXGVcG",(0xf9),4)) .. (kPx[7]("ftccGzGt",(0xf9),4)))).JumpRequest:Connect(function()
+local m0v=game:GetService(((kPx[7]("YXfqYzYebqbsbV",(0x3),1)))).LocalPlayer
+local _UyO6V=m0v.Character
+if _UyO6V then
+local YVac=_UyO6V:FindFirstChildOfClass(((kPx[7]("DYecVfRDVszeAVVq",(0x11),6))))
+if YVac then
+YVac:ChangeState(Enum.HumanoidStateType.Jumping)
 end
 end
 end)
@@ -978,4294 +986,4329 @@ end
 end
 end
 })
-if NDD[6](NDD[10][2])~=1980653244 then error(0x4bea) end
+ubYJe=game:GetService(((kPx[7]("zqtttcWstttbtX",(0x6f),5))))
+Rzdax=ubYJe.LocalPlayer
+if kPx[6](kPx[10][3])~=1191412570 then error(0xa6fb) end
 
-gti=game:GetService(((NDD[7]("cbXeXXXzteXDXV",(0x43),5))))
-if NDD[6](NDD[10][3])~=452822159 then error(0x1006) end
+_th3=game:GetService(((kPx[7]("qesRsXqXqVbGbYqbXfXY",(0x2f),4))))
+Kc6y=(0x1d*0x2+0xc)
+DPNIi=(((0x1-0x1)==0x2))
+_eBaZr=Kc6y
+if kPx[6](kPx[10][4])~=1624772393 then error(0xed1b) end
 
-YUa8=gti.LocalPlayer
-_Aw8=game:GetService(((NDD[7]("cqRDzzDsDeDfDcVbAbbY",(0xdd),6))))
-_Z2x=(0xe*0x2+0x2a)
-if NDD[6](NDD[10][4])~=3144078948 then error(0x9948) end
+of0=nil
+if kPx[6](kPx[10][5])~=1208147624 then error(0x8173) end
 
-d2S=((2<1))
-if(((1635*1438+2)%42)==0x0)then end
-
-ikyy=_Z2x
-Hjsu=nil
-if(((3700*1812+6)%84)==0x2c)then end
-
-Mb1=function(O3xeq)
-local e0tU=workspace.CurrentCamera
-if(((3198*3832+4)%57)==0xf)then end
-if e0tU then
-e0tU.FieldOfView=O3xeq
+_vGclr=function(LsO)
+local CMC3=workspace.CurrentCamera
+if CMC3 then
+CMC3.FieldOfView=LsO
 end
 end
-UW1V=function()
-if d2S then
-Mb1(ikyy)
+if(((1106*1517+3)%27)==0x3)then end
+
+_qzJ=function()
+if DPNIi then
+_vGclr(_eBaZr)
 else
-if(((787*2446+5)%13)==0xc)then end
-Mb1(_Z2x)
+if(((44*1339+6)%21)>=0x15)then end
+_vGclr(Kc6y)
 end
 end
-v0JhK:Toggle({
-Title=((NDD[7]("tXXGXc",(0x89),3))),
+if(((2889*3721+1)%23)==0x1)then end
+
+_ci7:Toggle({
+Title=((kPx[7]("fbcYGY",(0x7),2))),
 Desc="",
-Value=(((0x1-0x1)==0x2)),
-Callback=function(B9Lzw)
-d2S=B9Lzw
-if B9Lzw then
-Mb1(ikyy)
-if not Hjsu then
-Hjsu=YUa8.CharacterAdded:Connect(UW1V)
+Value=((0x0==0x1)),
+Callback=function(DxmGE)
+DPNIi=DxmGE
+if DxmGE then
+_vGclr(_eBaZr)
+if not of0 then
+of0=Rzdax.CharacterAdded:Connect(_qzJ)
 end
 else
-Mb1(_Z2x)
-if Hjsu then
-Hjsu:Disconnect()
-Hjsu=nil
+_vGclr(Kc6y)
+if of0 then
+of0:Disconnect()
+of0=nil
 end
 end
 end
 })
-v0JhK:Slider({
-Title=((NDD[7]("efbcGXzeWXDebDsAYVeW",(0x66),3))),
+_ci7:Slider({
+Title=((kPx[7]("fWfVfDYYXYzezRDGzzWG",(0xc8),4))),
 Desc="",
-Step=(0x1c0-0x1bf),
+Step=(0x1c-0x1b),
 Value={
-Default=_Z2x,
-Min=(0x7a-0x34),
-Max=(0xf*0x8+0x0)
+Default=Kc6y,
+Min=(0x17*0x2+0x18),
+Max=(0x2dc-0x264)
 },
-Callback=function(Zxd)
-ikyy=Zxd
-if d2S then
-Mb1(Zxd)
+Callback=function(_I3wcd)
+_eBaZr=_I3wcd
+if DPNIi then
+_vGclr(_I3wcd)
 end
 end
 })
-v0JhK:Toggle({
-Title=((NDD[7]("WAGzfeeqsqVs",(0xb5),1))),
+if kPx[6](kPx[10][6])~=539404022 then error(0x342b) end
+
+_ci7:Toggle({
+Title=((kPx[7]("RettfzRbfRGc",(0x12),4))),
 Desc="",
 Value=((not(0x0==0x0))),
-Callback=function(_iZJ)
-if _iZJ then
-game.Lighting.Ambient=Color3.new((0x1db-0x1da),(0x318-0x317),((1+0x28b)-0x28b))
+Callback=function(Q1cN)
+if Q1cN then
+game.Lighting.Ambient=Color3.new((0xd0-0xcf),(0x171-0x170),(0x107-0x106))
 else
-game.Lighting.Ambient=Color3.new((0.3+0x1-0x1),(0.3+0x1-0x1),(0.3*1.0))
+game.Lighting.Ambient=Color3.new((0.3+0x1-0x1),(0.3+0x1-0x1),(0.3+0x1-0x1))
 end
 end
 })
-v0JhK:Button({
-Title=((NDD[7]("cXVDAzRXbzVA",(0x6),4))),
+if kPx[6](kPx[10][1])~=781179222 then error(0x949e) end
+
+_ci7:Button({
+Title=((kPx[7]("GDYfqXGDYRDY",(0xd5),6))),
 Desc="",
 Callback=function()
-local _hGMJK=game:GetService(((NDD[7]("fVfeffWAYGWWYs",(0x7d),6))))
-local _jIg=game:GetService(((NDD[7]("AAbsVbGbAGAXAcGzGesc",(0xd6),4))))
-local sM6M=_hGMJK.LocalPlayer
-local function wLNmg()
-local _posy=sM6M.Character
-if not _posy or not _posy.Parent then
-_posy=sM6M.CharacterAdded:Wait()
+local _RTAR=game:GetService(((kPx[7]("XVesqtYDfYbAfs",(0x76),3))))
+local G88Qo=game:GetService(((kPx[7]("DbeWeteeesRDzcRARAAX",(0x47),2))))
+local YbqX=_RTAR.LocalPlayer
+local function AYL()
+local FGs3=YbqX.Character
+if not FGs3 or not FGs3.Parent then
+FGs3=YbqX.CharacterAdded:Wait()
 end
-return _posy
+return FGs3
 end
-local _kl7uQ=wLNmg()
-local SF5=_kl7uQ:WaitForChild(((NDD[7]("DGtWqXVDXGDWDttV",(0x7c),3))))
-local bccN=_kl7uQ:WaitForChild(((NDD[7]("XqcbRWcY",(0xd3),5)) .. (NDD[7]("RARYRGcG",(0xd3),5)) .. (NDD[7]("tzRYReRG",(0xd3),5)) .. (NDD[7]("tbRcccRG",(0xd3),5))))
-local LT9s=sM6M:WaitForChild(((NDD[7]("sbffGbYsYbqRWzqAWD",(0x72),6))))
-for ctW,K2cYA in pairs(LT9s:GetChildren())do
-if K2cYA.Name==((NDD[7]("szAqsDse",(0x5),1)) .. (NDD[7]("GqAGfXss",(0x5),1)) .. (NDD[7]("AAsWfYsc",(0x5),1)) .. (NDD[7]("AAsVAbAe",(0x5),1)))then
-K2cYA:Destroy()
-end
-end
-local nvcf9=Instance.new(((NDD[7]("GsAeADGVGYGAYzGfsY",(0xe9),4))))
-nvcf9.Name=((NDD[7]("DVzXfWAVVRWq",(0xb5),3)) .. (NDD[7]("AVAteefbDRbY",(0xb5),3)) .. (NDD[7]("fefDqXXY",(0xb5),3)))
-nvcf9.Parent=LT9s
-local _XYis=Instance.new(((NDD[7]("GYGtAcAfYcGzGsGesGse",(0xec),4))))
-_XYis.Size=UDim2.new(((0+0x187)-0x187),(0x281-0x21d),((0+0x27e)-0x27e),(0x708-0x6d6))
-_XYis.Position=UDim2.new((0.5+0x0),-((50+0x1d4)-0x1d4),(0.1*1.0),(0x129-0x129))
-_XYis.Text=((NDD[7]("tAXsXzqGqXfsXGXbYqteRDqVDRXqeY",(0x17),2)))
-_XYis.BackgroundColor3=Color3.fromRGB(((255+0xc3)-0xc3),(0x2b4-0x2b4),(0x0-0x0))
-_XYis.Parent=nvcf9
-local jxPo=(((1+1)==0x1))
-local hFA=nil
-local Mef={}
-local function jOo()
-Mef={}
-for mcn,JpT in ipairs(_kl7uQ:GetDescendants())do
-if JpT:IsA(((NDD[7]("bbbeAVGeGXAssRYG",(0xed),2))))then
-table.insert(Mef,{JpT,JpT.Transparency})
-JpT.Transparency=(0.5*1.0)
+local cu43=AYL()
+local v2IJG=cu43:WaitForChild(((kPx[7]("seccGWYtGXYRYqsf",(0x5),4))))
+local lty6=cu43:WaitForChild(((kPx[7]("cXWzfbWVcGWV",(0x19),3)) .. (kPx[7]("VqtzWbcefYtD",(0x19),3)) .. (kPx[7]("bscRbYqR",(0x19),3))))
+local _ojr=YbqX:WaitForChild(((kPx[7]("btbfGcDsVXADDRGAYz",(0x4e),3))))
+for _U47QW,RTL1B in pairs(_ojr:GetChildren())do
+if RTL1B.Name==((kPx[7]("GVYfYccb",(0xa3),6)) .. (kPx[7]("GAGzYzst",(0xa3),6)) .. (kPx[7]("cbYecfYc",(0xa3),6)) .. (kPx[7]("fVctcVYc",(0xa3),6)))then
+RTL1B:Destroy()
 end
 end
+local _Mlp11=Instance.new(((kPx[7]("ttfsWtctctGDYWYDGc",(0xa1),6))))
+_Mlp11.Name=((kPx[7]("RYDeeGDD",(0xc5),5)) .. (kPx[7]("DeDWDqDA",(0xc5),5)) .. (kPx[7]("etVVDRDb",(0xc5),5)) .. (kPx[7]("etVfRcVD",(0xc5),5)))
+_Mlp11.Parent=_ojr
+local f0YSa=Instance.new(((kPx[7]("DseWVzVbRtDbzfAAzYzR",(0x8),6))))
+f0YSa.Size=UDim2.new((0xd1-0xd1),(0xd*0x2+0x4a),(0x17b-0x17b),(0x6*0x2+0x26))
+f0YSa.Position=UDim2.new((0.5+0x0),-((50+0x22b)-0x22b),(0.1+0x0),((0+0x174)-0x174))
+f0YSa.Text=((kPx[7]("AAeeVGzVRzDqttDeDftbVfVzXAqAXe",(0xa6),5)))
+f0YSa.BackgroundColor3=Color3.fromRGB((0x46c-0x36d),(0x353-0x353),((0+0x37e)-0x37e))
+f0YSa.Parent=_Mlp11
+local yLkQ=((2<1))
+local dY9qq=nil
+local lEZz={}
+local function ZwF()
+lEZz={}
+for SpXO3,pSz in ipairs(cu43:GetDescendants())do
+if pSz:IsA(((kPx[7]("qRscYssXqcbbbebz",(0x21),4))))then
+table.insert(lEZz,{pSz,pSz.Transparency})
+pSz.Transparency=(0.5*1.0)
 end
-local function FAi()
-for _hSP,iDC62 in ipairs(Mef)do
-local mDG=iDC62[(0x102-0x101)]
-local mk3eN=iDC62[(0x33c-0x33a)]
-if mDG and mDG.Parent then
-mDG.Transparency=mk3eN
 end
 end
-Mef={}
+local function _rOci()
+for evl,maC8 in ipairs(lEZz)do
+local ODDW=maC8[(0x168-0x167)]
+local Gprz=maC8[(0x42-0x40)]
+if ODDW and ODDW.Parent then
+ODDW.Transparency=Gprz
 end
-local function ZlbF()
-if hFA then return end
-jOo()
-hFA=_jIg.Heartbeat:Connect(function()
-if not bccN or not bccN.Parent then
+end
+lEZz={}
+end
+local function V9cpc()
+if dY9qq then return end
+ZwF()
+dY9qq=G88Qo.Heartbeat:Connect(function()
+if not lty6 or not lty6.Parent then
 return
 end
-local SWr4T=bccN.CFrame
-local _X7i4I=SWr4T*CFrame.new(((0+0x315)-0x315),-(0x8642*0x2+0x200bc),(0x247-0x247))
-bccN.CFrame=_X7i4I
-SF5.CameraOffset=_X7i4I:ToObjectSpace(CFrame.new(SWr4T.Position)).Position
-_jIg.RenderStepped:Wait()
-bccN.CFrame=SWr4T
-SF5.CameraOffset=Vector3.new((0x363-0x363),((0+0x170)-0x170),(0x18a-0x18a))
+local hiyQ2=lty6.CFrame
+local _JCF=hiyQ2*CFrame.new((0x363-0x363),-(0x30fd4-0x294),((0+0x2fb)-0x2fb))
+lty6.CFrame=_JCF
+v2IJG.CameraOffset=_JCF:ToObjectSpace(CFrame.new(hiyQ2.Position)).Position
+G88Qo.RenderStepped:Wait()
+lty6.CFrame=hiyQ2
+v2IJG.CameraOffset=Vector3.new((0x8f-0x8f),((0+0x1c8)-0x1c8),(0x0-0x0))
 end)
 end
-local function _XCP()
-if hFA then
-hFA:Disconnect()
-hFA=nil
+local function ry3()
+if dY9qq then
+dY9qq:Disconnect()
+dY9qq=nil
 end
-FAi()
-if bccN and bccN.Parent then
-bccN.CFrame=bccN.CFrame
+_rOci()
+if lty6 and lty6.Parent then
+lty6.CFrame=lty6.CFrame
 end
-if SF5 then
-SF5.CameraOffset=Vector3.new((0x0-0x0),(0x0-0x0),(0x26c-0x26c))
+if v2IJG then
+v2IJG.CameraOffset=Vector3.new((0x0-0x0),((0+0xb9)-0xb9),(0x1fe-0x1fe))
 end
 end
-local function _uRVj()
-jxPo=(NDD[9])({16,1,4},{},jxPo)
-if jxPo then
-ZlbF()
-_XYis.Text=((NDD[7]("YRYXWVXccsbXXccDVWzsRWGAbfzbse",(0x2d),6)))
-_XYis.BackgroundColor3=Color3.fromRGB((0x248-0x248),(0x9*0x1c+0x3),((0+0x277)-0x277))
+local function _nN6Fv()
+yLkQ=(kPx[9])({5,1,2},{},yLkQ)
+if yLkQ then
+V9cpc()
+f0YSa.Text=((kPx[7]("GDYbcfXtfWGceqtDzbRftcebbDXDXf",(0xad),1)))
+f0YSa.BackgroundColor3=Color3.fromRGB((0x0-0x0),(0xaf5-0x9f6),(0x0-0x0))
 else
-_XCP()
-_XYis.Text=((NDD[7]("XVXVWDtGAeXfteWqVbsRYRbDszWbWt",(0x71),3)))
-_XYis.BackgroundColor3=Color3.fromRGB((0x9f6-0x8f7),(0x1de-0x1de),(0xc0-0xc0))
+ry3()
+f0YSa.Text=((kPx[7]("WYccbGtGbzYGfAbcqfcAsfbseRVAeX",(0x4c),4)))
+f0YSa.BackgroundColor3=Color3.fromRGB((0x26e-0x16f),(0x377-0x377),(0x103-0x103))
 end
 end
-_XYis.MouseButton1Click:Connect(_uRVj)
-sM6M.CharacterAdded:Connect(function(Rxm)
-_kl7uQ=Rxm
-SF5=_kl7uQ:WaitForChild(((NDD[7]("XXWsfVWtRWebzcAq",(0xf5),3))))
-bccN=_kl7uQ:WaitForChild(((NDD[7]("AsYtYDesqtqqXWtR",(0x30),1)) .. (NDD[7]("GtWsYVqeWqqttbXR",(0x30),1))))
-if jxPo then
-_XCP()
-ZlbF()
+f0YSa.MouseButton1Click:Connect(_nN6Fv)
+YbqX.CharacterAdded:Connect(function(_W37)
+cu43=_W37
+v2IJG=cu43:WaitForChild(((kPx[7]("eqVWRbVsVzVfVbVA",(0x53),5))))
+lty6=cu43:WaitForChild(((kPx[7]("VeVcVARGzYVt",(0x18),6)) .. (kPx[7]("VWVGRReXRGzf",(0x18),6)) .. (kPx[7]("RfRXRtVX",(0x18),6))))
+if yLkQ then
+ry3()
+V9cpc()
 end
 end)
 end
 })
-v0JhK:Button({
-Title=((NDD[7]("fVWVtfYsWAcV",(0xb9),6))),
+_ci7:Button({
+Title=((kPx[7]("AbAfzeXVAbVb",(0x4c),3))),
 Callback=function()
-local _Oxj=Instance.new(((NDD[7]("tftbRfXfcfRccYzcDG",(0x4c),2))))
-local qxRC=Instance.new(((NDD[7]("ezWVeGqbXf",(0x40),1))))
-local oxse=Instance.new(((NDD[7]("bRVzVXAfbA",(0xd5),6))))
-local khw3z=Instance.new(((NDD[7]("fXbWGAbzRtAesAfzcXeq",(0x44),3))))
-local _cZ4=Instance.new(((NDD[7]("bDVDsGVqAXGffR",(0xf1),2))))
-local cT8D7=Instance.new(((NDD[7]("qfeDtRtYXbqYcVRzcscc",(0x29),6))))
-local R89H=Instance.new(((NDD[7]("XRXDXfcRXVzADDzfzR",(0x8),6))))
-local Elm=Instance.new(((NDD[7]("RfRWzRzfReVtVWVRbf",(0xe0),6))))
-local Cnv=Instance.new(((NDD[7]("GsszYYWRWbqYqcXbts",(0x24),1))))
-local vc9d=Instance.new(((NDD[7]("XttzebeeRbtAtqXRXWcR",(0x60),4))))
-local _pohki=Instance.new(((NDD[7]("XDYGzWcXYVAAXYRXVb",(0xcc),3))))
-local Vgtj=Instance.new(((NDD[7]("btbsVAAXAfbXGYsGGeGV",(0xb4),6))))
-local _oxj=Instance.new(((NDD[7]("VeADAVAqGzYqsRsbYtWA",(0xcc),2))))
-local G6Lq=Instance.new(((NDD[7]("WqqeqYtbqR",(0x5a),6))))
-local _p2FU=Instance.new(((NDD[7]("YGfWsefAqeYXYVYYWbWY",(0x19),4))))
-local s7Vt=Instance.new(((NDD[7]("VXVWVRAsfRGXsRfqWcWq",(0xcd),1))))
-_Oxj.Name=((NDD[7]("VsRWGsDADRbAfbVtbfVesY",(0x6),2)))
-_Oxj.Parent=game.CoreGui
-_Oxj.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
-qxRC.Name=((NDD[7]("YtYWYReA",(0xbc),2)))
-qxRC.Parent=_Oxj
-qxRC.Active=((0x0==0x0))
-qxRC.BackgroundColor3=Color3.fromRGB((0x0-0x0),((150+0x1f0)-0x1f0),(0xd2-0x13))
-qxRC.BorderSizePixel=(0x1bb-0x1bb)
-qxRC.Draggable=(((2-1)==0x1))
-qxRC.Position=UDim2.new((0.482438415*1.0),(0x327-0x327),(0.454874992+0x0),(0x2cd-0x2cd))
-qxRC.Size=UDim2.new((0x0-0x0),(0x1284-0x1197),(0x0-0x0),(0x4*0x6+0x3))
-oxse.Name=((NDD[7]("fRfcYDffqqYcWbtR",(0xaf),2)))
-oxse.Parent=qxRC
-oxse.BackgroundColor3=Color3.fromRGB(((80+0x14f)-0x14f),((80+0x1cf)-0x1cf),(0x13b-0xeb))
-oxse.BorderSizePixel=(0x169-0x169)
-oxse.Draggable=(((0x1+0x0)==0x1))
-oxse.Position=UDim2.new(-(0.00200000009*1.0),(0x111-0x111),(0.989000022*1.0),((0+0x141)-0x141))
-oxse.Size=UDim2.new((0x2e3-0x2e3),(0x1f5-0x108),(0x2bd-0x2bd),(0x16*0x6+0x7))
-khw3z.Name=((NDD[7]("eWqAXXtXtRRscWzGDzDRVcbYGA",(0x59),1)))
-khw3z.Parent=oxse
-khw3z.BackgroundColor3=Color3.fromRGB((0x195-0x195),(0x3*0x32+0x0),(0xb31-0xa72))
-khw3z.BorderSizePixel=((0+0x261)-0x261)
-khw3z.Position=UDim2.new(-(0.000210968778*1.0),(0xd-0xd),-(0.00395679474*1.0),(0x318-0x318))
-khw3z.Size=UDim2.new((0xe5-0xe5),(0x2*0x76+0x1),((0+0x11e)-0x11e),((27+0x138)-0x138))
-khw3z.Font=Enum.Font.SourceSans
-khw3z.Text=((NDD[7]("ebYAAqWcYzWc",(0x24),5)))
-khw3z.TextColor3=Color3.fromRGB((0x15*0x2+0xd5),(0x219-0x11a),(0x25*0x2+0xb5))
-khw3z.TextScaled=(((0x1+0x0)==0x1))
-khw3z.TextSize=(14.0+0x1-0x1)
-khw3z.TextWrapped=(((2-1)==0x1))
-_cZ4.Name=((NDD[7]("ccXDeXRqbztc",(0xd),2)))
-_cZ4.Parent=oxse
-_cZ4.BackgroundColor3=Color3.fromRGB((0x6a5-0x666),(0x6a5-0x666),(0x1e1-0x1a2))
-_cZ4.BorderColor3=Color3.fromRGB((0xe4-0xe4),(0x17-0x17),(0x776-0x6b7))
-_cZ4.BorderSizePixel=((0+0x5f)-0x5f)
-_cZ4.Position=UDim2.new((0.445025861+0x1-0x1),(0x252-0x252),(0.402877688*1.0),(0x3f-0x3f))
-_cZ4.Size=UDim2.new((0x0-0x0),((111+0x37a)-0x37a),((0+0x2f9)-0x2f9),(0x12*0x1+0xf))
-_cZ4.Font=Enum.Font.SourceSans
-_cZ4.PlaceholderColor3=Color3.fromRGB((0x16a-0x6b),(0x1e7-0xe8),(0x35*0x2+0x95))
-_cZ4.Text=((NDD[7]("fVze",(0x3d),5)))
-_cZ4.TextColor3=Color3.fromRGB((0x22dd-0x21de),((255+0x303)-0x303),(0x12b-0x2c))
-_cZ4.TextScaled=((1<2))
-_cZ4.TextSize=(14.0+0x1-0x1)
-_cZ4.TextWrapped=(((2-1)==0x1))
-cT8D7.Name=((NDD[7]("ebWDYW",(0x38),4)))
-cT8D7.Parent=oxse
-cT8D7.BackgroundColor3=Color3.fromRGB((0x2e7-0x2e7),(0x22*0x4+0xe),(0xe2d-0xd6e))
-cT8D7.BorderSizePixel=(0x0-0x0)
-cT8D7.Position=UDim2.new((0.0759493634+0x1-0x1),(0x338-0x338),(0.705797076*1.0),(0x34f-0x34f))
-cT8D7.Size=UDim2.new((0x0-0x0),((199+0x1dc)-0x1dc),(0x1e0-0x1e0),(0xa*0x3+0x2))
-cT8D7.Font=Enum.Font.SourceSans
-cT8D7.Text=((NDD[7]("WRWRqzqYqbXb",(0x9d),2)))
-cT8D7.TextColor3=Color3.fromRGB((0x19e6-0x18e7),(0x1e*0x8+0xf),(0x1b*0x9+0xc))
-cT8D7.TextScaled=(((2-1)==0x1))
-cT8D7.TextSize=(14.0+0x1-0x1)
-cT8D7.TextWrapped=((1<2))
-cT8D7.MouseButton1Click:Connect(function()
-local GDrUw=game.Players.LocalPlayer.Character.HumanoidRootPart
-cT8D7.Visible=((2<1))
-Cnv.Text=((NDD[7]("teeG",(0x4d),6)))
-Cnv.TextColor3=Color3.fromRGB(((0+0x65)-0x65),(0x1ee1-0x1de2),(0x137-0x137))
-vc9d.Visible=((0x0==0x0))
-G6Lq.Visible=(((0x1+0x0)==0x1))
-local tKe=Instance.new(((NDD[7]("RYVDceVbRXAAARRGVzcYtVDY",(0x87),3))),GDrUw)
-local rt1L=Instance.new(((NDD[7]("fXVGqceARzeYcVYY",(0x17),3))),GDrUw)
-tKe.MaxForce=Vector3.new(math.huge,math.huge,math.huge)
-game:GetService(((NDD[7]("RqXYtARttDcecYRqRVRz",(0xc8),5)))).RenderStepped:connect(function()
-rt1L.MaxTorque=Vector3.new(math.huge,math.huge,math.huge)
-rt1L.D=(0x19a28-0x186a0)
-rt1L.P=(0x833f*0x2+0x8022)
-rt1L.CFrame=game.Workspace.CurrentCamera.CFrame
+local cvB=Instance.new(((kPx[7]("sfqbXReeDVRzDGRAAG",(0x57),1))))
+local IQ9u=Instance.new(((kPx[7]("GbfWcscAGV",(0xef),4))))
+local aW1=Instance.new(((kPx[7]("AzARWWAsfX",(0x23),2))))
+local xIRGz=Instance.new(((kPx[7]("eDVzzWzXtGzDzWAYzRzt",(0xdc),5))))
+local lin=Instance.new(((kPx[7]("XzXfqVqRbWXqXW",(0x2e),5))))
+local _Yuji=Instance.new(((kPx[7]("ffYsGqGtcVYfYqYRGYGX",(0x10),5))))
+local UO7Lw=Instance.new(((kPx[7]("WVAWzfAcWWzWzWzztV",(0x63),5))))
+local vpn=Instance.new(((kPx[7]("cccYGeGccbsqbYbesc",(0x82),6))))
+local s6h=Instance.new(((kPx[7]("YRsesYbRqXsqbeqYDR",(0xa1),2))))
+local _Hl345=Instance.new(((kPx[7]("AWAsAqWAWYGAtGtbctGX",(0xf5),2))))
+local tULT=Instance.new(((kPx[7]("RsRDVVVYAfzfzszqzs",(0x8c),4))))
+local _AKHQ=Instance.new(((kPx[7]("XDszqWqXbGqDqWXYqRqt",(0xac),5))))
+local _TsU=Instance.new(((kPx[7]("csGDYGsYXqsssVstbXsR",(0x9a),5))))
+local _gFq=Instance.new(((kPx[7]("DfRcVcVfVt",(0xd7),5))))
+local _XtMv=Instance.new(((kPx[7]("sRefXDsteqRWcsVRRYtR",(0xc9),3))))
+local _QDL=Instance.new(((kPx[7]("VWRDRqztAeVtWVWXWAAb",(0xee),6))))
+cvB.Name=((kPx[7]("eeVWzzAbDRtetscAsXczqt",(0x9b),1)))
+cvB.Parent=game.CoreGui
+cvB.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+IQ9u.Name=((kPx[7]("DAzDeqAf",(0xe3),3)))
+IQ9u.Parent=cvB
+IQ9u.Active=((0x0==0x0))
+IQ9u.BackgroundColor3=Color3.fromRGB((0x318-0x318),(0x11d-0x87),(0x1b9b-0x1adc))
+IQ9u.BorderSizePixel=(0x0-0x0)
+IQ9u.Draggable=(((0x1+0x0)==0x1))
+IQ9u.Position=UDim2.new((0.482438415+0x0),(0x183-0x183),(0.454874992*1.0),(0x2c5-0x2c5))
+IQ9u.Size=UDim2.new((0x0-0x0),((237+0x144)-0x144),(0x4c-0x4c),(0x17*0x1+0x4))
+aW1.Name=((kPx[7]("ReVscYDtbtbeeXDf",(0x93),3)))
+aW1.Parent=IQ9u
+aW1.BackgroundColor3=Color3.fromRGB((0x178-0x128),(0x25*0x2+0x6),((80+0x17c)-0x17c))
+aW1.BorderSizePixel=(0x24a-0x24a)
+aW1.Draggable=(((2-1)==0x1))
+aW1.Position=UDim2.new(-(0.00200000009+0x0),(0x11b-0x11b),(0.989000022+0x0),((0+0x106)-0x106))
+aW1.Size=UDim2.new((0x0-0x0),((237+0x37f)-0x37f),(0x1d0-0x1d0),((139+0x18)-0x18))
+xIRGz.Name=((kPx[7]("zztctzWztVtRWftsWbtVWtcccc",(0x6e),5)))
+xIRGz.Parent=aW1
+xIRGz.BackgroundColor3=Color3.fromRGB((0x9c-0x9c),(0x27*0x3+0x21),(0x26*0x2+0x73))
+xIRGz.BorderSizePixel=(0x7c-0x7c)
+xIRGz.Position=UDim2.new(-(0.000210968778+0x0),(0x1d-0x1d),-(0.00395679474*1.0),(0x0-0x0))
+xIRGz.Size=UDim2.new(((0+0x30b)-0x30b),(0x3a6-0x2b9),(0x2a8-0x2a8),(0x3b1-0x396))
+xIRGz.Font=Enum.Font.SourceSans
+xIRGz.Text=((kPx[7]("eqRWWVzszzWs",(0x96),1)))
+xIRGz.TextColor3=Color3.fromRGB(((255+0x31b)-0x31b),(0x16c-0x6d),(0x13d-0x3e))
+xIRGz.TextScaled=((1<2))
+xIRGz.TextSize=(14.0+0x0)
+xIRGz.TextWrapped=((not(0x1==0x0)))
+lin.Name=((kPx[7]("eVWqtqRetbes",(0xf7),1)))
+lin.Parent=aW1
+lin.BackgroundColor3=Color3.fromRGB(((63+0x19a)-0x19a),(0x1d1-0x192),((63+0x341)-0x341))
+lin.BorderColor3=Color3.fromRGB((0x0-0x0),(0x99-0x99),(0x294-0x1d5))
+lin.BorderSizePixel=(0xf2-0xf2)
+lin.Position=UDim2.new((0.445025861*1.0),(0x278-0x278),(0.402877688+0x1-0x1),(0x15d-0x15d))
+lin.Size=UDim2.new((0x307-0x307),(0x156-0xe7),(0x8-0x8),(0x34c-0x32b))
+lin.Font=Enum.Font.SourceSans
+lin.PlaceholderColor3=Color3.fromRGB(((255+0x9c)-0x9c),(0x232-0x133),(0x66*0x2+0x33))
+lin.Text=((kPx[7]("fscz",(0x38),3)))
+lin.TextColor3=Color3.fromRGB((0x6f9-0x5fa),(0x25*0x2+0xb5),((255+0xeb)-0xeb))
+lin.TextScaled=((1<2))
+lin.TextSize=(14.0+0x0)
+lin.TextWrapped=((0x0==0x0))
+_Yuji.Name=((kPx[7]("XDVceR",(0x88),3)))
+_Yuji.Parent=aW1
+_Yuji.BackgroundColor3=Color3.fromRGB((0x0-0x0),((150+0x343)-0x343),(0xb31-0xa72))
+_Yuji.BorderSizePixel=((0+0x25f)-0x25f)
+_Yuji.Position=UDim2.new((0.0759493634*1.0),(0x19f-0x19f),(0.705797076+0x0),(0x2f4-0x2f4))
+_Yuji.Size=UDim2.new(((0+0x288)-0x288),(0x5e*0x2+0xb),(0x10b-0x10b),(0x32c-0x30c))
+_Yuji.Font=Enum.Font.SourceSans
+_Yuji.Text=((kPx[7]("eYRXVAAAzWtf",(0x94),1)))
+_Yuji.TextColor3=Color3.fromRGB((0x2*0x7f+0x1),((255+0x85)-0x85),(0x1de2-0x1ce3))
+_Yuji.TextScaled=((0x0==0x0))
+_Yuji.TextSize=(14.0*1.0)
+_Yuji.TextWrapped=((0x0==0x0))
+_Yuji.MouseButton1Click:Connect(function()
+local _QcCwU=game.Players.LocalPlayer.Character.HumanoidRootPart
+_Yuji.Visible=((0x0==0x1))
+s6h.Text=((kPx[7]("WDfW",(0x23),2)))
+s6h.TextColor3=Color3.fromRGB(((0+0x250)-0x250),(0x18a-0x8b),(0x0-0x0))
+_Hl345.Visible=((0x0==0x0))
+_gFq.Visible=(((2-1)==0x1))
+local dCi=Instance.new(((kPx[7]("tzctVYcsWezVVtRYbstqbRRW",(0xed),3))),_QcCwU)
+local _Lgg9n=Instance.new(((kPx[7]("fVbVbqsqXRsfbssz",(0x9e),5))),_QcCwU)
+dCi.MaxForce=Vector3.new(math.huge,math.huge,math.huge)
+game:GetService(((kPx[7]("sRRDqefXtqcsDqzGzGGY",(0x71),3)))).RenderStepped:connect(function()
+_Lgg9n.MaxTorque=Vector3.new(math.huge,math.huge,math.huge)
+_Lgg9n.D=(0x47c*0x2+0xa90)
+_Lgg9n.P=(0x231860-0x2191c0)
+_Lgg9n.CFrame=game.Workspace.CurrentCamera.CFrame
 end)
 end)
-R89H.Name=((NDD[7]("tqXAcXcsRqcs",(0x20),6)))
-R89H.Parent=oxse
-R89H.BackgroundColor3=Color3.fromRGB((0x1b*0x2+0x1a),(0x2ce-0x27e),(0x3b2-0x362))
-R89H.BorderSizePixel=(0x0-0x0)
-R89H.Position=UDim2.new((0.0759493634+0x1-0x1),(0xdd-0xdd),(0.402877688*1.0),((0+0x70)-0x70))
-R89H.Size=UDim2.new((0x0-0x0),(0xc4-0x6d),(0x0-0x0),(0x460-0x440))
-R89H.ZIndex=(0x0-0x0)
-R89H.Font=Enum.Font.SourceSans
-R89H.Text=((NDD[7]("WzsDXGqWctsb",(0x6c),3)))
-R89H.TextColor3=Color3.fromRGB((0x54*0x2+0x57),((255+0x71)-0x71),(0x1de2-0x1ce3))
-R89H.TextScaled=((0x0==0x0))
-R89H.TextSize=(14.0+0x1-0x1)
-R89H.TextWrapped=((1<2))
-Elm.Name=((NDD[7]("ztRbDcRs",(0x10),6)))
-Elm.Parent=oxse
-Elm.BackgroundColor3=Color3.fromRGB((0x26*0x2+0x4),((80+0x276)-0x276),(0x1f*0x2+0x12))
-Elm.BorderSizePixel=((0+0x347)-0x347)
-Elm.Position=UDim2.new((0.299983799*1.0),(0x25b-0x25b),(0.239817441+0x0),(0x11-0x11))
-Elm.Size=UDim2.new(((0+0x15f)-0x15f),(0xc9e-0xc49),(0xe6-0xe6),(0x34d-0x33e))
-Elm.Font=Enum.Font.SourceSans
-Elm.Text=((NDD[7]("DAqtqzYAVWttXb",(0xdc),3)))
-Elm.TextColor3=Color3.fromRGB((0x2bf-0x1c0),(0x1b*0x9+0xc),(0x15*0x2+0xd5))
-Elm.TextScaled=((1<2))
-Elm.TextSize=(14.0+0x1-0x1)
-Elm.TextWrapped=(((0x1+0x0)==0x1))
-Cnv.Name=((NDD[7]("qfGzYAsqYX",(0xb),3)))
-Cnv.Parent=oxse
-Cnv.BackgroundColor3=Color3.fromRGB((0xc80-0xc30),(0x1e*0x2+0x14),(0x320-0x2d0))
-Cnv.BorderSizePixel=((0+0xdc)-0xdc)
-Cnv.Position=UDim2.new((0.546535194+0x1-0x1),((0+0x1c8)-0x1c8),(0.239817441*1.0),(0x346-0x346))
-Cnv.Size=UDim2.new(((0+0x1c5)-0x1c5),(0x146-0x12b),(0x248-0x248),(0x159-0x14a))
-Cnv.Font=Enum.Font.SourceSans
-Cnv.Text=((NDD[7]("fYeVfY",(0xb7),3)))
-Cnv.TextColor3=Color3.fromRGB(((255+0x42)-0x42),(0xe5-0xe5),(0xa2-0xa2))
-Cnv.TextScaled=(((2-1)==0x1))
-Cnv.TextSize=(14.0+0x0)
-Cnv.TextWrapped=((not(0x1==0x0)))
-vc9d.Name=((NDD[7]("zXVebAbVVX",(0xf4),5)))
-vc9d.Parent=oxse
-vc9d.BackgroundColor3=Color3.fromRGB((0x32-0x32),(0xf3-0x5d),((191+0x283)-0x283))
-vc9d.BorderSizePixel=(0x13d-0x13d)
-vc9d.Position=UDim2.new((0.0759493634+0x1-0x1),(0x1fd-0x1fd),(0.705797076+0x1-0x1),(0x0-0x0))
-vc9d.Size=UDim2.new((0x0-0x0),(0x61*0x2+0x5),(0x62-0x62),(0x460-0x440))
-vc9d.Visible=((2<1))
-vc9d.Font=Enum.Font.SourceSans
-vc9d.Text=((NDD[7]("RVzVzbzqbGbAzY",(0xef),6)))
-vc9d.TextColor3=Color3.fromRGB((0x10ef-0xff0),(0x112-0x13),(0x1de2-0x1ce3))
-vc9d.TextScaled=((1<2))
-vc9d.TextSize=(14.0+0x1-0x1)
-vc9d.TextWrapped=(((0x1+0x0)==0x1))
-vc9d.MouseButton1Click:Connect(function()
-local VZCD4=game.Players.LocalPlayer.Character.HumanoidRootPart
-cT8D7.Visible=((1<2))
-Cnv.Text=((NDD[7]("ftDebA",(0x63),3)))
-Cnv.TextColor3=Color3.fromRGB((0x1c6-0xc7),(0x0-0x0),(0x322-0x322))
+UO7Lw.Name=((kPx[7]("zfRDzDzAzGAD",(0x97),4)))
+UO7Lw.Parent=aW1
+UO7Lw.BackgroundColor3=Color3.fromRGB(((80+0x167)-0x167),(0xf*0x2+0x32),(0x15*0x3+0x11))
+UO7Lw.BorderSizePixel=(0x352-0x352)
+UO7Lw.Position=UDim2.new((0.0759493634+0x0),(0x0-0x0),(0.402877688+0x1-0x1),(0x377-0x377))
+UO7Lw.Size=UDim2.new((0x0-0x0),(0x18*0x2+0x27),(0x36a-0x36a),(0x420-0x400))
+UO7Lw.ZIndex=(0x46-0x46)
+UO7Lw.Font=Enum.Font.SourceSans
+UO7Lw.Text=((kPx[7]("RXVXRtVDAsee",(0x86),1)))
+UO7Lw.TextColor3=Color3.fromRGB((0x60*0x2+0x3f),(0x1e*0x8+0xf),(0x50*0x2+0x5f))
+UO7Lw.TextScaled=((0x0==0x0))
+UO7Lw.TextSize=(14.0*1.0)
+UO7Lw.TextWrapped=(((0x1+0x0)==0x1))
+vpn.Name=((kPx[7]("cqYzbVbV",(0x25),1)))
+vpn.Parent=aW1
+vpn.BackgroundColor3=Color3.fromRGB((0x6e0-0x690),((80+0x273)-0x273),((80+0xf1)-0xf1))
+vpn.BorderSizePixel=((0+0x2a)-0x2a)
+vpn.Position=UDim2.new((0.299983799*1.0),(0x0-0x0),(0.239817441+0x0),((0+0x276)-0x276))
+vpn.Size=UDim2.new(((0+0x239)-0x239),(0x1d*0x2+0x1b),(0x9-0x9),(0x177-0x168))
+vpn.Font=Enum.Font.SourceSans
+vpn.Text=((kPx[7]("zVVWRqRDRzRYtc",(0x91),4)))
+vpn.TextColor3=Color3.fromRGB((0x6f9-0x5fa),(0x4*0x3f+0x3),(0x3b*0x2+0x89))
+vpn.TextScaled=(((0x1+0x0)==0x1))
+vpn.TextSize=(14.0+0x0)
+vpn.TextWrapped=(((2-1)==0x1))
+s6h.Name=((kPx[7]("RfesRzVWWb",(0x87),4)))
+s6h.Parent=aW1
+s6h.BackgroundColor3=Color3.fromRGB((0x7*0xb+0x3),((80+0x114)-0x114),(0x27*0x2+0x2))
+s6h.BorderSizePixel=(0x136-0x136)
+s6h.Position=UDim2.new((0.546535194+0x1-0x1),(0x0-0x0),(0.239817441*1.0),(0x2c-0x2c))
+s6h.Size=UDim2.new((0x24c-0x24c),(0x195-0x17a),((0+0xfc)-0xfc),(0x354-0x345))
+s6h.Font=Enum.Font.SourceSans
+s6h.Text=((kPx[7]("zccXfG",(0xec),1)))
+s6h.TextColor3=Color3.fromRGB((0xa*0x19+0x5),(0x1fc-0x1fc),(0x36d-0x36d))
+s6h.TextScaled=((0x0==0x0))
+s6h.TextSize=(14.0+0x1-0x1)
+s6h.TextWrapped=((not(0x1==0x0)))
+_Hl345.Name=((kPx[7]("cRGbGWbesR",(0x9b),5)))
+_Hl345.Parent=aW1
+_Hl345.BackgroundColor3=Color3.fromRGB((0x0-0x0),(0x2d2-0x23c),(0x28*0x4+0x1f))
+_Hl345.BorderSizePixel=(0x5f-0x5f)
+_Hl345.Position=UDim2.new((0.0759493634+0x0),(0x1e6-0x1e6),(0.705797076+0x1-0x1),(0x50-0x50))
+_Hl345.Size=UDim2.new((0x160-0x160),(0xf8c-0xec5),(0x105-0x105),((32+0x30a)-0x30a))
+_Hl345.Visible=(((0x1-0x1)==0x2))
+_Hl345.Font=Enum.Font.SourceSans
+_Hl345.Text=((kPx[7]("qsXVXbqDeWDYRX",(0x4a),1)))
+_Hl345.TextColor3=Color3.fromRGB((0xef1-0xdf2),(0x16*0x2+0xd3),(0x12*0xe+0x3))
+_Hl345.TextScaled=(((2-1)==0x1))
+_Hl345.TextSize=(14.0+0x0)
+_Hl345.TextWrapped=(((2-1)==0x1))
+_Hl345.MouseButton1Click:Connect(function()
+local _ms0=game.Players.LocalPlayer.Character.HumanoidRootPart
+_Yuji.Visible=((not(0x1==0x0)))
+s6h.Text=((kPx[7]("WYtzWW",(0xe0),6)))
+s6h.TextColor3=Color3.fromRGB((0x7c*0x2+0x7),(0x370-0x370),(0xc2-0xc2))
 wait()
-vc9d.Visible=(((1+1)==0x1))
-G6Lq.Visible=((0x0==0x1))
-VZCD4:FindFirstChildOfClass(((NDD[7]("tActfGYXzGzXXGVczAqXGGXR",(0xc8),3)))):Destroy()
-VZCD4:FindFirstChildOfClass(((NDD[7]("tXDebqtqbYRstfDs",(0x81),3)))):Destroy()
+_Hl345.Visible=((2<1))
+_gFq.Visible=(((0x1-0x1)==0x2))
+_ms0:FindFirstChildOfClass(((kPx[7]("YYfRYYGYcRbbstXeXVqbDReR",(0xf9),1)))):Destroy()
+_ms0:FindFirstChildOfClass(((kPx[7]("qebRzWbGesVqYRDW",(0xdd),3)))):Destroy()
 end)
-_pohki.Name=((NDD[7]("tRXVczRf",(0x67),2)))
-_pohki.Parent=qxRC
-_pohki.BackgroundColor3=Color3.fromRGB((0x2ec-0x2ec),((150+0x16c)-0x16c),((191+0x146)-0x146))
-_pohki.BorderSizePixel=(0x0-0x0)
-_pohki.Size=UDim2.new(((0+0x69)-0x69),(0xe4-0xab),(0x94-0x94),(0x195-0x17a))
-_pohki.Font=Enum.Font.SourceSans
-_pohki.Text=((NDD[7]("bfbVzsbR",(0xea),6)))
-_pohki.TextColor3=Color3.fromRGB((0xc*0x15+0x3),(0x1c*0x2+0xc7),(0x415-0x316))
-_pohki.TextScaled=(((2-1)==0x1))
-_pohki.TextSize=(14.0+0x0)
-_pohki.TextWrapped=((0x0==0x0))
-Vgtj.Name=((NDD[7]("AYbAbsbfVq",(0xcb),4)))
-Vgtj.Parent=qxRC
-Vgtj.BackgroundColor3=Color3.fromRGB((0x2df-0x2df),(0x19*0x6+0x0),(0x835-0x776))
-Vgtj.BorderSizePixel=(0x0-0x0)
-Vgtj.Position=UDim2.new((0.875+0x1-0x1),(0x0-0x0),(0x2bc-0x2bc),(0x28e-0x28e))
-Vgtj.Size=UDim2.new((0x29d-0x29d),(0xa*0x2+0x7),((0+0x188)-0x188),(0x114-0xf9))
-Vgtj.Font=Enum.Font.SourceSans
-Vgtj.Text=((NDD[7]("qW",(0x62),6)))
-Vgtj.TextColor3=Color3.fromRGB((0x3e*0x2+0x83),((255+0x2ee)-0x2ee),(0x10ef-0xff0))
-Vgtj.TextScaled=(((0x1+0x0)==0x1))
-Vgtj.TextSize=(14.0*1.0)
-Vgtj.TextWrapped=((not(0x1==0x0)))
-Vgtj.MouseButton1Click:Connect(function()
-_Oxj:Destroy()
+tULT.Name=((kPx[7]("WDAsAXAf",(0xf5),6)))
+tULT.Parent=IQ9u
+tULT.BackgroundColor3=Color3.fromRGB((0x0-0x0),(0x2ee-0x258),((191+0x283)-0x283))
+tULT.BorderSizePixel=(0x2f-0x2f)
+tULT.Size=UDim2.new(((0+0x1da)-0x1da),(0x98-0x5f),(0x1c4-0x1c4),(0x438-0x41d))
+tULT.Font=Enum.Font.SourceSans
+tULT.Text=((kPx[7]("cefbtDfc",(0xc4),6)))
+tULT.TextColor3=Color3.fromRGB(((255+0xc4)-0xc4),(0x41*0x2+0x7d),(0x8*0x2+0xef))
+tULT.TextScaled=(((0x1+0x0)==0x1))
+tULT.TextSize=(14.0+0x0)
+tULT.TextWrapped=((not(0x1==0x0)))
+_AKHQ.Name=((kPx[7]("qXXRXbXWeb",(0x46),1)))
+_AKHQ.Parent=IQ9u
+_AKHQ.BackgroundColor3=Color3.fromRGB((0x38-0x38),(0xd7a-0xce4),((191+0x2c8)-0x2c8))
+_AKHQ.BorderSizePixel=(0x0-0x0)
+_AKHQ.Position=UDim2.new((0.875+0x0),(0x0-0x0),((0+0x1ba)-0x1ba),(0xb6-0xb6))
+_AKHQ.Size=UDim2.new(((0+0xd6)-0xd6),(0x47-0x2c),((0+0x251)-0x251),(0x144-0x129))
+_AKHQ.Font=Enum.Font.SourceSans
+_AKHQ.Text=((kPx[7]("qG",(0x25),5)))
+_AKHQ.TextColor3=Color3.fromRGB((0x28f-0x190),(0x1b*0x9+0xc),((255+0xfa)-0xfa))
+_AKHQ.TextScaled=((0x0==0x0))
+_AKHQ.TextSize=(14.0+0x0)
+_AKHQ.TextWrapped=((1<2))
+_AKHQ.MouseButton1Click:Connect(function()
+cvB:Destroy()
 end)
-_oxj.Name=((NDD[7]("RzDczsDVDYbsbqDf",(0xe9),6)))
-_oxj.Parent=qxRC
-_oxj.BackgroundColor3=Color3.fromRGB(((0+0x173)-0x173),((150+0xd)-0xd),(0x19*0x7+0x10))
-_oxj.BorderSizePixel=(0x156-0x156)
-_oxj.Position=UDim2.new((0.75*1.0),((0+0x1e4)-0x1e4),((0+0xde)-0xde),(0x366-0x366))
-_oxj.Size=UDim2.new((0x0-0x0),(0x3*0x2+0x15),(0x37a-0x37a),(0x3*0x9+0x0))
-_oxj.Font=Enum.Font.SourceSans
-_oxj.Text=((NDD[7]("eV",(0xd4),2)))
-_oxj.TextColor3=Color3.fromRGB((0x187-0x88),(0x5f*0x2+0x41),((255+0x2dc)-0x2dc))
-_oxj.TextScaled=((not(0x1==0x0)))
-_oxj.TextSize=(14.0*1.0)
-_oxj.TextWrapped=((not(0x1==0x0)))
+_TsU.Name=((kPx[7]("eeccGRXGYAXsftbs",(0xf7),3)))
+_TsU.Parent=IQ9u
+_TsU.BackgroundColor3=Color3.fromRGB((0x2d9-0x2d9),(0x2f*0x2+0x38),(0x38*0x2+0x4f))
+_TsU.BorderSizePixel=(0x283-0x283)
+_TsU.Position=UDim2.new((0.75+0x0),((0+0x378)-0x378),((0+0x13c)-0x13c),(0x202-0x202))
+_TsU.Size=UDim2.new((0x19c-0x19c),(0x26-0xb),(0x1f5-0x1f5),(0x360-0x345))
+_TsU.Font=Enum.Font.SourceSans
+_TsU.Text=((kPx[7]("cX",(0xc8),4)))
+_TsU.TextColor3=Color3.fromRGB((0x25*0x6+0x21),((255+0x32)-0x32),(0xbf4-0xaf5))
+_TsU.TextScaled=((0x0==0x0))
+_TsU.TextSize=(14.0+0x1-0x1)
+_TsU.TextWrapped=((not(0x1==0x0)))
 function Mini()
-if _oxj.Text==((NDD[7]("VR",(0x4f),5)))then
-_oxj.Text=((NDD[7]("Wq",(0x93),3)))
-oxse.Visible=(((0x1-0x1)==0x2))
-elseif _oxj.Text==((NDD[7]("sR",(0xee),3)))then
-_oxj.Text=((NDD[7]("Vq",(0x53),3)))
-oxse.Visible=((not(0x1==0x0)))
+if _TsU.Text==((kPx[7]("Yt",(0x9a),3)))then
+_TsU.Text=((kPx[7]("YW",(0x55),1)))
+aW1.Visible=((not(0x0==0x0)))
+elseif _TsU.Text==((kPx[7]("RR",(0x7e),3)))then
+_TsU.Text=((kPx[7]("Dt",(0xe9),5)))
+aW1.Visible=((0x0==0x0))
 end
 end
-_oxj.MouseButton1Click:Connect(Mini)
-G6Lq.Name=((NDD[7]("YWWRcGWVqfXA",(0x9a),2)))
-G6Lq.Parent=_Oxj
-G6Lq.BackgroundColor3=Color3.fromRGB((0x0-0x0),(0x2fd-0x2fd),(0x2c0-0x2c0))
-G6Lq.BorderSizePixel=(0x155-0x155)
-G6Lq.Position=UDim2.new((0.117647067*1.0),(0x0-0x0),(0.550284624+0x1-0x1),(0x1a-0x1a))
-G6Lq.Size=UDim2.new((0.148000002+0x0),((0+0x50)-0x50),(0.314999998+0x1-0x1),(0x309-0x309))
-G6Lq.Visible=((0x0==0x1))
-G6Lq.Active=((0x0==0x0))
-G6Lq.Draggable=((not(0x1==0x0)))
-_p2FU.Name=((NDD[7]("cf",(0xc0),5)))
-_p2FU.Parent=G6Lq
-_p2FU.BackgroundColor3=Color3.fromRGB((0x110-0x110),(0x16*0x6+0x12),(0x1366-0x12a7))
-_p2FU.BorderSizePixel=(0x271-0x271)
-_p2FU.Position=UDim2.new((0.134719521+0x0),((0+0x134)-0x134),(0.0152013302*1.0),(0x35d-0x35d))
-_p2FU.Size=UDim2.new((0.708999991*1.0),(0x106-0x106),(0.499000013+0x1-0x1),(0x1fb-0x1fb))
-_p2FU.Font=Enum.Font.SourceSans
-_p2FU.Text=((NDD[7]("eA",(0xa2),2)))
-_p2FU.TextColor3=Color3.fromRGB((0x26*0x6+0x1b),(0x11*0xf+0x0),(0x62*0x2+0x3b))
-_p2FU.TextScaled=((not(0x1==0x0)))
-_p2FU.TextSize=(14.0*1.0)
-_p2FU.TextWrapped=((1<2))
-_p2FU.TouchLongPress:Connect(function()
-local _Puy=game.Players.LocalPlayer.Character.HumanoidRootPart
-_Puy.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
+_TsU.MouseButton1Click:Connect(Mini)
+_gFq.Name=((kPx[7]("bzbqcfXGXWbc",(0x64),6)))
+_gFq.Parent=cvB
+_gFq.BackgroundColor3=Color3.fromRGB(((0+0x13f)-0x13f),(0x36b-0x36b),(0x3c-0x3c))
+_gFq.BorderSizePixel=(0x292-0x292)
+_gFq.Position=UDim2.new((0.117647067+0x1-0x1),((0+0x48)-0x48),(0.550284624+0x1-0x1),(0x10-0x10))
+_gFq.Size=UDim2.new((0.148000002+0x0),(0x0-0x0),(0.314999998*1.0),(0x145-0x145))
+_gFq.Visible=((not(0x0==0x0)))
+_gFq.Active=((0x0==0x0))
+_gFq.Draggable=((1<2))
+_XtMv.Name=((kPx[7]("ef",(0x6b),4)))
+_XtMv.Parent=_gFq
+_XtMv.BackgroundColor3=Color3.fromRGB((0x15f-0x15f),(0x1e8-0x152),(0x3c*0x2+0x47))
+_XtMv.BorderSizePixel=(0x28f-0x28f)
+_XtMv.Position=UDim2.new((0.134719521*1.0),(0xb1-0xb1),(0.0152013302*1.0),(0x0-0x0))
+_XtMv.Size=UDim2.new((0.708999991*1.0),(0x15f-0x15f),(0.499000013*1.0),(0x376-0x376))
+_XtMv.Font=Enum.Font.SourceSans
+_XtMv.Text=((kPx[7]("fs",(0x15),5)))
+_XtMv.TextColor3=Color3.fromRGB((0x14eb-0x13ec),((255+0xe4)-0xe4),(0x23c-0x13d))
+_XtMv.TextScaled=((1<2))
+_XtMv.TextSize=(14.0+0x1-0x1)
+_XtMv.TextWrapped=((1<2))
+_XtMv.TouchLongPress:Connect(function()
+local cSdNM=game.Players.LocalPlayer.Character.HumanoidRootPart
+cSdNM.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
 wait((0.1+0x1-0x1))
-_Puy.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
+cSdNM.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
 wait((0.1+0x1-0x1))
-_Puy.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
+cSdNM.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
 wait((0.1+0x0))
-_Puy.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
+cSdNM.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
 wait((0.1*1.0))
-_Puy.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
-wait((0.1*1.0))
-_Puy.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
-wait((0.1*1.0))
-_Puy.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
-wait((0.1+0x0))
-_Puy.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
-wait((0.1*1.0))
-_Puy.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
+cSdNM.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
 wait((0.1+0x1-0x1))
-_Puy.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
+cSdNM.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
+wait((0.1+0x1-0x1))
+cSdNM.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
+wait((0.1*1.0))
+cSdNM.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
+wait((0.1*1.0))
+cSdNM.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
 wait((0.1+0x0))
-_Puy.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*((0+0x1ff)-0x1ff)
+cSdNM.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
+wait((0.1+0x0))
+cSdNM.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*(0x289-0x289)
 end)
-_p2FU.MouseButton1Click:Connect(function()
-local TqBz7=game.Players.LocalPlayer.Character.HumanoidRootPart
-TqBz7.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
-wait((0.1+0x1-0x1))
-TqBz7.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
+_XtMv.MouseButton1Click:Connect(function()
+local dfyJB=game.Players.LocalPlayer.Character.HumanoidRootPart
+dfyJB.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
 wait((0.1+0x0))
-TqBz7.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
-wait((0.1+0x0))
-TqBz7.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
-wait((0.1+0x1-0x1))
-TqBz7.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
+dfyJB.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
 wait((0.1*1.0))
-TqBz7.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
-wait((0.1+0x1-0x1))
-TqBz7.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
-wait((0.1+0x1-0x1))
-TqBz7.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
-wait((0.1+0x0))
-TqBz7.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
-wait((0.1+0x1-0x1))
-TqBz7.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*_cZ4.Text
+dfyJB.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
 wait((0.1*1.0))
-TqBz7.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*(0x277-0x277)
+dfyJB.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
+wait((0.1*1.0))
+dfyJB.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
+wait((0.1+0x1-0x1))
+dfyJB.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
+wait((0.1+0x0))
+dfyJB.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
+wait((0.1*1.0))
+dfyJB.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
+wait((0.1+0x1-0x1))
+dfyJB.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
+wait((0.1*1.0))
+dfyJB.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*lin.Text
+wait((0.1+0x0))
+dfyJB.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*(0xac-0xac)
 end)
-s7Vt.Name=((NDD[7]("tY",(0x93),1)))
-s7Vt.Parent=G6Lq
-s7Vt.BackgroundColor3=Color3.fromRGB(((0+0xdc)-0xdc),(0x2cf-0x239),(0x28*0x4+0x1f))
-s7Vt.BorderSizePixel=(0x1a6-0x1a6)
-s7Vt.Position=UDim2.new((0.134000003+0x1-0x1),(0xa1-0xa1),(0.479999989+0x1-0x1),(0x0-0x0))
-s7Vt.Rotation=(180.0+0x1-0x1)
-s7Vt.Size=UDim2.new((0.708999991+0x0),(0x0-0x0),(0.499000013*1.0),(0x34c-0x34c))
-s7Vt.Font=Enum.Font.SourceSans
-s7Vt.Text=((NDD[7]("DV",(0xfe),6)))
-s7Vt.TextColor3=Color3.fromRGB((0x2a*0x2+0xab),(0x1d*0x8+0x17),((255+0x1a9)-0x1a9))
-s7Vt.TextScaled=((not(0x1==0x0)))
-s7Vt.TextSize=(14.0+0x1-0x1)
-s7Vt.TextWrapped=((0x0==0x0))
-s7Vt.TouchLongPress:Connect(function()
-local _wpa=game.Players.LocalPlayer.Character.HumanoidRootPart
-_wpa.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
-wait((0.1+0x1-0x1))
-_wpa.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
-wait((0.1+0x1-0x1))
-_wpa.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
-wait((0.1+0x0))
-_wpa.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
-wait((0.1+0x1-0x1))
-_wpa.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
+_QDL.Name=((kPx[7]("Xq",(0x4d),4)))
+_QDL.Parent=_gFq
+_QDL.BackgroundColor3=Color3.fromRGB((0x1d8-0x1d8),(0xa8c-0x9f6),(0x1c*0x2+0x87))
+_QDL.BorderSizePixel=((0+0x24)-0x24)
+_QDL.Position=UDim2.new((0.134000003+0x0),(0x0-0x0),(0.479999989*1.0),(0x18a-0x18a))
+_QDL.Rotation=(180.0+0x0)
+_QDL.Size=UDim2.new((0.708999991+0x1-0x1),(0x17e-0x17e),(0.499000013*1.0),((0+0xfc)-0xfc))
+_QDL.Font=Enum.Font.SourceSans
+_QDL.Text=((kPx[7]("sf",(0xd2),3)))
+_QDL.TextColor3=Color3.fromRGB((0x8*0x1f+0x7),(0x20*0x7+0x1f),(0x13*0x2+0xd9))
+_QDL.TextScaled=(((0x1+0x0)==0x1))
+_QDL.TextSize=(14.0*1.0)
+_QDL.TextWrapped=((1<2))
+_QDL.TouchLongPress:Connect(function()
+local _HHF88=game.Players.LocalPlayer.Character.HumanoidRootPart
+_HHF88.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
 wait((0.1*1.0))
-_wpa.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
-wait((0.1+0x1-0x1))
-_wpa.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
-wait((0.1+0x1-0x1))
-_wpa.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
+_HHF88.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
 wait((0.1*1.0))
-_wpa.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
+_HHF88.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
+wait((0.1*1.0))
+_HHF88.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
+wait((0.1*1.0))
+_HHF88.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
+wait((0.1*1.0))
+_HHF88.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
 wait((0.1+0x0))
-_wpa.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
+_HHF88.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
 wait((0.1+0x1-0x1))
-_wpa.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*((0+0x9b)-0x9b)
+_HHF88.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
+wait((0.1+0x1-0x1))
+_HHF88.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
+wait((0.1+0x1-0x1))
+_HHF88.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
+wait((0.1*1.0))
+_HHF88.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*(0x333-0x333)
 end)
-s7Vt.MouseButton1Click:Connect(function()
-local cBP0j=game.Players.LocalPlayer.Character.HumanoidRootPart
+_QDL.MouseButton1Click:Connect(function()
+local _mg4Pf=game.Players.LocalPlayer.Character.HumanoidRootPart
+wait((0.1*1.0))
+_mg4Pf.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
+wait((0.1*1.0))
+_mg4Pf.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
 wait((0.1+0x1-0x1))
-cBP0j.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
+_mg4Pf.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
 wait((0.1*1.0))
-cBP0j.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
+_mg4Pf.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
+wait((0.1+0x1-0x1))
+_mg4Pf.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
 wait((0.1*1.0))
-cBP0j.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
+_mg4Pf.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
+wait((0.1*1.0))
+_mg4Pf.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
+wait((0.1*1.0))
+_mg4Pf.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
 wait((0.1+0x0))
-cBP0j.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
-wait((0.1+0x1-0x1))
-cBP0j.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
-wait((0.1+0x1-0x1))
-cBP0j.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
-wait((0.1+0x1-0x1))
-cBP0j.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
-wait((0.1+0x1-0x1))
-cBP0j.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
+_mg4Pf.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-lin.Text
 wait((0.1*1.0))
-cBP0j.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*-_cZ4.Text
-wait((0.1*1.0))
-cBP0j.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*(0x249-0x249)
+_mg4Pf.BodyVelocity.Velocity=game.Workspace.CurrentCamera.CFrame.LookVector*((0+0x90)-0x90)
 end)
 end,
 })
-v0JhK:Button({
-Title=((NDD[7]("AWWzYcsXssfsefftAzXRDqVGcszVtc",(0x87),1))),
-Desc=((NDD[7]("VcVsWbGt",(0xe2),1)) .. (NDD[7]("VYVzXRVz",(0xe2),1)) .. (NDD[7]("AtqDDbbq",(0xe2),1)) .. (NDD[7]("eDfzDRtY",(0xe2),1)) .. (NDD[7]("GDfz",(0xe2),1))),
+_ci7:Button({
+Title=((kPx[7]("eYtGtDRRAzVszcDVeVWbsssYfzbeXD",(0xf5),1))),
+Desc=((kPx[7]("VAXqtsWGbqfzDscqVV",(0xfb),3)) .. (kPx[7]("AttXtsztWRzbtWDRWG",(0xfb),3))),
 Callback=function()
-local _mnJWr=Instance.new(((NDD[7]("DGDzAGbGVGAtVsGtsV",(0xfe),2))))
-_mnJWr.Name=((NDD[7]("RGWAAGtGzf",(0x80),3)) .. (NDD[7]("cGfAbGXGqG",(0x80),3)) .. (NDD[7]("fGeAzAbGRf",(0x80),3)) .. (NDD[7]("qfsstfbAbG",(0x80),3)))
-_mnJWr.Parent=game.Players.LocalPlayer:WaitForChild(((NDD[7]("DbbebXAzGeADfRAzAV",(0x7b),5))))
-local _YES=Instance.new(((NDD[7]("fsGRsGscse",(0xfc),4))))
-_YES.Name=((NDD[7]("zRDzDXbfzAVGVWVqVR",(0xd1),6)))
-_YES.Size=UDim2.new(((0+0x324)-0x324),(0x1194-0x109a),(0x268-0x268),(0x3a0-0x328))
-_YES.Position=UDim2.new((0.5*1.0),-(0x256-0x1d9),(0.5*1.0),-(0x7*0x8+0x4))
-_YES.BackgroundColor3=Color3.fromRGB((0x281-0x263),(0x174-0x156),((40+0x214)-0x214))
-_YES.BackgroundTransparency=(0.3*1.0)
-_YES.BorderSizePixel=(0x234-0x234)
-_YES.Active=((1<2))
-_YES.Draggable=((0x0==0x0))
-_YES.Parent=_mnJWr
-local _J4DIR=Instance.new(((NDD[7]("sAqftWRqfXzXRVAz",(0x2e),3))))
-_J4DIR.CornerRadius=UDim.new((0x1db-0x1db),(0x3*0x2+0x2))
-_J4DIR.Parent=_YES
-local UMu=Instance.new(((NDD[7]("eteetYXAcRtftsXe",(0x2d),6))))
-UMu.Thickness=(0x147-0x146)
-UMu.Color=Color3.fromRGB((0x20df-0x1fe0),(0x42f-0x330),(0x2c9-0x1ca))
-UMu.Transparency=(0.6*1.0)
-UMu.Parent=_YES
-local _FI35=Instance.new(((NDD[7]("czcbcYRzcADGbbDYDz",(0xf7),6))))
-_FI35.Name=((NDD[7]("tXqDfGGWfRRDAGVYfXDb",(0xec),3)))
-_FI35.Size=UDim2.new((0x132-0x131),(0x0-0x0),(0x379-0x379),((30+0xc1)-0xc1))
-_FI35.Position=UDim2.new((0xf5-0xf5),(0x12d-0x12d),(0x2a8-0x2a8),(0x0-0x0))
-_FI35.BackgroundTransparency=(0x321-0x320)
-_FI35.Text=((NDD[7]("GtGbYYGtAsGz",(0x5),5)))
-_FI35.TextColor3=Color3.fromRGB((0x9*0x18+0x4),((220+0x2a5)-0x2a5),(0x12ed-0x11ee))
-_FI35.TextScaled=((not(0x1==0x0)))
-_FI35.Font=Enum.Font.GothamBold
-_FI35.Parent=_YES
-local YDa=Instance.new(((NDD[7]("fDfVfWYDfGqseVqWqD",(0x66),6))))
-YDa.Name=((NDD[7]("AfGGsRsfYVfbsefGYteR",(0xc2),2)))
-YDa.Size=UDim2.new(((1+0x2a1)-0x2a1),-(0x2*0x2+0x10),(0x2ef-0x2ef),(0x528-0x500))
-YDa.Position=UDim2.new((0x1c8-0x1c8),(0x4*0x2+0x2),(0x0-0x0),(0x10*0x2+0x3))
-YDa.BackgroundTransparency=(0x5-0x4)
-YDa.Text=((NDD[7]("GzfVWbYfWcWD",(0xe8),4)) .. (NDD[7]("YtWXGWYXqtWD",(0xe8),4)) .. (NDD[7]("fqYXYsWfsbYf",(0xe8),4)) .. (NDD[7]("YYYXYAYf",(0xe8),4)))
-YDa.TextColor3=Color3.fromRGB(((255+0x10a)-0x10a),(0x12ed-0x11ee),(0x19*0x2+0xcd))
-YDa.TextSize=(0x28a-0x278)
-YDa.Font=Enum.Font.GothamMedium
-YDa.TextXAlignment=Enum.TextXAlignment.Left
-YDa.Parent=_YES
-local oy3k=Instance.new(((NDD[7]("RDcGXfczDfcWRRRAzczA",(0x85),4))))
-oy3k.Name=((NDD[7]("VAAcGtGGsRVGfGfGYXGq",(0x9c),6)))
-oy3k.Size=UDim2.new((0x105-0x105),(0x27*0x2+0x2),(0x1cc-0x1cc),(0x1d8-0x1ba))
-oy3k.Position=UDim2.new((0.5+0x1-0x1),-(0xb*0x2+0x12),(0x345-0x344),-(0x34-0xc))
-oy3k.BackgroundColor3=Color3.fromRGB((0x6*0xa+0x0),(0x17*0x2+0xe),((80+0x326)-0x326))
-oy3k.BackgroundTransparency=(0.3+0x0)
-oy3k.Text=((NDD[7]("DAXzcqVRtXYs",(0x35),1)))
-oy3k.TextColor3=Color3.fromRGB((0x57*0x2+0x51),(0x28*0x6+0xf),((255+0x118)-0x118))
-oy3k.TextSize=(0x1b0-0x1a0)
-oy3k.Font=Enum.Font.GothamMedium
-oy3k.AutoButtonColor=(((0x1-0x1)==0x2))
-oy3k.Parent=_YES
-local CXtJ=Instance.new(((NDD[7]("ARAteeYtWtefqWtG",(0x1c),1))))
-CXtJ.CornerRadius=UDim.new(((0+0x380)-0x380),(0x2*0x2+0x0))
-CXtJ.Parent=oy3k
-oy3k.MouseEnter:Connect(function()
-oy3k.BackgroundTransparency=(0.1+0x1-0x1)
+local Ebg=Instance.new(((kPx[7]("VWVeAWRWzWzbztAbtz",(0x31),2))))
+Ebg.Name=((kPx[7]("GbbVRcVXXAYYYDstRbAe",(0x9a),3)) .. (kPx[7]("WXsDAYAqtARYcDDWAbVe",(0x9a),3)))
+Ebg.Parent=game.Players.LocalPlayer:WaitForChild(((kPx[7]("RzDDtfqWVDYsXWARzX",(0xb5),3))))
+local ONoL=Instance.new(((kPx[7]("sGXYqtqqqA",(0xb8),5))))
+ONoL.Name=((kPx[7]("AezVRXRXWszAAYAzWe",(0x9a),4)))
+ONoL.Size=UDim2.new((0x213-0x213),((250+0x316)-0x316),(0x1f1-0x1f1),(0x18*0x2+0x48))
+ONoL.Position=UDim2.new((0.5+0x0),-((125+0x21)-0x21),(0.5+0x0),-(0xa*0x6+0x0))
+ONoL.BackgroundColor3=Color3.fromRGB((0xb1-0x93),(0xf*0x2+0x0),(0x2f8-0x2d0))
+ONoL.BackgroundTransparency=(0.3*1.0)
+ONoL.BorderSizePixel=(0x23c-0x23c)
+ONoL.Active=(((0x1+0x0)==0x1))
+ONoL.Draggable=(((0x1+0x0)==0x1))
+ONoL.Parent=Ebg
+local CKvYS=Instance.new(((kPx[7]("sGbYqWYXsesGbfbD",(0x1b),4))))
+CKvYS.CornerRadius=UDim.new(((0+0x314)-0x314),(0x8*0x1+0x0))
+CKvYS.Parent=ONoL
+local yZOr=Instance.new(((kPx[7]("cVGeGqYGsAGbGsse",(0x8b),6))))
+yZOr.Thickness=((1+0x1c)-0x1c)
+yZOr.Color=Color3.fromRGB(((255+0x2ce)-0x2ce),((255+0x30d)-0x30d),((255+0x290)-0x290))
+yZOr.Transparency=(0.6*1.0)
+yZOr.Parent=ONoL
+local ltojx=Instance.new(((kPx[7]("qRXeXYDReXXqDeeYRR",(0x71),2))))
+ltojx.Name=((kPx[7]("VsesDWDRDcVADtDeDARe",(0xc2),5)))
+ltojx.Size=UDim2.new((0x213-0x212),(0x4d-0x4d),(0x375-0x375),(0x166-0x148))
+ltojx.Position=UDim2.new((0xc9-0xc9),(0x0-0x0),(0x291-0x291),(0x1b5-0x1b5))
+ltojx.BackgroundTransparency=(0xa-0x9)
+ltojx.Text=((kPx[7]("fbfYGeAeYRGA",(0xb4),6)))
+ltojx.TextColor3=Color3.fromRGB((0x13*0xb+0xb),(0xf78-0xe9c),(0x6f*0x2+0x21))
+ltojx.TextScaled=((1<2))
+ltojx.Font=Enum.Font.GothamBold
+ltojx.Parent=ONoL
+local Q6BVi=Instance.new(((kPx[7]("WzzWWqtbYDfqfDYDGz",(0xc2),1))))
+Q6BVi.Name=((kPx[7]("tGARAfAGWbfGtGtqfDtq",(0xb9),4)))
+Q6BVi.Size=UDim2.new((0x81-0x80),-(0x7*0x2+0x6),(0x2c9-0x2c9),(0x69-0x41))
+Q6BVi.Position=UDim2.new((0x358-0x358),(0x122-0x118),((0+0x324)-0x324),(0x12*0x1+0x11))
+Q6BVi.BackgroundTransparency=(0x102-0x101)
+Q6BVi.Text=((kPx[7]("sGsXqWbRYs",(0xe4),2)) .. (kPx[7]("YqGWqWqeqz",(0xe4),2)) .. (kPx[7]("sssXbfbbXz",(0xe4),2)) .. (kPx[7]("sfbXssYRXz",(0xe4),2)) .. (kPx[7]("bbqW",(0xe4),2)))
+Q6BVi.TextColor3=Color3.fromRGB(((255+0x361)-0x361),(0x18e7-0x17e8),(0x19e6-0x18e7))
+Q6BVi.TextSize=((18+0x120)-0x120)
+Q6BVi.Font=Enum.Font.GothamMedium
+Q6BVi.TextXAlignment=Enum.TextXAlignment.Left
+Q6BVi.Parent=ONoL
+local vqfb=Instance.new(((kPx[7]("VXRcztADAGRDWYtfWqWW",(0xe5),6))))
+vqfb.Name=((kPx[7]("ReDGDqDGzWefeqVRVbRR",(0x70),4)))
+vqfb.Size=UDim2.new((0x365-0x365),(0x28*0x2+0x0),(0xf2-0xf2),(0x41a-0x3fc))
+vqfb.Position=UDim2.new((0.5*1.0),-(0x6*0x2+0x1c),(0x2b2-0x2b1),-(0x25*0x1+0x3))
+vqfb.BackgroundColor3=Color3.fromRGB((0x438-0x3fc),((60+0x36)-0x36),(0x1b*0x2+0x1a))
+vqfb.BackgroundTransparency=(0.3+0x0)
+vqfb.Text=((kPx[7]("qGcqXAcfcXRz",(0x95),3)))
+vqfb.TextColor3=Color3.fromRGB((0x139-0x3a),((255+0x19b)-0x19b),(0x1b7-0xb8))
+vqfb.TextSize=(0x2*0x2+0xc)
+vqfb.Font=Enum.Font.GothamMedium
+vqfb.AutoButtonColor=(((1+1)==0x1))
+vqfb.Parent=ONoL
+local _Z3xJh=Instance.new(((kPx[7]("cRGtGAGfYVqAqWqe",(0xc2),2))))
+_Z3xJh.CornerRadius=UDim.new((0x0-0x0),((4+0x1a3)-0x1a3))
+_Z3xJh.Parent=vqfb
+vqfb.MouseEnter:Connect(function()
+vqfb.BackgroundTransparency=(0.1+0x0)
 end)
-oy3k.MouseLeave:Connect(function()
-oy3k.BackgroundTransparency=(0.3+0x1-0x1)
+vqfb.MouseLeave:Connect(function()
+vqfb.BackgroundTransparency=(0.3+0x0)
 end)
-local APp=game.Players.LocalPlayer
-local V6m=APp.Character or APp.CharacterAdded:Wait()
-local UQsd=V6m:WaitForChild(((NDD[7]("XtXqcWRDRXzbDVRR",(0xc),6)) .. (NDD[7]("ctcVXeXVzzzADXRW",(0xc),6))))
-local function _EfndO()
-if UQsd and UQsd.Parent then
-local upLD=UQsd.Position
-YDa.Text=string.format(((NDD[7]("YzsRfbfbfqfYqY",(0xb0),5)) .. (NDD[7]("ftfGYesGftsAsz",(0xb0),5)) .. (NDD[7]("sWeefsfRYsfVss",(0xb0),5)) .. (NDD[7]("fGfVsVeD",(0xb0),5))),upLD.X,upLD.Y,upLD.Z)
+local cKtKq=game.Players.LocalPlayer
+local _TwNis=cKtKq.Character or cKtKq.CharacterAdded:Wait()
+local _kdXRD=_TwNis:WaitForChild(((kPx[7]("RXetVzRA",(0x83),4)) .. (kPx[7]("ecebVfRV",(0x83),4)) .. (kPx[7]("RAebVVVV",(0x83),4)) .. (kPx[7]("RtVYeXVV",(0x83),4))))
+local function _KwbI()
+if _kdXRD and _kdXRD.Parent then
+local _jFla=_kdXRD.Position
+Q6BVi.Text=string.format(((kPx[7]("qXqGYtXRXbDbecDWqX",(0xb1),2)) .. (kPx[7]("qXqGYtXRXbDbecDWqq",(0xb1),2)) .. (kPx[7]("YtXRXbDbecDWqb",(0xb1),2))),_jFla.X,_jFla.Y,_jFla.Z)
 end
 end
-_EfndO()
-local PI66=game:GetService(((NDD[7]("tWXbXVXXXYRtzGRDRDDe",(0x47),2))))
-local Wyo=PI66.RenderStepped:Connect(_EfndO)
-APp.CharacterAdded:Connect(function(dAr)
-V6m=dAr
-UQsd=V6m:WaitForChild(((NDD[7]("VczsDVbA",(0xb6),4)) .. (NDD[7]("zYDtDfbD",(0xb6),4)) .. (NDD[7]("bADtDDDD",(0xb6),4)) .. (NDD[7]("bsDqDcDD",(0xb6),4))))
-_EfndO()
+_KwbI()
+local p3GY=game:GetService(((kPx[7]("cDsGbVqGbRsesWszscsV",(0x9d),5))))
+local W1l=p3GY.RenderStepped:Connect(_KwbI)
+cKtKq.CharacterAdded:Connect(function(N8F)
+_TwNis=N8F
+_kdXRD=_TwNis:WaitForChild(((kPx[7]("RsDzDRDG",(0xc4),5)) .. (kPx[7]("eGeqDtDX",(0xc4),5)) .. (kPx[7]("VWeqDeeX",(0xc4),5)) .. (kPx[7]("VzeDeseX",(0xc4),5))))
+_KwbI()
 end)
-oy3k.MouseButton1Click:Connect(function()
-local tUKd5=YDa.Text
-setclipboard(tUKd5)
-local AoL=oy3k.Text
-oy3k.Text=((NDD[7]("RAXRVGcszsGzbsVAse",(0x2d),6)))
-oy3k.TextColor3=Color3.fromRGB((0x14*0x2+0x3c),(0x11ee-0x10ef),(0x2c5-0x261))
-task.wait((0.8+0x1-0x1))
-oy3k.Text=AoL
-oy3k.TextColor3=Color3.fromRGB(((255+0x1ec)-0x1ec),((255+0x24d)-0x24d),(0x7f*0x2+0x1))
+vqfb.MouseButton1Click:Connect(function()
+local dxu4=Q6BVi.Text
+setclipboard(dxu4)
+local KaKzG=vqfb.Text
+vqfb.Text=((kPx[7]("GsYtqcXtqbzeYstzbc",(0x78),3)))
+vqfb.TextColor3=Color3.fromRGB((0x3*0x21+0x1),(0x1fe-0xff),((100+0xe8)-0xe8))
+task.wait((0.8*1.0))
+vqfb.Text=KaKzG
+vqfb.TextColor3=Color3.fromRGB(((255+0xa9)-0xa9),(0x1ae5-0x19e6),((255+0x223)-0x223))
 end)
-_mnJWr.AncestryChanged:Connect(function()
-if not _mnJWr.Parent then
-Wyo:Disconnect()
+Ebg.AncestryChanged:Connect(function()
+if not Ebg.Parent then
+W1l:Disconnect()
 end
 end)
-local B2t=Instance.new(((NDD[7]("WGWeqXqAqqcAeWttXsRc",(0x72),2))))
-B2t.Name=((NDD[7]("ccRAcAzGzAbcbbVcAWARfX",(0x91),1)))
-B2t.Size=UDim2.new((0x0-0x0),((24+0x2f3)-0x2f3),(0x1c1-0x1c1),(0x258-0x240))
-B2t.Position=UDim2.new((0xa6-0xa5),-(0x3d4-0x3b8),(0x0-0x0),(0x3*0x1+0x1))
-B2t.BackgroundTransparency=(0x13d-0x13c)
-B2t.Text=((NDD[7]("GVWXVsqbqWAf",(0x84),2)))
-B2t.TextColor3=Color3.fromRGB((0xd*0x2+0xae),(0x34c-0x284),(0xe*0x2+0xac))
-B2t.TextSize=(0x4*0x2+0xa)
-B2t.Font=Enum.Font.GothamBold
-B2t.Parent=_YES
-B2t.MouseButton1Click:Connect(function()
-_mnJWr:Destroy()
+local _uch4M=Instance.new(((kPx[7]("RARYRbzzzGfzAcAstWfq",(0x16),2))))
+_uch4M.Name=((kPx[7]("GfYVYqYtbVqfqfqzXtecDt",(0x7),1)))
+_uch4M.Size=UDim2.new((0x298-0x298),(0x7*0x2+0xa),(0x0-0x0),(0x6*0x4+0x0))
+_uch4M.Position=UDim2.new((0xc-0xb),-(0x12*0x1+0xa),(0x1a6-0x1a6),(0x2*0x2+0x0))
+_uch4M.BackgroundTransparency=(0x10d-0x10c)
+_uch4M.Text=((kPx[7]("btYYYfbDYAcA",(0x5f),5)))
+_uch4M.TextColor3=Color3.fromRGB(((200+0x27b)-0x27b),(0xed8-0xe10),(0x285-0x1bd))
+_uch4M.TextSize=(0x7*0x2+0x4)
+_uch4M.Font=Enum.Font.GothamBold
+_uch4M.Parent=ONoL
+_uch4M.MouseButton1Click:Connect(function()
+Ebg:Destroy()
 end)
-B2t.MouseEnter:Connect(function()
-B2t.TextColor3=Color3.fromRGB((0x1ce3-0x1be4),(0xdac-0xd48),(0x2bc-0x258))
+_uch4M.MouseEnter:Connect(function()
+_uch4M.TextColor3=Color3.fromRGB((0x29*0x2+0xad),(0xc*0x8+0x4),(0xa28-0x9c4))
 end)
-B2t.MouseLeave:Connect(function()
-B2t.TextColor3=Color3.fromRGB((0x16*0x2+0x9c),((200+0x272)-0x272),(0x28e-0x1c6))
+_uch4M.MouseLeave:Connect(function()
+_uch4M.TextColor3=Color3.fromRGB((0x1c20-0x1b58),(0x19c8-0x1900),(0x2d*0x2+0x6e))
 end)
 end,
 })
-gti=game:GetService(((NDD[7]("ztbXbfVqbXVRAW",(0xf6),5))))
-if(((2469*759+3)%80)==0x4f)then end
+if(((2867*3143+1)%61)>=0x3d)then end
 
-_q4n=game:GetService(((NDD[7]("bWDzbVDeAWbW",(0xbe),4)) .. (NDD[7]("DcDcDAVqVXbG",(0xbe),4)) .. (NDD[7]("zYDqbGbY",(0xbe),4))))
-MPtio=game:GetService(((NDD[7]("qqfXztccYRVDfDGVzD",(0xcf),3))))
-Nbc=gti.LocalPlayer
-fd4Tx=MPtio.CurrentCamera
-if NDD[6](NDD[10][5])~=1664669895 then error(0x6309) end
+_AVr=game:GetService(((kPx[7]("VsRzzfRYAGAWtc",(0x2f),2))))
+if(((2994*3064+1)%22)==0xb)then end
 
-v0JhK:Button({
-Title=((NDD[7]("ccAGbbRAsb",(0x38),6)) .. (NDD[7]("AzzzbGGsVs",(0x38),6)) .. (NDD[7]("ztDfGcRVRe",(0x38),6)) .. (NDD[7]("bzRfsz",(0x38),6))),
+XpMQ=game:GetService(((kPx[7]("qDDtGXDWXstVAGqR",(0x49),3)) .. (kPx[7]("qeRWbXXAXstVAfXe",(0x49),3))))
+if(((649*3440+5)%30)>=0x1e)then end
+
+JrAm=game:GetService(((kPx[7]("fDGAsXbYbDqWqfeXDG",(0x1b),1))))
+sPiP=_AVr.LocalPlayer
+if(((796*698+1)%61)>=0x3d)then end
+
+Kgj4s=JrAm.CurrentCamera
+_ci7:Button({
+Title=((kPx[7]("fqXfsWcX",(0x71),4)) .. (kPx[7]("qqYXcYsf",(0x71),4)) .. (kPx[7]("bAceXXDR",(0x71),4)) .. (kPx[7]("cDsRbGcX",(0x71),4)) .. (kPx[7]("XDsR",(0x71),4))),
 Callback=function()
-local _jP9=Instance.new(((NDD[7]("sXffYDDY",(0xe6),3))))
-_jP9.Name=((NDD[7]("WXWGzftfRtbXzXXbVWDscYGs",(0x44),6)))
-_jP9.RequiresHandle=((2<1))
-_jP9.CanBeDropped=(((0x1-0x1)==0x2))
-_jP9.Parent=Nbc:WaitForChild(((NDD[7]("GqAzAVAzAzGAGfGA",(0xdc),4))))
-local function tqg()
-local _FLtn=Nbc.Character
-return _FLtn and _FLtn:FindFirstChild(((NDD[7]("bcVVAAbz",(0xdb),6)) .. (NDD[7]("bDVRAcAs",(0xdb),6)) .. (NDD[7]("VDVGAcbq",(0xdb),6)) .. (NDD[7]("VDVYVzbY",(0xdb),6))))
+local _d02oq=Instance.new(((kPx[7]("VXRRRGAs",(0x48),2))))
+_d02oq.Name=((kPx[7]("ttXRececAzWADsRYcesDsXDb",(0x8c),3)))
+_d02oq.RequiresHandle=(((1+1)==0x1))
+_d02oq.CanBeDropped=((0x0==0x1))
+_d02oq.Parent=sPiP:WaitForChild(((kPx[7]("cqGqGebqbfXGqbqG",(0x16),1))))
+local function _DmvyC()
+local DEyn=sPiP.Character
+return DEyn and DEyn:FindFirstChild(((kPx[7]("WGzVzXWDAfAs",(0xae),4)) .. (kPx[7]("zcARWGAVAtAt",(0xae),4)) .. (kPx[7]("WVAWzGzb",(0xae),4))))
 end
-local function ZZ6(_BJXC)
-local GtH7=tqg()
-if not GtH7 then return end
-local _lU81Q=fd4Tx:ViewportPointToRay(_BJXC.X,_BJXC.Y)
-local _CBIcj=RaycastParams.new()
-_CBIcj.FilterType=Enum.RaycastFilterType.Exclude
-_CBIcj.FilterDescendantsInstances={Nbc.Character,fd4Tx}
-local _LYm=MPtio:Raycast(_lU81Q.Origin,_lU81Q.Direction*(0x1656-0x2ce),_CBIcj)
-if _LYm then
-local xVu=_LYm.Position+Vector3.new((0x0-0x0),(0x281-0x280),(0x37-0x37))
-GtH7.CFrame=CFrame.new(xVu)
+local function rKrh(_QOw)
+local JD5=_DmvyC()
+if not JD5 then return end
+local Bq2F=Kgj4s:ViewportPointToRay(_QOw.X,_QOw.Y)
+local _nwO=RaycastParams.new()
+_nwO.FilterType=Enum.RaycastFilterType.Exclude
+_nwO.FilterDescendantsInstances={sPiP.Character,Kgj4s}
+local _jPL7x=JrAm:Raycast(Bq2F.Origin,Bq2F.Direction*((5000+0x113)-0x113),_nwO)
+if _jPL7x then
+local sE8=_jPL7x.Position+Vector3.new((0x4a-0x4a),(0xb8-0xb7),((0+0x13e)-0x13e))
+JD5.CFrame=CFrame.new(sE8)
 else
-local su3J=_lU81Q.Origin+_lU81Q.Direction*(0x13880-0x124f8)
-GtH7.CFrame=CFrame.new(su3J)
+local kaMQj=Bq2F.Origin+Bq2F.Direction*((5000+0xb0)-0xb0)
+JD5.CFrame=CFrame.new(kaMQj)
 end
 end
-_jP9.Activated:Connect(function()
-if not _q4n.TouchEnabled then
-local Jss7=_q4n:GetMouseLocation()
-ZZ6(Jss7)
+_d02oq.Activated:Connect(function()
+if not XpMQ.TouchEnabled then
+local _LtV21=XpMQ:GetMouseLocation()
+rKrh(_LtV21)
 end
 end)
-_q4n.TouchTap:Connect(function(dqL,mE8p)
-if mE8p then return end
-if _jP9.Parent~=Nbc.Character then return end
-if#dqL==(0x0-0x0)then return end
-local NeD=dqL[(0xa3-0xa2)]
-ZZ6(Vector2.new(NeD.X,NeD.Y))
+XpMQ.TouchTap:Connect(function(_DQmh,COzQb)
+if COzQb then return end
+if _d02oq.Parent~=sPiP.Character then return end
+if#_DQmh==((0+0x24a)-0x24a)then return end
+local RZp=_DQmh[(0x27-0x26)]
+rKrh(Vector2.new(RZp.X,RZp.Y))
 end)
 end,
 })
-lKj7s=I0mT:Tab({
-Title=((NDD[7]("RVbGGWVRVRfG",(0x23),6))),
-Icon=((NDD[7]("RezGzfzeVVbe",(0xaa),1))),
+_wGz=_UOv4i:Tab({
+Title=((kPx[7]("tWVqsfffqWsV",(0x5f),1))),
+Icon=((kPx[7]("DcDcebeYeeDt",(0x3f),5))),
 })
-if(((992*807+4)%93)>=0x5d)then end
+if kPx[6](kPx[10][2])~=2395263414 then error(0xb071) end
 
-lKj7s=lKj7s:Section({Title=((NDD[7]("WVGAAGYYsRGz",(0x65),5))),Opened=((0x0==0x0))})
-lKj7s:Button({
-Title=((NDD[7]("WzReXsqcXccqezRsce",(0xb7),4))),
+iKQt=_wGz:Section({Title=((kPx[7]("sAXfDXbzRcDs",(0xa6),4))),Opened=(((0x1+0x0)==0x1))})
+if(((1961*704+6)%73)==0x24)then end
+
+iKQt:Button({
+Title=((kPx[7]("zzetVVczbVszYDqsfX",(0x4f),1))),
 Callback=function()
-(NDD[11])(game:HttpGet(((NDD[7]("bRVfVVAqGGAesfsVfYfsYXGXqRWbetfbfeWRXDXfcARXcq",(0x31),6)) .. (NDD[7]("cWzszXzYGsGqscsqssYtYRYsGfqcqWqsfqtWXtXtcAcfRD",(0x31),6)) .. (NDD[7]("bbbqAzzsDXDqsYftfzYtGYWcWDfYsfttecYbXtXzXDceXs",(0x31),6)) .. (NDD[7]("bsAVAVDcGfGestfsYDAGWXWDWbqffbtReWtRXtXYqYRG",(0x31),6)))))()
+(kPx[11])(game:HttpGet(((kPx[7]("YDGeGWYXYXXRqcqsYVbssbccbRbfbGsRbbstbtqsXcqYXAXsXqXcqXqcXDGXebezeAAGeADWDRDYDcDXeeVYWYtfeAts",(0x12),5)) .. (kPx[7]("fsGtYRGWGVqzGzYGqbXGbRbfXWbqsVbGbqczfXYDqqXsXDqDYXqAqXqWqDXVAeeWeceseszDefeYDtDGDqtRRWVVRA",(0x12),5)))))()
 end,
 })
-lKj7s:Button({
-Title=((NDD[7]("sVftqRYDsYeefGWXXY",(0xc2),6))),
+iKQt:Button({
+Title=((kPx[7]("XRYzcfqqcRYfqWzAzW",(0xf4),5))),
 Callback=function()
-(NDD[11])(game:HttpGet(((NDD[7]("bYARGqsWsReGGGAbqqqqeDDfteRcRscGzXzDbeVqbDAXADfbsc",(0xee),1)) .. (NDD[7]("VtGcAzsGeqstWGYzfRqAqfXstsRzccRtzcXbRDbDbeGqARfDsW",(0xee),1)) .. (NDD[7]("bsGRAeseeWsXYeAzWfqbqWRVtVRVReRVtDtsRDVebDGDGDebsz",(0xee),1)) .. (NDD[7]("bXGbAqsqeesqWVYtecstqsXstDRqccctDszRVeVecqGeGRfA",(0xee),1)))))()
+(kPx[11])(game:HttpGet(((kPx[7]("zGzRzfAeARceGeGWWftqWbYYftfGfzcAfbGActcq",(0xae),4)) .. (kPx[7]("zbzAAcAVAfAtWYWtWWYefetGfeszceczcRGAcbGA",(0xae),4)) .. (kPx[7]("zezefYcVAqAsWRtDWqtqtWfAfcfesYcYfcbGsAGf",(0xae),4)) .. (kPx[7]("zRtAzbAAAAAAcXGfGYWbtXfRtYszcDcfGeGRccqV",(0xae),4)) .. (kPx[7]("zAAWARARctWRWeWftAtRfRtYfGfqfWsXcWcVGY",(0xae),4)))))()
 end,
 })
-lKj7s:Button({
-Title=((NDD[7]("RtDYGqRqAWsX",(0x11),4))),
+if kPx[6](kPx[10][3])~=1191412570 then error(0x559d) end
+
+iKQt:Button({
+Title=((kPx[7]("RcWtAtRAzszD",(0x90),5))),
 Callback=function()
-(NDD[11])(game:HttpGet(((NDD[7]("sRGYsXffseYRfqWtWGXGWVezqsRzRfRVtDteXcXGcY",(0x64),2)) .. (NDD[7]("GcGqsssqYcfYYGWcXXWsWeeccqqeeYtYtzXXXVcscc",(0x64),2)) .. (NDD[7]("GVsRsVWffDYcqftYYVqDcXqXqGeqeDtttsXtcRDqbR",(0x64),2)) .. (NDD[7]("sVGsssqeftfAYWYzYeWGWeeccWeDtXXttfDtDGDYXq",(0x64),2)))))()
+(kPx[11])(game:HttpGet(((kPx[7]("bRssbebGbseGVGVXXeDtXWzzeDeRDbeqeWVqVDVtRGRVzWRXzAzzAfAzARcqWqWtWqYetqfefDcVfGcVcVcV",(0x37),4)) .. (kPx[7]("DGeeqVbYqeqRqzXcXDXzzDeDXqzXRGebeszqVWVqVqVqtffefzzYAsAcAccbWqWtWbWXtDfAtsfDsYcVfqGt",(0x37),4)))))()
 end,
 })
-if(((838*1788+1)%73)==0x2c)then end
+if kPx[6](kPx[10][4])~=1624772393 then error(0xe0d9) end
 
-lKj7s:Button({
-Title=((NDD[7]("bsXqcbbDXDeXGeYVqDGDWtYf",(0xb8),5))),
+iKQt:Button({
+Title=((kPx[7]("cAYsqYGescDtYtscVRqWqWRq",(0x9f),6))),
 Callback=function()
-(NDD[11])(game:HttpGet(((NDD[7]("efectWXYcYbAbsXVDGVebbcsGtARsGfAfbWzWYqeqsetXbtVRDRsczDsDRRzbqbeGqYGfqsDWtWtYsezestAztzfRqczzfDGzWVDbtGqARAVeAsfWRYeWReD",(0x5f),1)) .. (NDD[7]("etecXYXqcYVeczDbzcVRVtVtGqADfRsRqqWzWtfXYAqfXscsRzccRtzcXbRVccVcGbAtssqRWVWVYzeYeADXXYtDRqczXczDzWVeVeGGGWGXfzszGDYcWzeD",(0x5f),1)))))()
+(kPx[11])(game:HttpGet(((kPx[7]("qAXzDteWVGtWeDebAttctsbDcWfbGRGVsfbVbWqAqsDqDsDbRYRsAqzDAARGWzcAfDsXYzGXbWsqXDXq",(0x65),1)) .. (kPx[7]("XsXWzVzcRDVVzcAYzYtYWVcscbfeXGGcbAbebeXtqGDfDGeDVWWAAGzDzftcWWfqfzfXYbYAczsqqWYX",(0x65),1)) .. (kPx[7]("sGqcesVzRWVDzqzzezRAVzfsczfVGzqAbAbAsVXVXGARDVDRRsVWezAYzXtbtecXcXcRYVGGctsDqGXR",(0x65),1)))))()
 end,
 })
-if NDD[6](NDD[10][6])~=518886509 then error(0xd84a) end
+if kPx[6](kPx[10][5])~=1208147624 then error(0x32d2) end
 
-lKj7s:Button({
-Title=((NDD[7]("ebRYRYtRzbRsXcbRVXcRbtAc",(0xd7),4))),
+iKQt:Button({
+Title=((kPx[7]("bDYGfcqRqecsbDqfYeXWDVsf",(0x4b),2))),
 Callback=function()
-(NDD[11])(game:HttpGet(((NDD[7]("eAeXebeetXRezeDzXbcYXfczRG",(0x5c),4)) .. (NDD[7]("qqeYeseftXzfXtXqXzDqctRbcD",(0x5c),4)) .. (NDD[7]("RXXteYtbeqXztYXtcVcXbDzzRG",(0x5c),4)) .. (NDD[7]("qqeYesefzVRRXGDbzRctcRcRRV",(0x5c),4)) .. (NDD[7]("RRXDeqtqefXztYDbDRDYDGbzbb",(0x5c),4)))))()
+(kPx[11])(game:HttpGet(((kPx[7]("VDzXAGAeWtRbbAsVcVYVYesGsXqbXYXADs",(0xaa),1)) .. (kPx[7]("RYeAzDzzWDVffffsctXscRbtsAqcXtXtDY",(0xaa),1)) .. (kPx[7]("VcAtDRtVtttAcRcbczXqfDbsfebGXXqGDs",(0xaa),1)) .. (kPx[7]("VbeWtqzbtAtqcXcXsbqWXtfDcXGc",(0xaa),1)))))()
 end,
 })
-if(((1930*3739+1)%47)>=0x2f)then end
-
-lKj7s:Button({
-Title=((NDD[7]("cbcWtsDWVsXf",(0xf5),2))),
+iKQt:Button({
+Title=((kPx[7]("YDqGVcDzcYAt",(0x26),3))),
 Callback=function()
-(NDD[11])(game:HttpGet(((NDD[7]("eWeYteXqXcbqbA",(0x5d),1)) .. (NDD[7]("fseAXsXWXDRXcD",(0x5d),1)) .. (NDD[7]("eYqbDDtWtqRGbA",(0x5d),1)) .. (NDD[7]("qVqGtYzXttRVXc",(0x5d),1)) .. (NDD[7]("YbetzWRbRz",(0x5d),1)))))()
+(kPx[11])(game:HttpGet(((kPx[7]("YqYbsfbXbeGXGt",(0x1c),1)) .. (kPx[7]("XcYcbbbsbWXDqG",(0x1c),1)) .. (kPx[7]("YXGtcVsssbXfGt",(0x1c),1)) .. (kPx[7]("GzGfsYfDsRXWbb",(0x1c),1)) .. (kPx[7]("fAYefGXtXt",(0x1c),1)))))()
 end,
 })
-if NDD[6](NDD[10][1])~=3845042939 then error(0xc92a) end
+if(((1273*4092+5)%56)>=0x38)then end
 
-lKj7s:Button({
-Title=((NDD[7]("qWecXYVRGsYGVesVqDGDsVtXYzYzXY",(0xc1),6))),
+iKQt:Button({
+Title=((kPx[7]("RDezfqzAefbcVVbzbbqXcVDeecsqRA",(0xa4),3))),
 Callback=function()
-(NDD[11])(game:HttpGet(((NDD[7]("RGRcRVztzcAtGtGDDVbWDYssVbVGVRAzVYGzAbAWstGAsYsDsfss",(0x9d),4)) .. (NDD[7]("RYRARVAcDczfDcGDGbGDGWVVVfVefAGGAqAzGcGtGXWfGWsefRsf",(0x9d),4)) .. (NDD[7]("VcRqzbzeDXzVGtDVbAbDbDsGGtVRADARADGXfDGzAYWYsRGefA",(0x9d),4)))))()
+(kPx[11])(game:HttpGet(((kPx[7]("WAtVtffYfRctcDcAGXGRYtYVszsbDbsYqfbqVfVXVYXcDRDWDbVD",(0x70),2)) .. (kPx[7]("WWtGfVtssWffcRGecXYAssXtsGbVbGDseDebVfXeXWDczADWeRVR",(0x70),2)) .. (kPx[7]("tXtVfVstfRctszGsGsYWszYqqtDsbzqDqXqGVXXVDfeVeAecAc",(0x70),2)))))()
 end,
 })
-lKj7s:Button({
-Title=((NDD[7]("XYXseDDzRXcbezqXfVbbGXfDtbDX",(0xc0),3))),
+iKQt:Button({
+Title=((kPx[7]("GDsAeszRtVVfADfqRqADGGWbWbsA",(0x18),6))),
 Callback=function()
-(NDD[11])(game:HttpGet(((NDD[7]("csRVRWDtzADYDDDsVzbAVYVVAGGcWcGtsWsRqWezetfqYAYfWcqD",(0xab),2)) .. (NDD[7]("RRRYzDRqAfzWDGbfsGsGsffAYcYRYYYqsGssqWfbffYqtsYfWAqA",(0xab),2)) .. (NDD[7]("bqbzAVVYAXGYGcAsfXsqVbAcGXAYWXGzssfzfVffeffqWcWsWzXq",(0xab),2)) .. (NDD[7]("DWAtbVVXGDAWARsssDszfeffftWzYfYcqGWcqzeqeDeAXRtGtXcA",(0xab),2)) .. (NDD[7]("RXRzReAYAfDbAYGqfAfRssYWYXffqcYGWYeVetqGtYeeescXXW",(0xab),2)))))()
+(kPx[11])(game:HttpGet(((kPx[7]("bRbfqYVtqfXADAXbDGeDVReYVXVfVbztRYzXzGAsWAGAWRfDtWsDstsRcecYcqGAYf",(0xd8),2)) .. (kPx[7]("bXbGeXqVXfDVDADczcDsVDVfVVWsRtzDzczVfXAeAbWXGbGbGXYssWstbDbVGbGqXe",(0xd8),2)) .. (kPx[7]("DsDVVcVzVRRqRGVXARzGzeWfAeWRtbtzttcVfffDGtGRccYsYeYWbestYXqWqRGYYt",(0xd8),2)) .. (kPx[7]("qeqzqXRsRYDWRszqWfWRAGtbteWYcVtcfsGtGDccYsGXGGbesbsRqWsbbtXY",(0xd8),2)))))()
 end,
 })
-lKj7s:Button({
-Title=((NDD[7]("XsDeAqAqqWzbzfGD",(0xd4),6))),
+if(((1857*1090+1)%96)==0x7)then end
+
+iKQt:Button({
+Title=((kPx[7]("tzcRbfeWbAtYbWzA",(0x9d),3))),
 Callback=function()
-(NDD[11])(game:HttpGet(((NDD[7]("qfcztqbGRceWbVYcDefzYeYAeVDYbVsXfezzYqGAcRqYWVYtVsRDXqfWGVWAsbstesGzbe",(0x16),3)) .. (NDD[7]("sqVtssDYzbfGWcAzAAXXReXGWVcYWVfXYfRzGezGcRcWeDcDbqtbqftAbcqWfbGXAAtXce",(0x16),3)))))()
+(kPx[11])(game:HttpGet(((kPx[7]("cDcXGGGeYtfbfAYVqVqVDeeGRXRb",(0xfa),1)) .. (kPx[7]("cecYGGGVqGbcsXqcYXXeeteqtReG",(0xfa),1)) .. (kPx[7]("cWfVGfYzYWszsYXeYbbDeAeYRARX",(0xfa),1)) .. (kPx[7]("fssWfsqtqcXWszXzXbqVDVDDRRVe",(0xfa),1)) .. (kPx[7]("fYsWYeYXqcqAcYGfYbYVzDAeWGtG",(0xfa),1)))))()
 end,
 })
-gti=game:GetService(((NDD[7]("AbfefXfzsefDfV",(0x13),5))))
-if(((1429*2808+3)%19)>=0x13)then end
+kRJX=game:GetService(((kPx[7]("RqVtRtVzRbRARc",(0x8a),4))))
+_MEim=kRJX.LocalPlayer
+xXce=nil
+if kPx[6](kPx[10][6])~=539404022 then error(0x5b4f) end
 
-WiN=gti.LocalPlayer
-if NDD[6](NDD[10][2])~=1980653244 then error(0x9bf8) end
+yezb=((kPx[7]("WAsWsttDsese",(0x46),4)))
+_suDSr=((5+0x383)-0x383)
+if(((3040*2564+6)%86)>=0x56)then end
 
-_Pck=nil
-MDr1=((NDD[7]("zWDXsbDRDAfW",(0x1f),6)))
-if NDD[6](NDD[10][3])~=452822159 then error(0x5196) end
+_pqkN=((2<1))
+if(((1897*3970+1)%58)==0xe)then end
 
-FZkz=(0xbe-0xb9)
-ZSPN=((0x0==0x1))
-if(((2134*2874+6)%22)==0xe)then end
+_U66ZS=((2<1))
+if kPx[6](kPx[10][1])~=781179222 then error(0xdbd9) end
 
-qXax=((2<1))
-if NDD[6](NDD[10][4])~=3144078948 then error(0xf260) end
+if kPx[6](kPx[10][2])~=2395263414 then error(0xe981) end
 
-V2BAm=function()
-local Qp4={}
-if(((1594*3440+5)%54)>=0x36)then end
-for gp5,u9g in ipairs(gti:GetPlayers())do
-if u9g~=WiN then
-table.insert(Qp4,u9g.Name)
+_RoZxg=function()
+if(((153*2633+4)%81)==0xf)then end
+local _AfVXQ={}
+for kXtu,_HpcV in ipairs(kRJX:GetPlayers())do
+if _HpcV~=_MEim then
+table.insert(_AfVXQ,_HpcV.Name)
 end
 end
-if NDD[6](NDD[10][5])~=1664669895 then error(0xb99f) end
-return Qp4
+return _AfVXQ
 end
-sB1=function(ka1SP)
-if not ka1SP or not ka1SP.Parent then return nil end
-local SyRdy=ka1SP.Character
-if(((3927*2891+4)%43)>=0x2b)then end
-if not SyRdy then return nil end
-if(((3641*3020+4)%81)>=0x51)then end
-return SyRdy:FindFirstChild(((NDD[7]("DVDeVRbqbWsX",(0xf),2)) .. (NDD[7]("DcDqbDAGVqAt",(0xf),2)) .. (NDD[7]("btbGAXGG",(0xf),2))))
-end
-_l8Rb=function(jEgD5,gD3,_HQgV)
-if(((501*3420+3)%74)==0x1f)then end
-if gD3==((NDD[7]("AsqfqYGDqbqb",(0x6b),4)))then
-return jEgD5*CFrame.new((0xbf-0xbf),(0x0-0x0),-_HQgV)
-elseif gD3==((NDD[7]("YfcDcYWbcVcV",(0xac),4)))then
-return jEgD5*CFrame.new((0x24e-0x24e),((0+0xba)-0xba),_HQgV)
-elseif gD3==((NDD[7]("eDtRRbeWXVzq",(0x8e),6)))then
-return jEgD5*CFrame.new(-_HQgV,(0x17e-0x17e),(0x13b-0x13b))
-elseif gD3==((NDD[7]("YWcAtGWGtAXc",(0xae),4)))then
-return jEgD5*CFrame.new(_HQgV,(0x253-0x253),(0x0-0x0))
-elseif gD3==((NDD[7]("VscRXcVRtzRb",(0xaf),5)))then
-return jEgD5*CFrame.new((0x352-0x352),_HQgV,(0x320-0x320))
-elseif gD3==((NDD[7]("eqseGeeVGAfc",(0xf1),5)))then
-return jEgD5*CFrame.new((0x2b0-0x2b0),-_HQgV,(0x1a0-0x1a0))
-elseif gD3==((NDD[7]("AcWsGGGVXftV",(0x86),3)))then
-local PGKpb=tick()*math.rad(((120+0x138)-0x138))
-if(((64*2728+5)%74)==0x38)then end
-local Q10VY=jEgD5.Position+Vector3.new(math.cos(PGKpb)*_HQgV,(0x2ee-0x2ee),math.sin(PGKpb)*_HQgV)
-if(((1433*2418+2)%51)==0x21)then end
-return CFrame.new(Q10VY,jEgD5.Position)
-end
-return jEgD5
-end
-sxSP=function()
-if(((3777*3739+2)%78)==0x48)then end
-if not _Pck or not _Pck.Parent then return end
-local gv8=sB1(WiN)
-if NDD[6](NDD[10][6])~=518886509 then error(0x87fd) end
-local rpTS=sB1(_Pck)
-if NDD[6](NDD[10][1])~=3845042939 then error(0x6910) end
-if not gv8 or not rpTS then return end
-gv8.CFrame=_l8Rb(rpTS.CFrame,MDr1,FZkz)
-end
-if(((2541*1987+6)%69)>=0x45)then end
+if kPx[6](kPx[10][3])~=1191412570 then error(0x9407) end
 
-nxpk=function()
-if not _Pck or not _Pck.Parent then return end
-if(((1948*537+2)%95)==0x58)then end
-local _VxR=sB1(WiN)
-if(((2977*2224+4)%38)==0xd)then end
-local fbIX=sB1(_Pck)
-if NDD[6](NDD[10][2])~=1980653244 then error(0xa48d) end
-if not _VxR or not fbIX then return end
-if(((2659*4007+1)%67)==0xd)then end
-fbIX.CFrame=_l8Rb(_VxR.CFrame,MDr1,FZkz)
+aNoJ=function(_B3Xb)
+if not _B3Xb or not _B3Xb.Parent then return nil end
+if kPx[6](kPx[10][4])~=1624772393 then error(0xfbc0) end
+local _qcA=_B3Xb.Character
+if kPx[6](kPx[10][5])~=1208147624 then error(0x8417) end
+if not _qcA then return nil end
+if(((388*1083+5)%21)>=0x15)then end
+return _qcA:FindFirstChild(((kPx[7]("sqXWqbesezefebeA",(0x3b),5)) .. (kPx[7]("bzqsqXDcVGeWDWDA",(0x3b),5))))
 end
-_hVqu=function(UODo6)
-local _eULp=V2BAm()
-if KGwvP then
-pcall(function()KGwvP:SetValues(_eULp)end)
-if(((1204*3746+1)%72)>=0x48)then end
-pcall(function()KGwvP:Refresh(_eULp)end)
-if(((276*3133+1)%50)==0x31)then end
-pcall(function()KGwvP:Refresh()end)
+b3cGv=function(oDww,PdtLf,_o2Ih)
+if(((1795*1733+6)%26)==0x14)then end
+if PdtLf==((kPx[7]("GfDcDGYRDzDz",(0x89),4)))then
+return oDww*CFrame.new(((0+0x270)-0x270),((0+0x4)-0x4),-_o2Ih)
+elseif PdtLf==((kPx[7]("WtqAqWYVbRqR",(0x70),1)))then
+return oDww*CFrame.new((0x15d-0x15d),(0x0-0x0),_o2Ih)
+elseif PdtLf==((kPx[7]("bbbXYsDAXYbz",(0x3f),2)))then
+return oDww*CFrame.new(-_o2Ih,(0x0-0x0),(0x19d-0x19d))
+elseif PdtLf==((kPx[7]("RXcGtYzYtGfz",(0x20),4)))then
+return oDww*CFrame.new(_o2Ih,(0x25-0x25),(0xb4-0xb4))
+elseif PdtLf==((kPx[7]("YDqcszGbbqXs",(0xd4),5)))then
+return oDww*CFrame.new(((0+0x99)-0x99),_o2Ih,(0x0-0x0))
+elseif PdtLf==((kPx[7]("zVtRGAzXGzfW",(0x22),4)))then
+return oDww*CFrame.new(((0+0xf9)-0xf9),-_o2Ih,((0+0x197)-0x197))
+elseif PdtLf==((kPx[7]("qqtfYeVeDXfb",(0xc),3)))then
+local _eW9=tick()*math.rad((0x35*0x2+0xe))
+local ljr=oDww.Position+Vector3.new(math.cos(_eW9)*_o2Ih,(0x159-0x159),math.sin(_eW9)*_o2Ih)
+if kPx[6](kPx[10][6])~=539404022 then error(0xeea7) end
+return CFrame.new(ljr,oDww.Position)
 end
-if not UODo6 then
-_wYe5A:Notify({
-Title=((NDD[7]("fWWWqDsGWseGsRqWYYWffcsV",(0xd2),5))),
-Content=(NDD[9])({12,1,16,1,3,12,2,19,19},{((NDD[7]("fADcceGAzGzqfRbsGWYq",(0xe),6))),((NDD[7]("fcbsXYtzbXtWcGGAWzYX",(0x35),5)))},_eULp),
-Icon=((NDD[7]("YcYAYYWDYXWcebfbefqc",(0xa6),5))),
-Duration=(0xdc-0xd9),
+if kPx[6](kPx[10][1])~=781179222 then error(0x8347) end
+return oDww
+end
+_OGVmR=function()
+if(((1699*2356+6)%91)==0x30)then end
+if not xXce or not xXce.Parent then return end
+local GIB=aNoJ(_MEim)
+if(((3231*2273+1)%11)==0x9)then end
+local b0klW=aNoJ(xXce)
+if not GIB or not b0klW then return end
+if(((1387*400+4)%75)==0x35)then end
+GIB.CFrame=b3cGv(b0klW.CFrame,yezb,_suDSr)
+end
+if kPx[6](kPx[10][2])~=2395263414 then error(0x7030) end
+
+ibc=function()
+if not xXce or not xXce.Parent then return end
+if(((1437*3211+2)%41)>=0x29)then end
+local w2P=aNoJ(_MEim)
+if(((2312*2580+1)%57)==0x34)then end
+local jHm5=aNoJ(xXce)
+if not w2P or not jHm5 then return end
+jHm5.CFrame=b3cGv(w2P.CFrame,yezb,_suDSr)
+end
+if kPx[6](kPx[10][3])~=1191412570 then error(0x80a9) end
+
+fCY=function(RZRr4)
+local nEkI=_RoZxg()
+if LGi then
+pcall(function()LGi:SetValues(nEkI)end)
+pcall(function()LGi:Refresh(nEkI)end)
+if(((3434*1998+5)%32)==0x13)then end
+pcall(function()LGi:Refresh()end)
+end
+if(((973*1587+6)%23)==0x10)then end
+if not RZRr4 then
+t5FYj:Notify({
+Title=((kPx[7]("zReeRYccqzbAYbqAYVbtGsft",(0x4c),1))),
+Content=(kPx[9])({12,1,5,1,9,12,2,16,16},{((kPx[7]("GeqVetXYVRscXcszffXt",(0x56),3))),((kPx[7]("GfVRcezXRRcXRXqzGbXY",(0x6),3)))},nEkI),
+Icon=((kPx[7]("YDbGbGsYbRsDbffDscbD",(0x1d),5))),
+Duration=(0x59-0x56),
 })
 end
 end
-l4P=I0mT:Tab({Title=((NDD[7]("qbqqbtctzDVb",(0x65),6))),Icon=((NDD[7]("fXfRfRWXYYeeqDqWXAtz",(0x13),1)))})
-KGwvP=l4P:Dropdown({
-Title=((NDD[7]("tAXVqVcszYesRebzXtVzAzcc",(0xed),2))),
-Desc=((NDD[7]("qbqDzcYXVXqVAtqWeAeeqYcWsscGAq",(0xef),3)) .. (NDD[7]("GDtVAcDXDcWVqtAWXAAeqWRWVsAAbq",(0xef),3))),
-Values=V2BAm(),
+if kPx[6](kPx[10][4])~=1624772393 then error(0x3b9b) end
+
+jEVP=_UOv4i:Tab({Title=((kPx[7]("qfzRAVDsAfzG",(0xe6),1))),Icon=((kPx[7]("cqYDGDYVYcszYWsWsAsY",(0x8),4)))})
+if kPx[6](kPx[10][5])~=1208147624 then error(0x54c0) end
+
+LGi=jEVP:Dropdown({
+Title=((kPx[7]("AYVXVAzXVbDGzteRRRtVRGVt",(0x25),5))),
+Desc=((kPx[7]("bWbqtsssYtcWDDqVGtqbeVYqVVRVbD",(0x3f),2)) .. (kPx[7]("GeYDfDsRqAcRXGqfGcqfDVYbVtefbV",(0x3f),2))),
+Values=_RoZxg(),
 Value=nil,
-Callback=function(_xQA)
-if _xQA and _xQA~=""then
-_Pck=gti:FindFirstChild(_xQA)
+Callback=function(xz0)
+if xz0 and xz0~=""then
+xXce=kRJX:FindFirstChild(xz0)
 else
-_Pck=nil
+xXce=nil
 end
 end,
 })
-l4P:Button({
-Title=((NDD[7]("fWYRAGWVfcsV",(0x9a),1)) .. (NDD[7]("feYDGVWzAssX",(0x9a),1)) .. (NDD[7]("fWYRsGWGADfe",(0x9a),1))),
-Desc=((NDD[7]("YtGWVYWcqtGXYbebsRqctRfsXscVYY",(0x43),2)) .. (NDD[7]("GWsYVYfeqXAefqYsszqseWffXscDWt",(0x43),2))),
+jEVP:Button({
+Title=((kPx[7]("XsRVWfeV",(0x1),2)) .. (kPx[7]("AzDVzDWe",(0x1),2)) .. (kPx[7]("VsRYDYzq",(0x1),2)) .. (kPx[7]("XGAVWfeV",(0x1),2)) .. (kPx[7]("zfAW",(0x1),2))),
+Desc=((kPx[7]("DVAcAsVVVeeGtAeqRzcR",(0x7),1)) .. (kPx[7]("WzzfRztcVzzXezebWWqG",(0x7),1)) .. (kPx[7]("zRRcWYtYADVzRztAVbsD",(0x7),1))),
 Callback=function()
-_hVqu(((0x0==0x1)))
+fCY(((2<1)))
 end,
 })
-if(((3293*1344+4)%88)==0x4f)then end
+if kPx[6](kPx[10][6])~=539404022 then error(0xef11) end
 
-l4P:Dropdown({
-Title=((NDD[7]("bGeWeRGXeeWAAAeWWXAtecYq",(0x3e),5))),
-Desc=((NDD[7]("WqGXAtesAbVAtszAbz",(0xb8),1)) .. (NDD[7]("WWfbGAebsGzttAbDDY",(0xb8),1)) .. (NDD[7]("WWfbAqeDsbVqtfzDDb",(0xb8),1)) .. (NDD[7]("WqGtsWezffDV",(0xb8),1))),
-Values={((NDD[7]("YVGYADXcVRzR",(0xd0),1))),((NDD[7]("tVzeDcRtzfVX",(0x8d),5))),((NDD[7]("VAsfYXAzfRfW",(0x59),4))),((NDD[7]("AzAbbRGeYsVf",(0x98),2))),((NDD[7]("RqbAXeAcDfRb",(0xde),2))),((NDD[7]("fAezVGcGAtYf",(0x7a),3))),((NDD[7]("qtYXGYWftRfX",(0x60),2)))},
-Value=((NDD[7]("AfGVDcfDYtbf",(0xa8),2))),
-Callback=function(bteq)
-MDr1=bteq
+jEVP:Dropdown({
+Title=((kPx[7]("RARbqXVVzsDRztWseftsfsVG",(0xe5),2))),
+Desc=((kPx[7]("DDAbtqRVAfAzRzAftG",(0xc),5)) .. (kPx[7]("DRtGWWRqttWsRWtAzV",(0xc),5)) .. (kPx[7]("DRtGtDRbtfAVRAAAzf",(0xc),5)) .. (kPx[7]("DDAsARRsWAtY",(0xc),5))),
+Values={((kPx[7]("szsfebsGsXRz",(0xa8),6))),((kPx[7]("ecebtVVDVYfc",(0x53),6))),((kPx[7]("sDzGWcztDfqt",(0x46),3))),((kPx[7]("fbqGbeYtqVqD",(0x4a),5))),((kPx[7]("tAAYYzWecfsb",(0xe),6))),((kPx[7]("GVRReAVzRWcD",(0x21),3))),((kPx[7]("ffeAXAcVGbAs",(0xdd),3)))},
+Value=((kPx[7]("ebAGAesRXXqb",(0x4c),3))),
+Callback=function(ZU9el)
+yezb=ZU9el
 end,
 })
-if(((146*810+1)%33)>=0x21)then end
+jEVP:Slider({
+Title=((kPx[7]("szbAfeqWDzRe",(0x40),3))),
+Desc=((kPx[7]("RWWtDqeXfWVGWDGe",(0x3e),6)) .. (kPx[7]("AqeeestGeXVtccAc",(0x3e),6)) .. (kPx[7]("DeVRtVzRRcfqRqte",(0x3e),6)) .. (kPx[7]("ezWGzVzRfRADRqGD",(0x3e),6)) .. (kPx[7]("RqRVtsRYAqcfRb",(0x3e),6))),
+Step=((1+0x151)-0x151),
+Value={Min=(0xa-0x9),Max=(0xe*0x2+0x48),Default=(0x2*0x2+0x1)},
+Callback=function(CLM)
+_suDSr=CLM
+end,
+})
+if kPx[6](kPx[10][1])~=781179222 then error(0x18a7) end
 
-l4P:Slider({
-Title=((NDD[7]("zfAXstDfsXGX",(0x2f),4))),
-Desc=((NDD[7]("qbcRDDeDDAbDtARDDbXcAtAzcD",(0xca),4)) .. (NDD[7]("RqzDezcDDzttDXzRXtDfVGXqVY",(0xca),4)) .. (NDD[7]("cDqqcscVefzWbAtGReDqXGDeze",(0xca),4))),
-Step=(0xe-0xd),
-Value={Min=(0x10-0xf),Max=((100+0x1f9)-0x1f9),Default=((5+0x33a)-0x33a)},
-Callback=function(rH6)
-FZkz=rH6
-end,
-})
-l4P:Toggle({
-Title=((NDD[7]("qfVWbGVRRtRR",(0x82),3)) .. (NDD[7]("YAcWsGVXRtcR",(0x82),3)) .. (NDD[7]("sWWeAeeVzqVe",(0x82),3)) .. (NDD[7]("AWDYGeDVqttb",(0x82),3)) .. (NDD[7]("cbtWeWXVXXYz",(0x82),3))),
+jEVP:Toggle({
+Title=((kPx[7]("szXWcYGReAbAXGVY",(0xb0),6)) .. (kPx[7]("fXXctAzRbXYGVRst",(0xb0),6)) .. (kPx[7]("qXGRGDDAbbqsVRXe",(0xb0),6)) .. (kPx[7]("ttGGsseYqsqV",(0xb0),6))),
 Desc="",
-Value=(((1+1)==0x1)),
-Callback=function(_eGi)
-if _eGi and ZSPN then return end
-ZSPN=_eGi
-if _eGi then
-task.spawn(function()
-while ZSPN do
-sxSP()
-task.wait((0x2cf-0x2cf))
-end
-end)
-end
-end,
-})
-if NDD[6](NDD[10][3])~=452822159 then error(0xd2fa) end
-
-l4P:Button({
-Title=((NDD[7]("tfVAzVccAYGzRcAcbWzY",(0xc8),2)) .. (NDD[7]("ztzXXsDYAbcYYttcAAAz",(0xc8),2)) .. (NDD[7]("GzVXDectDeVGRzGtsRzq",(0xc8),2))),
-Desc="",
-Callback=function()
-if not _Pck or not _Pck.Parent then
-_wYe5A:Notify({
-Title=((NDD[7]("RqDVXzDAczXqbYebWGAzWAqtWGAXGz",(0x1a),1))),
-Content=((NDD[7]("sVAVtffDtGfsWXXf",(0x6a),3)) .. (NDD[7]("YXeRRsGRYWVGzDtW",(0x6a),3)) .. (NDD[7]("YzeRWWVVfefeDRGe",(0x6a),3))),
-Icon=((NDD[7]("VXVsAqAqstWfssssfbfbYsYGYVYY",(0xb8),2))),
-Duration=(0x3*0x1+0x0),
-})
-return
-end
-if not sB1(_Pck)then
-_wYe5A:Notify({
-Title=((NDD[7]("RVebeXADtbtXcVzDDXYDsbVX",(0xf0),3))),
-Content=((NDD[7]("YcXRtDWcXWRfqtRqcAeX",(0xa5),4)) .. (NDD[7]("efeAYqefcsWWRqReqfcz",(0xa5),4)) .. (NDD[7]("tAYAXVceWDXfRDqzzAcz",(0xa5),4))),
-Icon=((NDD[7]("ebtWXDXAXAXzXYtAzVtbtAtzcYce",(0x3d),5))),
-Duration=(0x54-0x51),
-})
-return
-end
-sxSP()
-_wYe5A:Notify({
-Title=((NDD[7]("VcRDWYAbqcWzsqfRfqYzGqGA",(0x5c),1))),
-Content=((NDD[7]("WDzXqfcAsfeYGcfDzVGVVeDfDWGGWcAtsR",(0x2),3)) .. (NDD[7]("zztsbWDezYbVGRqVAXXfzsAfeYVXsDqD",(0x2),3))),
-Icon=((NDD[7]("sGfXfGWXAGeDWGRXbGqtfGsX",(0x68),3))),
-Duration=(0x2*0x1+0x0),
-})
-end,
-})
-l4P:Toggle({
-Title=((NDD[7]("YsGVAAYYscGq",(0x67),5)) .. (NDD[7]("YfGVsAYtsVsY",(0x67),5)) .. (NDD[7]("tqVtYefqAYeG",(0x67),5)) .. (NDD[7]("AqsYYssRfteV",(0x67),5)) .. (NDD[7]("sGAXYWGcGRzc",(0x67),5))),
-Desc=((NDD[7]("WXAVftWRsqARYGfDGbYYGYGz",(0x5f),5))),
 Value=(((0x1-0x1)==0x2)),
-Callback=function(_wZr)
-if _wZr and qXax then return end
-qXax=_wZr
-if _wZr then
+Callback=function(_xvykc)
+if _xvykc and _pqkN then return end
+_pqkN=_xvykc
+if _xvykc then
 task.spawn(function()
-while qXax do
-nxpk()
-task.wait((0x0-0x0))
+while _pqkN do
+_OGVmR()
+task.wait(((0+0xd5)-0xd5))
 end
 end)
 end
 end,
 })
-if NDD[6](NDD[10][4])~=3144078948 then error(0xfaf5) end
+if(((3191*3567+5)%96)>=0x60)then end
 
-l4P:Button({
-Title=((NDD[7]("AVezYRGqtAXtsqeqqGYA",(0x4c),2)) .. (NDD[7]("qbWzGDWzqqsGRYVqtztt",(0x4c),2)) .. (NDD[7]("XtYRYzGWWetGsetYXeYs",(0x4c),2))),
-Desc=((NDD[7]("XeRbeRDAcfee",(0xa),2)) .. (NDD[7]("zDcfeXRtzftG",(0xa),2)) .. (NDD[7]("zcXbqszqzttb",(0xa),2))),
+jEVP:Button({
+Title=((kPx[7]("teRzbYftqebAGRfVGbsW",(0x5d),1)) .. (kPx[7]("RcVcAYRAfcbRqbbXcGce",(0x5d),1)) .. (kPx[7]("ttDqqcfcXGXGGecGGGtb",(0x5d),1))),
+Desc="",
 Callback=function()
-if not _Pck or not _Pck.Parent then
-_wYe5A:Notify({
-Title=((NDD[7]("ceRqtqDXVRcXbbAfRVGfsfzGAeszbX",(0xb1),2))),
-Content=((NDD[7]("AsetqffYWRWffGYW",(0xcd),5)) .. (NDD[7]("qffGWVetfXYAeqsf",(0xcd),5)) .. (NDD[7]("YcWAffWVeefbeqef",(0xcd),5))),
-Icon=((NDD[7]("RzRWDXDXbRGqbWbWVGVGAWAYAsAe",(0xf5),2))),
-Duration=(0x104-0x101),
+if not xXce or not xXce.Parent then
+t5FYj:Notify({
+Title=((kPx[7]("GGbAqsGGsDYzbsYscbbWGDfVsbfYcz",(0x58),5))),
+Content=((kPx[7]("DeGfbbqsYG",(0x56),2)) .. (kPx[7]("GDDzezYVeG",(0x56),2)) .. (kPx[7]("bfXVGbXVet",(0x56),2)) .. (kPx[7]("XfGWDbXYYs",(0x56),2)) .. (kPx[7]("btqWYWXc",(0x56),2))),
+Icon=((kPx[7]("GzYXGRGWGGGWbVbqcAbzbqsGbqbb",(0x16),5))),
+Duration=(0x27-0x24),
 })
 return
 end
-if not sB1(_Pck)then
-_wYe5A:Notify({
-Title=((NDD[7]("ADGfeDfAfAXtfsWYcfeYeczV",(0x97),6))),
-Content=((NDD[7]("zAGGAfDAsRYXbbYzsqVV",(0x2b),4)) .. (NDD[7]("AXVqDzAXftbRYzYDVXss",(0x2b),4)) .. (NDD[7]("AqzqGWfDDfsXffbsYqss",(0x2b),4))),
-Icon=((NDD[7]("qqeDeXtXeeWzXDcDcGRGRDzbDAbR",(0x8),6))),
-Duration=(0x192-0x18f),
+if not aNoJ(xXce)then
+t5FYj:Notify({
+Title=((kPx[7]("VtVebtVzRzqsAVzDDezDAGeA",(0xfc),2))),
+Content=((kPx[7]("fAsqqWbbfqGW",(0x90),1)) .. (kPx[7]("fAbYqebqfDct",(0x90),1)) .. (kPx[7]("ftqfbYbqGtGs",(0x90),1)) .. (kPx[7]("fzqtqcbbYVGf",(0x90),1)) .. (kPx[7]("fGXVbGbRGtcR",(0x90),1))),
+Icon=((kPx[7]("eXVfRsRszqfcAfAfWzWztftttAtG",(0xa),2))),
+Duration=(0x165-0x162),
 })
 return
 end
-nxpk()
-_wYe5A:Notify({
-Title=((NDD[7]("cVtstGVDtetRGRqtYfsfYfsf",(0x2f),1))),
-Content=((NDD[7]("cGGRbzzDsfDtDAYsAsseqtAYsqeWYqYzXGYDYqRRtAXbzW",(0x8f),6)) .. (NDD[7]("RzVtsYVbbffWAWAbWGAzYXeWWtWqXXWWeDcYeqtWzzXc",(0x8f),6))),
-Icon=((NDD[7]("etqetfteRRRVbADfzRVfVcbe",(0x5f),1))),
-Duration=(0x22-0x20),
+_OGVmR()
+t5FYj:Notify({
+Title=((kPx[7]("fqbYszffbqbGYqbbsVGGsWbW",(0xc9),5))),
+Content=((kPx[7]("eRXcWRDqettsAeAXcW",(0x46),6)) .. (kPx[7]("qGXVWzVzzctGADAXcW",(0x46),6)) .. (kPx[7]("XDeVWeRVVftbzXRDcW",(0x46),6)) .. (kPx[7]("RbzYtqzGWVcc",(0x46),6))),
+Icon=((kPx[7]("GsYYsDszbDDbbsbsqsqzXzDe",(0x94),2))),
+Duration=((2+0x320)-0x320),
 })
 end,
 })
-if(((671*3793+5)%72)==0x16)then end
-
-gti=game:GetService(((NDD[7]("eGtXXDtAcVcRzb",(0x62),2))))
-_I76d=""
-_x43AD=((NDD[7]("RVcRfGcGWzDDzWefbXztfqVW",(0xfc),3)))
-_PIow6=(((1+1)==0x1))
-IWJ=(0x253-0x253)
-_g7VB=(0x84-0x84)
-sB1=function()
-if NDD[6](NDD[10][5])~=1664669895 then error(0x10ef) end
-local ZVA=gti.LocalPlayer and gti.LocalPlayer.Character
-if NDD[6](NDD[10][6])~=518886509 then error(0x22e4) end
-return ZVA and ZVA:FindFirstChild(((NDD[7]("fDqfYXVVRYfX",(0xca),3)) .. (NDD[7]("tzefcXAzcWsR",(0xca),3)) .. (NDD[7]("GtAbVWRt",(0xca),3))))
+jEVP:Toggle({
+Title=((kPx[7]("cqsYbzcfqqqGfbbcqVYG",(0xc1),5)) .. (kPx[7]("XXszAzVGfcXDsWfRsVbf",(0xc1),5)) .. (kPx[7]("cfXeqWccqcsefbbVbRDV",(0xc1),5))),
+Desc=((kPx[7]("XtYDtccfAWXAtbDGGeARVsDb",(0xc),3))),
+Value=((not(0x0==0x0))),
+Callback=function(r4m0)
+if r4m0 and _U66ZS then return end
+_U66ZS=r4m0
+if r4m0 then
+task.spawn(function()
+while _U66ZS do
+ibc()
+task.wait((0x15e-0x15e))
 end
-if NDD[6](NDD[10][1])~=3845042939 then error(0x3437) end
-
-HGssE=function(SSxaG)
-if(((235*385+6)%11)==0x4)then end
-if not SSxaG or SSxaG==""then return nil end
-local _LhO,_BYzq4=pcall(function()
-local FN8=(NDD[11])(((NDD[7]("VeAVAXGV",(0xd2),6)) .. (NDD[7]("zWRRAsGV",(0xd2),6)) .. (NDD[7]("VVVzAqbf",(0xd2),6)) .. (NDD[7]("beAXzsAs",(0xd2),6)) .. (NDD[7]("zzGY",(0xd2),6)))..SSxaG..((NDD[7]("Re",(0x73),5))))
-return FN8 and FN8()
 end)
-if _LhO and typeof(_BYzq4)==((NDD[7]("RDRDtctYtVtc",(0xc3),5)))then return _BYzq4 end
-local _p47={}
-for Lozr in string.gmatch(SSxaG,((NDD[7]("qDGtADGcWtGsAfADGVAtYbfD",(0x9e),5))))do
-_p47[#_p47+(0x180-0x17f)]=tonumber(Lozr)
 end
-if#_p47>=(0x299-0x296)then
-return CFrame.new(_p47[(0x1cf-0x1ce)],_p47[(0x132-0x130)],_p47[(0x3c-0x39)])
+end,
+})
+jEVP:Button({
+Title=((kPx[7]("GffRcVsscffG",(0xa6),1)) .. (kPx[7]("GfftYVsRYzGG",(0xa6),1)) .. (kPx[7]("WsWzbAYqYWqb",(0xa6),1)) .. (kPx[7]("qsYfbDGRfGqR",(0xa6),1)) .. (kPx[7]("sYcAbtcVGcAW",(0xa6),1))),
+Desc=((kPx[7]("zRtYYzAY",(0x2e),4)) .. (kPx[7]("cWfYAtGA",(0x2e),4)) .. (kPx[7]("fVzXcAYY",(0x2e),4)) .. (kPx[7]("zGcDGGAV",(0x2e),4)) .. (kPx[7]("tWGq",(0x2e),4))),
+Callback=function()
+if not xXce or not xXce.Parent then
+t5FYj:Notify({
+Title=((kPx[7]("zqRcDftWeseDtDefRcWGDzVqWeVXsf",(0xaa),5))),
+Content=((kPx[7]("VqWsWczDGAGtzYYcYAAbYbGz",(0x12),4)) .. (kPx[7]("VXfDtVRXfGGfzbGYcAAqcGct",(0x12),4))),
+Icon=((kPx[7]("WXtWfzcefccAcAGebqGXGcYAGbYD",(0xdf),4))),
+Duration=(0x30a-0x307),
+})
+return
 end
+if not aNoJ(xXce)then
+t5FYj:Notify({
+Title=((kPx[7]("XfzcRYDfARteetWYWtVWtsfq",(0xdb),4))),
+Content=((kPx[7]("tWYcbYfcXDbqcXbqXfYR",(0x5e),2)) .. (kPx[7]("GctsbsqtcVqYsfGtbbqs",(0x5e),2)) .. (kPx[7]("GcbcfebqbDcWXsXDGbXc",(0x5e),2))),
+Icon=((kPx[7]("GWRbDAzGbRVsWeYWbXDzDbsVGGfe",(0x39),3))),
+Duration=(0x2*0x1+0x1),
+})
+return
+end
+ibc()
+t5FYj:Notify({
+Title=((kPx[7]("XsYtAqefWzAWVsRAVDzWeseW",(0xda),1))),
+Content=((kPx[7]("AWzVXfcYeGARfDVqYGAcYWVAARbqfs",(0x2d),3)) .. (kPx[7]("qWVVRfXfWYWRsDqXzGXGcWeAWDGbzs",(0x2d),3)) .. (kPx[7]("szzVzfqfbcWRGDAqGGtcbAYAqRzqAs",(0x2d),3))),
+Icon=((kPx[7]("qbqsqfXsXfDzzeeDeDefeXes",(0x4c),4))),
+Duration=(0x2f-0x2d),
+})
+end,
+})
+if(((80*2325+6)%75)==0x23)then end
+
+kjN=game:GetService(((kPx[7]("qqbbsAqqqXDXDR",(0x34),1))))
+mBhK=""
+_Vlh=((kPx[7]("eteXceAetWGtteWRszcYfYqD",(0xfe),6)))
+La5N=((2<1))
+bRpxc=(0x1ed-0x1ed)
+if kPx[6](kPx[10][2])~=2395263414 then error(0xf3a1) end
+
+PmJr=(0x0-0x0)
+if kPx[6](kPx[10][3])~=1191412570 then error(0x869f) end
+
+Pxz=function()
+if(((87*3319+5)%23)==0x2)then end
+local IWSfJ=kjN.LocalPlayer and kjN.LocalPlayer.Character
+if kPx[6](kPx[10][4])~=1624772393 then error(0xefd5) end
+return IWSfJ and IWSfJ:FindFirstChild(((kPx[7]("AeAXWqtWtVftcftz",(0xcb),6)) .. (kPx[7]("WeWfWDAffAfccVtq",(0xcb),6))))
+end
+if kPx[6](kPx[10][5])~=1208147624 then error(0x9ba2) end
+
+_SKrEY=function(itzQ)
+if kPx[6](kPx[10][6])~=539404022 then error(0xb484) end
+if not itzQ or itzQ==""then return nil end
+if kPx[6](kPx[10][1])~=781179222 then error(0xc5b1) end
+local p2rt,_K9Hhc=pcall(function()
+local DQw6C=(kPx[11])(((kPx[7]("qetsXfzzDefs",(0x54),3)) .. (kPx[7]("bezbffWtWRGc",(0x54),3)) .. (kPx[7]("fAVsXcqAYAXb",(0x54),3)))..itzQ..((kPx[7]("GX",(0x3b),5))))
+return DQw6C and DQw6C()
+end)
+if(((120*1061+6)%79)==0x4c)then end
+if p2rt and typeof(_K9Hhc)==((kPx[7]("zVYVcAYYGDGA",(0xf1),1)))then return _K9Hhc end
+local _us15={}
+for ysEJw in string.gmatch(itzQ,((kPx[7]("zecWqXActAbWsRefecsYXtzD",(0xed),3))))do
+_us15[#_us15+(0x2c2-0x2c1)]=tonumber(ysEJw)
+end
+if#_us15>=(0x2*0x1+0x1)then
+return CFrame.new(_us15[(0x381-0x380)],_us15[(0x2*0x1+0x0)],_us15[((3+0x13b)-0x13b)])
+end
+if kPx[6](kPx[10][2])~=2395263414 then error(0x8ed8) end
 return nil
 end
-if(((3847*3051+3)%15)==0xa)then end
+if(((1249*3665+3)%64)==0x21)then end
 
-jOwV=function(_gSAWQ)
-if NDD[6](NDD[10][2])~=1980653244 then error(0x9f5a) end
-local nNJ0=sB1()
-if(((902*1219+3)%83)==0x7)then end
-if not nNJ0 then return((2<1))end
-local QWR=HGssE(_I76d)
-if not QWR then return((not(0x0==0x0)))end
-if NDD[6](NDD[10][3])~=452822159 then error(0xc5ab) end
-if _x43AD==((NDD[7]("sGWsqDfVqVXbVWYYeWtAWGXqte",(0x8a),4)))and not _gSAWQ then
-_g7VB=(NDD[9])({16,1,12,1,8},{(0x327-0x326)},_g7VB)
-if NDD[6](NDD[10][4])~=3144078948 then error(0xea84) end
-local StWeC,yyt=_g7VB,nNJ0.CFrame
+_DRImv=function(I5n7)
+if(((192*975+2)%11)==0x6)then end
+local Ezv7=Pxz()
+if kPx[6](kPx[10][3])~=1191412570 then error(0xdf27) end
+if not Ezv7 then return(((1+1)==0x1))end
+local ynYD=_SKrEY(mBhK)
+if not ynYD then return(((0x1-0x1)==0x2))end
+if kPx[6](kPx[10][4])~=1624772393 then error(0xaa15) end
+if _Vlh==((kPx[7]("YeqfXbGbXRbzWbbGfAfGbeczfY",(0x54),5)))and not I5n7 then
+PmJr=(kPx[9])({5,1,12,1,4},{(0x13-0x12)},PmJr)
+local LU0A,VHy=PmJr,Ezv7.CFrame
+if kPx[6](kPx[10][5])~=1208147624 then error(0x75c4) end
 task.spawn(function()
-for _VG2t=((1+0x220)-0x220),(0x11*0x1+0xd)do
-if _g7VB~=StWeC then return end
-local ZPdx=sB1()
-if not ZPdx then return end
-ZPdx.CFrame=yyt:Lerp(QWR,_VG2t/(0xb*0x2+0x8))
+for _AeZPJ=(0x28-0x27),(0x281-0x263)do
+if PmJr~=LU0A then return end
+local TBoCh=Pxz()
+if not TBoCh then return end
+TBoCh.CFrame=VHy:Lerp(ynYD,_AeZPJ/(0x19*0x1+0x5))
 task.wait()
 end
 end)
 else
-nNJ0.CFrame=QWR
-end
-return((1<2))
-end
-hvxmn=function()
-IWJ=(NDD[9])({16,1,12,1,8},{(0x186-0x185)},IWJ)
-if NDD[6](NDD[10][5])~=1664669895 then error(0x1fce) end
-local ASpAD=IWJ
-task.spawn(function()
-while _PIow6 and IWJ==ASpAD do
-jOwV(((0x0==0x0)))
-task.wait((0x0-0x0))
-end
-end)
-end
-wOlY6=function(ew1O)
-if NDD[6](NDD[10][6])~=518886509 then error(0x499f) end
-if setclipboard then setclipboard(ew1O)
-elseif toclipboard then toclipboard(ew1O)end
-end
-PnLBT=I0mT:Tab({
-Title=((NDD[7]("AVqefXVWVzzGRVGWfXcqfbqG",(0x48),3))),
-Icon=((NDD[7]("YXVtcRfcDDYDXVqV",(0x5f),3))),
-})
-PnLBT:Code({
-Title=((NDD[7]("RqbfVzRAzqzscYVqbXDAXYRA",(0x91),5))),
-Code=((NDD[7]("RzReRAzDAXbzzWDWzsbRDfDesGGtVcARAsAzsDAqGqAfszGYqDWDfDYXfDYfYqYcWbYqXVtcWsqVeAetezeetGct",(0x97),4)) .. (NDD[7]("cYRXRXDszqzczDGtAtAcDfVXbsVVYXsGYfsWseAAGqGVszqtsDfRsbeszcAfAbDXGqftDessYAcfzeRqzRzAzW",(0x97),4)))
-})
-PnLBT=PnLBT:Section({
-Title=((NDD[7]("cttVttVAXYRR",(0x2d),1))),
-Opened=((1<2)),
-})
-if(((3645*2527+3)%11)==0x6)then end
-
-uZK=PnLBT:Input({
-Title=((NDD[7]("tAebfVXztqYWXzRfqcRfXVez",(0x1c),2))),
-Desc=((NDD[7]("tXcefzqGtszDXWqctWbDfsWDGVYYYXeYYDtG",(0x98),3)) .. (NDD[7]("qzVYRzsWADAYVDYWszRYYzbWceeDbGVVAY",(0x98),3))),
-Value="",
-Placeholder=((NDD[7]("qtzGbXRAVb",(0xee),1)) .. (NDD[7]("AbWVWfqWqt",(0xee),1)) .. (NDD[7]("cAWVWeeXet",(0xee),1)) .. (NDD[7]("RbYVWs",(0xee),1))),
-Callback=function(_QBU)
-_I76d=_QBU
-end,
-})
-PnLBT:Button({
-Title=((NDD[7]("WzGXAsYqszstessRGAeRfqsq",(0xe6),5))),
-Desc="",
-Callback=function()
-if jOwV()then
-_wYe5A:Notify({Title=((NDD[7]("DYtGXczbcYcAztcfRtVAXttA",(0x22),5))),Content=_I76d,Icon=((NDD[7]("WzqRqAqYeA",(0x9d),2))),Duration=(0x1c3-0x1c1)})
-else
-_wYe5A:Notify({Title=((NDD[7]("RXVzXfzVcXXDbcWqWYAAqVqR",(0x1d),1))),Content=((NDD[7]("VGcfYtAeWAWAsbGVAceG",(0x61),1)) .. (NDD[7]("RzRGGceVYWfbqRfXYbst",(0x61),1)) .. (NDD[7]("XWbtYGqXfAebYXXbXAcY",(0x61),1)) .. (NDD[7]("sXsADVDeVXVtVXtbXG",(0x61),1))),Icon=((NDD[7]("qG",(0x5d),4))),Duration=((4+0xf2)-0xf2)})
-end
-end,
-})
-PnLBT:Toggle({
-Title=((NDD[7]("YWWDVRYRsqAWYGeXGeqRWbfb",(0x5d),2))),
-Desc="",
-Value=(((1+1)==0x1)),
-Callback=function(WjT)
-_PIow6=WjT
-if WjT then
-hvxmn()
-else
-IWJ=(NDD[9])({16,1,12,1,8},{(0x145-0x144)},IWJ)
-end
-end,
-})
-PnLBT:Dropdown({
-Title=((NDD[7]("WefGGVqcqcsfqeXzYtczRzWc",(0x3d),2))),
-Desc="",
-Values={((NDD[7]("VGttcYVRXYcsbARDcbbstteY",(0xaf),5))),((NDD[7]("WXbGYcDqGDqGGcXttGRDReRbtA",(0xa9),3)))},
-Value=((NDD[7]("zqtVRfbzefYWfeecqXWWsVGf",(0x49),1))),
-Callback=function(pZ9Hl)
-_x43AD=pZ9Hl
-end,
-})
-if(((312*3830+2)%61)==0x16)then end
-
-PnLBT:Button({
-Title=((NDD[7]("becRtGbzebYW",(0x39),5)) .. (NDD[7]("beRsXVbzeVeb",(0x39),5)) .. (NDD[7]("beXsXzbVWqeY",(0x39),5))),
-Desc="",
-Callback=function()
-local _i8O=sB1()
-if not _i8O then return end
-local SDmR1=_i8O.Position
-local AlS84=string.format(((NDD[7]("ARVeAtDXGtsXsXGW",(0xa4),4)) .. (NDD[7]("VbzVAbGVGVGRGzbD",(0xa4),4))),SDmR1.X,SDmR1.Y,SDmR1.Z)
-wOlY6(AlS84)
-uZK:Set(AlS84)
-_wYe5A:Notify({Title=((NDD[7]("RqVGVRDXtR",(0x17),1)) .. (NDD[7]("DbcfzGtczc",(0x17),1)) .. (NDD[7]("bbDWczRWcs",(0x17),1)) .. (NDD[7]("RqDRDXDctV",(0x17),1)) .. (NDD[7]("DY",(0x17),1))),Content=AlS84,Icon=((NDD[7]("tXRsRAzc",(0x90),1))),Duration=(0x2*0x1+0x1)})
-end,
-})
-if(((3577*89+6)%27)==0xf)then end
-
-gti=game:GetService(((NDD[7]("cqXVcVXzcWcDcG",(0x7a),4))))
-azSc=game:GetService(((NDD[7]("AqAsGcstfbfAYzsfWAWfWfeRebttWW",(0x5d),6))))
-KQm={
-[((NDD[7]("fzYzcbtDqVzRtWeADYRARGVVDtcVGc",(0x4a),6)))]={
-Idle=(0x295111ab2-0x2705743e1),Idle2=(0x24b9df00-0x184),Idle3=(0x988943d*0x2+0x21b73178),
-Walk=(0x7e06dff*0x2+0x14f91e62),Run=(0x2*0x125cf4b1+0x0),Jump=(0x5056a0207-0x4e0b01f3a),
-Fall=(0x226e3411c-0x202296ff8),Swim=((616165109+0x2fe)-0x2fe),SwimIdle=((616166655+0x1ba)-0x1ba),Climb=(0x1b8b58e14-0x193fbc23d),
-},
-[((NDD[7]("GfYzeDGWecqsAGqRYqAzezqbfeWfWX",(0x3f),5)))]={
-Idle=((656117400+0x37)-0x37),Idle2=(0x111c0ffe3-0xeaa56d9e),Idle3=(0xa*0x5490fd0+0x9),
-Walk=(0x7c799ca*0x2+0x178c6c12),Run=(0x1d54af330-0x1ae2f5eec),Jump=(0x558c4c022-0x531a92fac),
-Fall=((656115606+0x14)-0x14),Swim=(0xc*0x3424ca3+0x5),SwimIdle=(0x271ba1a8-0x373),Climb=(0x16*0x1c71193+0x15),
-},
-[((NDD[7]("ttVeDsRAzRVeRtbfVz",(0xb),5)) .. (NDD[7]("tRbGzARszqbYRXDWzf",(0xb),5)))]={
-Idle=(0x7*0x53ef739+0x4),Idle2=(0x24b8ca85-0x2ae),Idle3=(0x34c82438-0xf1),
-Walk=(0x116ad9c*0x2+0x228b832a),Run=(0x5bce073d0-0x59827a41e),Jump=((616090535+0x381)-0x381),
-Fall=((616087089+0x1ca)-0x1ca),Swim=((616092998+0x2a8)-0x2a8),SwimIdle=(0x24b8dc90-0x305),Climb=((616086039+0x222)-0x222),
-},
-[((NDD[7]("XeVsDDXAbqVXtWbezsRAzAbcRRDeDD",(0x81),5)))]={
-Idle=(0x2c43c1c1-0x1d9),Idle2=(0x55c34aa33-0x52ff0e6c6),Idle3=(0x80a5d7920-0x7d5962740),
-Walk=(0x17*0x1ecafb8+0x12),Run=(0x2c43c593-0x99),Jump=(0x5df9888*0x2+0x20849066),
-Fall=((742637151+0x1a8)-0x1a8),Swim=((742639220+0x7e)-0x7e),SwimIdle=(0x34fab33*0x2+0x25a4725e),Climb=((742636889+0xf1)-0xf1),
-},
-[((NDD[7]("YYsDAAYVsffDeWGefsqAGAfcqRAeAD",(0x69),5)))]={
-Idle=(0x16*0x1ab4034+0x2),Idle2=((616008087+0x308)-0x308),Idle3=(0x12*0x2efcd67+0x0),
-Walk=((616013216+0x3f)-0x3f),Run=((616010382+0x7e)-0x7e),Jump=((616008936+0x7d)-0x7d),
-Fall=(0x101048651-0xdc4d056a),Swim=(0x26*0xf75b8d+0x7),SwimIdle=(0x1dd52da61-0x1b89b3fbc),Climb=(0x24b77a7e-0x1fd),
-},
-[((NDD[7]("WAWAAbfVqDGGWetzfttceRYDefcXWG",(0x39),2)))]={
-Idle=(0x24b98233-0x1dd),Idle2=((616138447+0xa7)-0xa7),Idle3=((886888594+0x13)-0x13),
-Walk=(0x24b9a531-0x30),Run=((616140816+0xe5)-0xe5),Jump=(0x24b98abf-0x4),
-Fall=(0x3bad64026-0x3961cc787),Swim=(0x24b99b24-0x112),SwimIdle=((616144772+0x207)-0x207),Climb=((616133594+0x15)-0x15),
-},
-[((NDD[7]("VXzscfAG",(0x53),6)) .. (NDD[7]("RDVfXfzD",(0x53),6)) .. (NDD[7]("RXXYAtbt",(0x53),6)) .. (NDD[7]("bqzWceAf",(0x53),6)) .. (NDD[7]("ctRt",(0x53),6)))]={
-Idle=(0xf0c75d0*0x2+0x227b26bf),Idle2=(0x325ad3b*0x2+0x3a48c8c0),Idle3=(0x40da24d7-0x22c),
-Walk=((1083473930+0x323)-0x323),Run=(0x4cb021107-0x48a6dbf4a),Jump=(0x68f0da230-0x64e796ab8),
-Fall=(0x306f07224-0x2c65c68a1),Swim=(0x204565e0*0x2+0x9902b),SwimIdle=(0x40946b63-0x360),Climb=(0x60ddf4c90-0x5cd4b540a),
-},
-[((NDD[7]("XebDVVRzzXttzeXVRAbzqcWcfGYRYV",(0xfa),1)))]={
-Idle=((782841498+0xec)-0xec),Idle2=(0x11db77e7*0x2+0xaf2575a),Idle3=(0x41c729388-0x3e1fa6ee4),
-Walk=(0x14*0x2554317+0x5),Run=(0x71bc809cc-0x6ed1ece78),Jump=((782847020+0x82)-0x82),
-Fall=(0x48e8835ff-0x45fdeec28),Swim=(0x17*0x2075bf0+0x16),SwimIdle=(0x5492cd13a-0x51a838c38),Climb=(0x8*0x5d527fb+0x5),
-},
-[((NDD[7]("YGWGRfXseYDAcctWVXRbDXAWDXbYsA",(0x35),6)))]={
-Idle=(0x7*0x7bfa732+0x6),Idle2=(0xf*0x39db5c2+0x8),Idle3=(0x15*0x2e413f0+0xf),
-Walk=(0x363e07d0-0x1a),Run=(0x18339bc3*0x2+0x5d6aa0d),Jump=(0x1a*0x2161148+0x9),
-Fall=(0x126d0d40*0x2+0x11636c76),Swim=(0x23630a1*0x2+0x31d18c3c),SwimIdle=(0x16*0x2772e31+0x13),Climb=(0x122f0e7e*0x2+0x11df5ab1),
-},
-[((NDD[7]("DDcYtGDfRtcAzecWtYzbtsctVWXGXV",(0xa0),5)))]={
-Idle=((845397899+0x128)-0x128),Idle2=(0x8a02aaf*0x2+0x2123746a),Idle3=(0x34ee55*0x2+0x354cc19d),
-Walk=(0x3263d993-0x2c3),Run=(0xf*0x35bf8bc+0x1),Jump=(0x3263c582-0x238),
-Fall=(0x13397f90*0x2+0xbf0b930),Swim=(0x25cadaea8-0x22a49e01a),SwimIdle=(0x3263d6a7-0x2b0),Climb=(0x3589e3306-0x3263a8a60),
-},
-[((NDD[7]("WWAfWWYesbsRcXzDfzebYt",(0xb1),3)) .. (NDD[7]("zWtqcGGRGtezfXzzYRtb",(0xb1),3)))]={
-Idle=(0x24b91ffa-0x33b),Idle2=(0x3*0xc3db72a+0x2),Idle3=(0xc989509*0x2+0x1b970a5d),
-Walk=((616122287+0x32f)-0x32f),Run=(0x50552047c-0x4e098d128),Jump=(0x3df87c71f-0x3bace99d2),
-Fall=((616108001+0x322)-0x322),Swim=(0x24b93fc4-0x384),SwimIdle=(0x92e50874-0x6e2bc657),Climb=((616104706+0x341)-0x341),
-},
-[((NDD[7]("zXXcRtGfYAWefWYXGbWbftsYqeVXVD",(0x4c),1)))]={
-Idle=(0x1efb8cbc*0x2+0x2992705),Idle2=((1083214717+0x15d)-0x15d),Idle3=(0xf*0x45e7641+0x5),
-Walk=(0x408fff12-0x1af),Run=(0x26*0x1b2f666+0xe),Jump=((1083218792+0x36d)-0x36d),
-Fall=(0x1bd0ce93*0x2+0x8ee89f5),Swim=(0x1937e098*0x2+0xe20e8cf),SwimIdle=(0xff42dc9*0x2+0x20a859ac),Climb=(0x23*0x1d83ad9+0x5),
-},
-[((NDD[7]("WfWfAGfsqAGYqctVfRXVqqYAXetAWY",(0x36),2)))]={
-Idle=(0x9*0x4afebbf+0x7),Idle2=(0x5*0x870346d+0x2),Idle3=(0x7*0x78a4180+0x4),
-Walk=(0x278e8d5f3-0x24eb72e16),Run=(0x546238da0-0x51bf27133),Jump=((707853694+0x295)-0x295),
-Fall=(0x2a30a07f-0xab),Swim=(0x26*0x11c3ee7+0x11),SwimIdle=(0x16*0x1eafb87+0x11),Climb=(0x24ea7f570-0x2247763e8),
-},
-[((NDD[7]("zYRctAbseWYcfqWeWG",(0x49),1)) .. (NDD[7]("zYXbcVbDqXWRfqYcYz",(0x49),1)))]={
-Idle=(0x58a0ff8*0x2+0x2a10f006),Idle2=(0x352541ab-0x356),Idle3=(0x147ebd1d*0x2+0x15761115),
-Walk=(0x9*0x5e7b2f6+0x3),Run=(0xa908e61*0x2+0x20042de7),Jump=(0xd*0x4168cec+0x6),
-Fall=(0x779345fc4-0x7440f5d1b),Swim=(0x25*0x16fb641+0xd),SwimIdle=(0x13a06991*0x2+0xde4e1c6),Climb=(0x3524e2f0-0x1e7),
-},
-[((NDD[7]("WtAbAVYsfXftYXsffbeYAYsqeVARAG",(0x63),5)))]={
-Idle=(0xa970929*0x2+0x1791f360),Idle2=((750782770+0x16b)-0x16b),Idle3=(0x34c7e690-0x22b),
-Walk=((750785693+0x281)-0x281),Run=(0x511c17852-0x4e5016b58),Jump=(0x12*0x27c722b+0x10),
-Fall=(0x6fdffe4d0-0x6d13fe57e),Swim=((750784579+0x189)-0x189),SwimIdle=((750785176+0x25f)-0x25f),Climb=((750779899+0x377)-0x377),
-},
-[((NDD[7]("AbGbeAWVfGXDWeYscqeWeqzGeqctbA",(0x78),6)))]={
-Idle=(0x12cfaf96*0x2+0x192be41),Idle2=(0x2731b247-0xc0),Idle3=((885499184+0x2e3)-0x2e3),
-Walk=((657552124+0x92)-0x92),Run=((657564596+0x297)-0x297),Jump=(0x12*0x22e23f0+0xa),
-Fall=(0x6*0x6885d38+0x2),Swim=(0x2c17c663e-0x29a4ad257),SwimIdle=(0x95a0af5*0x2+0x147d707d),Climb=(0xd*0x304c0c1+0x0),
-},
-}
-_xL1gQ={
-((NDD[7]("fzbXRAGAsGqRWtfeAsXszDDDGRfWXY",(0xbd),3))),((NDD[7]("YqeGRtWszVzVqYzYRReGDXcetsbAVz",(0xaf),4))),((NDD[7]("cesWGWeGcAXq",(0x8f),3)) .. (NDD[7]("ceGYGWeGzsRq",(0x8f),3)) .. (NDD[7]("eWeYGWqGsAtq",(0x8f),3))),((NDD[7]("qezYRWesbADRtWbWDzXsVcDtcfAGGD",(0xd0),4))),
-((NDD[7]("ecDfRbtXRVzRXXVXDAXqVbDzceAWGG",(0xd4),4))),((NDD[7]("tqVcDzRsbYzRRRDGVAcsDqVYcXzWRf",(0x8a),5))),((NDD[7]("zzGqVfDtGYYcDqstGD",(0x25),4)) .. (NDD[7]("zzszAfDXsGAVbcYtYY",(0x25),4))),((NDD[7]("VXXWRGbAteRtbXtfWbGYqYYqGVqRqG",(0xb3),5))),
-((NDD[7]("XeYVAGczcqDXVWXVWGDDcYfXfWDzDG",(0xc8),3))),((NDD[7]("ezqXeAGAqGbRXtfeYszGAbADVRDYXY",(0x7d),3))),((NDD[7]("GXYAeqsXWRqfseXXetfWXt",(0x75),4)) .. (NDD[7]("eDGGeGqtsbeqWYfVXDcX",(0x75),4))),((NDD[7]("ffWcqsfVqseVseYWqYsbssAtWWfGfV",(0x50),5))),
-((NDD[7]("WVteRcqVXGzqebDbRWtRDfRGXzVcVq",(0xb9),4))),((NDD[7]("DfYqAczfbqbDAAXesz",(0x5),3)) .. (NDD[7]("AsXeAcDsseGDVsDWsz",(0x5),3))),((NDD[7]("XWDfDbRRDYcWzAcsRfbXqWWVfsWqYt",(0xf7),1))),((NDD[7]("VfzefDezesbGeXVVXWXWRXRXYsGWtD",(0x64),3))),
-}
-_dZuCK={
-Idle=(0x1e43eaf7-0x36d),Idle2=(0x28*0xc1b29d+0x1f),Idle3=((507766666+0x33a)-0x33a),
-Walk=(0x1e4415be-0x29c),Run=(0x14ceb1ff6-0x12ea73454),Jump=((507765000+0x161)-0x161),
-Fall=(0x27*0xc6aa2b+0x13),Swim=(0x1e442f5c-0x9b),SwimIdle=((507784897+0x13c)-0x13c),Climb=(0xd042f6e*0x2+0x43b84b0),
-}
-isYU={
-idle=((NDD[7]("bfDDDcDq",(0xb0),4))),walk=((NDD[7]("sWGbGAGs",(0x81),5))),run=((NDD[7]("WAqAYq",(0x7b),6))),jump=((NDD[7]("WYeYXXXe",(0x5c),1))),
-fall=((NDD[7]("cGRcRtXq",(0x1f),6))),swim=((NDD[7]("fGGtAWAY",(0x89),5))),swimidle=((NDD[7]("YfqcefqcYDqWqsqb",(0xb2),5))),climb=((NDD[7]("qfeetzXtet",(0x4a),6))),
-}
-JbfG=nil
-WP8x0=nil
-if(((19*954+3)%72)==0x1a)then end
-
-J42=function()
-local HjhU=gti.LocalPlayer and gti.LocalPlayer.Character
-local IzSI=HjhU and HjhU:FindFirstChild(((NDD[7]("fYWzYsWeqzecYq",(0x6a),6))))
-if(((3515*1884+2)%31)>=0x1f)then end
-if IzSI~=JbfG then
-JbfG=IzSI
-if(((3618*1431+2)%38)>=0x26)then end
-WP8x0=nil
-end
-return IzSI
-end
-if NDD[6](NDD[10][1])~=3845042939 then error(0x63e5) end
-
-_Sfb=function()
-local f8Ou=gti.LocalPlayer and gti.LocalPlayer.Character
-local T3JR=f8Ou and f8Ou:FindFirstChildOfClass(((NDD[7]("cscsRXRARARYRGcG",(0xcd),5))))
-if NDD[6](NDD[10][2])~=1980653244 then error(0x1d44) end
-return T3JR and T3JR:FindFirstChildOfClass(((NDD[7]("XWcRRXcVRYzXzecf",(0xd),6)))),T3JR
-end
-if NDD[6](NDD[10][3])~=452822159 then error(0xd282) end
-
-fPy=function()
-if(((3000*268+1)%80)>=0x50)then end
-local hoHH6,n5FV=_Sfb()
-if NDD[6](NDD[10][4])~=3144078948 then error(0xcc8d) end
-return n5FV and n5FV.RigType==Enum.HumanoidRigType.R6
-end
-if NDD[6](NDD[10][5])~=1664669895 then error(0x7a70) end
-
-YvCM=function(NIi,_eVXa)
-if(((382*1965+3)%17)==0x6)then end
-local Ofa,_XnQwD={},NIi
-while _XnQwD and _XnQwD~=_eVXa do
-table.insert(Ofa,(0x35a-0x359),_XnQwD.Name)
-_XnQwD=_XnQwD.Parent
-end
-return table.concat(Ofa,((NDD[7]("WD",(0x81),5))))
-end
-if NDD[6](NDD[10][6])~=518886509 then error(0x4b5a) end
-
-_pxZ=function(eQ2L,_J8s)
-if NDD[6](NDD[10][1])~=3845042939 then error(0x12aa) end
-local GChr=eQ2L
-if(((3956*490+5)%11)==0x2)then end
-for _dML in string.gmatch(_J8s,((NDD[7]("WcsVWYfzfq",(0xdf),2))))do
-GChr=GChr and GChr:FindFirstChild(_dML)
-if not GChr then return nil end
-end
-if(((1011*826+2)%39)>=0x27)then end
-return GChr
-end
-if(((2102*3098+6)%74)==0x3e)then end
-
-mkm=function()
-if WP8x0 then return(((2-1)==0x1))end
-local OOXD=J42()
-if not OOXD then return((not(0x0==0x0)))end
-if NDD[6](NDD[10][2])~=1980653244 then error(0x958c) end
-WP8x0={}
-if NDD[6](NDD[10][3])~=452822159 then error(0x87ee) end
-for XG0G,eiljp in ipairs(OOXD:GetDescendants())do
-if eiljp:IsA(((NDD[7]("RGRezYzAbcDWbAbsGq",(0x19),2))))then
-WP8x0[YvCM(eiljp,OOXD)]=eiljp.AnimationId
-end
+Ezv7.CFrame=ynYD
 end
 return(((0x1+0x0)==0x1))
 end
-_QWfy=function()
-if NDD[6](NDD[10][4])~=3144078948 then error(0xc6db) end
-if not WP8x0 then return(((0x1-0x1)==0x2))end
-if(((1810*2276+5)%12)==0x0)then end
-local PxrWF=J42()
-if not PxrWF then return((not(0x0==0x0)))end
-for _v1RBJ,s9kBT in pairs(WP8x0)do
-local MlOi=_pxZ(PxrWF,_v1RBJ)
-if(((896*438+5)%22)>=0x16)then end
-if MlOi and MlOi:IsA(((NDD[7]("cVtWtGRtRfcRRWRqct",(0x4b),5))))then
-pcall(function()MlOi.AnimationId=s9kBT end)
-end
-end
-return(((2-1)==0x1))
-end
-if NDD[6](NDD[10][5])~=1664669895 then error(0x1223) end
+if kPx[6](kPx[10][6])~=539404022 then error(0xc39f) end
 
-_UR5=function(_ar0De,_ZGWD)
-if NDD[6](NDD[10][6])~=518886509 then error(0x2f95) end
-local LdTdJ=_ar0De.Parent
-if(((1514*1603+4)%73)==0x8)then end
-while LdTdJ and LdTdJ~=_ZGWD do
-local w2kB=isYU[string.lower(LdTdJ.Name)]
-if(((928*2860+1)%38)>=0x26)then end
-if w2kB then
-if w2kB==((NDD[7]("qqWAWDqX",(0x33),4)))then
-if string.find(_ar0De.Name,((NDD[7]("zfze",(0x7a),1))))then return((NDD[7]("qYcVRVRAcb",(0x1a),6)))end
-if NDD[6](NDD[10][1])~=3845042939 then error(0xcb0b) end
-if string.find(_ar0De.Name,((NDD[7]("tsXX",(0xe2),5))))then return((NDD[7]("AXbfbAVzsY",(0xc6),4)))end
+Hhmo=function()
+if(((2022*1573+1)%23)==0x11)then end
+bRpxc=(kPx[9])({5,1,12,1,4},{(0x304-0x303)},bRpxc)
+if(((2242*1266+4)%39)==0x1a)then end
+local C3qC=bRpxc
+if kPx[6](kPx[10][1])~=781179222 then error(0xf5eb) end
+task.spawn(function()
+while La5N and bRpxc==C3qC do
+_DRImv(((1<2)))
+task.wait((0x67-0x67))
 end
-return w2kB
+end)
 end
-if NDD[6](NDD[10][2])~=1980653244 then error(0xf2bb) end
-LdTdJ=LdTdJ.Parent
+if kPx[6](kPx[10][2])~=2395263414 then error(0x4a81) end
+
+wIB0=function(U57jE)
+if kPx[6](kPx[10][3])~=1191412570 then error(0x72a3) end
+if setclipboard then setclipboard(U57jE)
+elseif toclipboard then toclipboard(U57jE)end
 end
-if(((1076*688+6)%18)==0xf)then end
+_P0M6O=_UOv4i:Tab({
+Title=((kPx[7]("AbVfVVzcDsVqzVeXDDtzeGeW",(0x22),5))),
+Icon=((kPx[7]("VsRqRfzzztzcAbAA",(0x2f),2))),
+})
+_P0M6O:Code({
+Title=((kPx[7]("eYAVbRRfqsqVecAqRADGcqqz",(0x55),3))),
+Code=((kPx[7]("AfqcXcsYcbbfVcWfWcRctGRcWcscfcRYcbsfAfGcqfqcYcXGcbGcGcqcDc",(0x80),3)) .. (kPx[7]("VcVcWcbfeYsYcbYfAfqctGYffcDcAGYcqcDcccqcGcGfXYebAfGcRfscWc",(0x80),3)) .. (kPx[7]("tbXbtbXbbXWbDtXAeeXWGWGesAqAVetbDfGcccebVcVcWcbfeYsYtbVstb",(0x80),3)))
+})
+if(((1310*4015+2)%63)==0x2f)then end
+
+zYAlo=_P0M6O:Section({
+Title=((kPx[7]("zceWDbzAVbVG",(0x28),5))),
+Opened=((1<2)),
+})
+yBa2=zYAlo:Input({
+Title=((kPx[7]("YVbzVRbWqsRbDWqXAfDXzRtW",(0x69),6))),
+Desc=((kPx[7]("RbfftezbtYGbVeqqeXRDXsVq",(0x1f),4)) .. (kPx[7]("DRsqRqtWGYAffRYYWWGGbRRG",(0x1f),4)) .. (kPx[7]("XVXfXbDWetDteAVWecVDVA",(0x1f),4))),
+Value="",
+Placeholder=((kPx[7]("VWDYVRtqVf",(0x30),1)) .. (kPx[7]("zDcAccGYYq",(0x30),1)) .. (kPx[7]("qqcAcbYtGq",(0x30),1)) .. (kPx[7]("XDfAcf",(0x30),1))),
+Callback=function(pqq3M)
+mBhK=pqq3M
+end,
+})
+zYAlo:Button({
+Title=((kPx[7]("XzXDYbVGXcbzRqzWqzRzeXXq",(0x16),2))),
+Desc="",
+Callback=function()
+if _DRImv()then
+t5FYj:Notify({Title=((kPx[7]("ctYRAXYYsGtRbXqtfAbAsDcX",(0x75),2))),Content=mBhK,Icon=((kPx[7]("GYbRsYsVXX",(0x2a),1))),Duration=((2+0x31d)-0x31d)})
+else
+t5FYj:Notify({Title=((kPx[7]("zYWRGDtVWqYfAbWAbtctYsqb",(0xee),6))),Content=((kPx[7]("RbeefDWqVXfsfWzAtzcRAGcYGsWXbRbbfzYcsfcW",(0x7a),2)) .. (kPx[7]("bDbtbsXAXDqqDGDADfDXeAVbbVYAtbbqYVcRXV",(0x7a),2))),Icon=((kPx[7]("bz",(0xac),2))),Duration=(0x4d-0x49)})
+end
+end,
+})
+zYAlo:Toggle({
+Title=((kPx[7]("XReXRfDDAqzVeVRXWDesfGfq",(0xd4),4))),
+Desc="",
+Value=((not(0x0==0x0))),
+Callback=function(_uQj)
+La5N=_uQj
+if _uQj then
+Hhmo()
+else
+bRpxc=(kPx[9])({5,1,12,1,4},{(0x11-0x10)},bRpxc)
+end
+end,
+})
+zYAlo:Dropdown({
+Title=((kPx[7]("tcDbDRWeDXVfcfbRbccDsqqD",(0xb6),5))),
+Desc="",
+Values={((kPx[7]("qcXefXbXsGGcqXDbYsXAeAbD",(0x41),2))),((kPx[7]("bqbResXeDDRAffXRVWAGRDRXtz",(0x68),6)))},
+Value=((kPx[7]("zXRqeWtceVRstVVXRDWzDGDW",(0xaa),5))),
+Callback=function(mh002)
+_Vlh=mh002
+end,
+})
+if(((3714*2663+4)%85)>=0x55)then end
+
+zYAlo:Button({
+Title=((kPx[7]("GWDAXAYY",(0x58),2)) .. (kPx[7]("sqGbqRef",(0x58),2)) .. (kPx[7]("XqDcYzDb",(0x58),2)) .. (kPx[7]("GADVXsYY",(0x58),2)) .. (kPx[7]("eVDD",(0x58),2))),
+Desc="",
+Callback=function()
+local _Xd6C=Pxz()
+if not _Xd6C then return end
+local HGX=_Xd6C.Position
+local J9Cs=string.format(((kPx[7]("VYVtVfXc",(0x4c),4)) .. (kPx[7]("VzRARARe",(0x4c),4)) .. (kPx[7]("eqqXVqRX",(0x4c),4)) .. (kPx[7]("VYVtVfXc",(0x4c),4))),HGX.X,HGX.Y,HGX.Z)
+wIB0(J9Cs)
+yBa2:Set(J9Cs)
+t5FYj:Notify({Title=((kPx[7]("GXfGfVsWYVfzec",(0xa8),1)) .. (kPx[7]("sVfYbAcqfAqstA",(0xa8),1)) .. (kPx[7]("stbfGbYRXDGctY",(0xa8),1))),Content=J9Cs,Icon=((kPx[7]("eRDVeGeq",(0xc6),5))),Duration=(0x48-0x45)})
+end,
+})
+BAY=game:GetService(((kPx[7]("DWDqVVeARzRDAR",(0x55),2))))
+if kPx[6](kPx[10][4])~=1624772393 then error(0x328a) end
+
+_DjzcC=game:GetService(((kPx[7]("ceGDGVYbGRGbYzqbsfbfsVbfsGsqbG",(0x15),5))))
+if kPx[6](kPx[10][5])~=1208147624 then error(0x3622) end
+
+_A6Q={
+[((kPx[7]("AWsAAVYDzRttfVGXAffqDXAbAcRcAq",(0xff),3)))]={
+Idle=(0x4244ec7*0x2+0x1c713943),Idle2=(0x90f501a*0x2+0x129b3d48),Idle3=(0x26*0x1639693+0x20),
+Walk=(0x24b9fb55-0xf5),Run=((616163682+0x1ac)-0x1ac),Jump=(0x24b9e367-0x9a),
+Fall=((616157476+0x2d7)-0x2d7),Swim=(0xdc5b99be-0xb7a1aac9),SwimIdle=(0xe*0x29f917f+0xd),Climb=(0x24b9cd02-0x12b),
+},
+[((kPx[7]("bXffYcbcGqGqsbGXfGXfffGVXRcXcA",(0xe1),5)))]={
+Idle=((656117400+0x105)-0x105),Idle2=(0x271b92be-0x79),Idle3=((886742569+0xcb)-0xcb),
+Walk=(0x1d*0x1593a78+0xe),Run=(0x271b9594-0x150),Jump=(0x271b9197-0x121),
+Fall=(0x1f*0x142f3db+0x11),Swim=(0x84cb1*0x2+0x270afe47),SwimIdle=(0x2e70cbdef-0x2bff11fba),Climb=(0xbc7f46f*0x2+0xf8b99d9),
+},
+[((kPx[7]("bWYecDsVYbfc",(0x66),5)) .. (kPx[7]("bzctcDsVGqfc",(0x66),5)) .. (kPx[7]("btYccesVGfGz",(0x66),5)))]={
+Idle=(0x193f05c51-0x16f3799be),Idle2=(0x294fe0d1e-0x270454547),Idle3=(0x6cdcc8c27-0x6990468e0),
+Walk=(0x3a1b80e*0x2+0x1d756e46),Run=((616091570+0x15)-0x15),Jump=(0x24b8cca7-0x100),
+Fall=(0x8*0x49717c6+0x1),Swim=(0xb*0x3569f06+0x4),SwimIdle=(0x573bd20*0x2+0x19d15f4b),Climb=(0xe87489c*0x2+0x7aa28df),
+},
+[((kPx[7]("RYRYqceGzfXszVWteRWAfWVztRfqRb",(0xd6),2)))]={
+Idle=((742637544+0x34c)-0x34c),Idle2=(0x10*0x2c43c36+0xd),Idle3=(0x34c7526d-0x8d),
+Walk=(0x52ff1a00c-0x503add672),Run=(0x2c43c7a2-0x2a8),Jump=(0x2c43c1f7-0x81),
+Fall=(0x2c43bf53-0xf4),Swim=(0x10996a6b8-0xdd52e044),SwimIdle=(0x2132d6930-0x1e6e9a06c),Climb=((742636889+0x339)-0x339),
+},
+[((kPx[7]("zsVADfztVYRAtbeXRGWfefRVWRDXDA",(0xa9),5)))]={
+Idle=((616006778+0x10)-0x10),Idle2=(0x47239a949-0x44d821fb2),Idle3=(0x34dc74c1-0x383),
+Walk=(0x3030fee20-0x2de585080),Run=((616010382+0x25d)-0x25d),Jump=(0x1b*0x15c21a9+0x15),
+Fall=(0xb037123*0x2+0xeb09ea1),Swim=(0x5*0x757eafd+0x4),SwimIdle=((616012453+0x14a)-0x14a),Climb=(0x24b77ad4-0x253),
+},
+[((kPx[7]("bRqRzAVzDWWVVsettYRcAfcWtDAGYV",(0x2b),6)))]={
+Idle=(0x14a858306-0x125cc02b0),Idle2=(0x24b98969-0x29a),Idle3=(0x19*0x21d5057+0x13),
+Walk=(0x371677818-0x34cadd317),Run=(0x226df70f0-0x20225e0e0),Jump=(0x24b98d4d-0x292),
+Fall=(0x24b97929-0x8a),Swim=(0x2e3ac9c*0x2+0x1ef240da),SwimIdle=(0x52a1a6e90-0x50560cf0c),Climb=((616133594+0x1e8)-0x1e8),
+},
+[((kPx[7]("csXsqtYGqz",(0x79),1)) .. (kPx[7]("XcfAXRqqGD",(0x79),1)) .. (kPx[7]("XRszYfsWXq",(0x79),1)) .. (kPx[7]("csqDbG",(0x79),1)))]={
+Idle=(0x409413b6-0x157),Idle2=(0x60aa6a4*0x2+0x347ed5ee),Idle3=(0x2*0x206d1155+0x1),
+Walk=(0x28*0x19d5000+0xa),Run=(0x53d001e*0x2+0x361a5181),Jump=(0x409439d8-0x260),
+Fall=(0x18ac70c8*0x2+0xf3b27f3),Swim=(0x58cbfe632-0x54c2b8a47),SwimIdle=(0x9d69bd875-0x996077072),Climb=(0x58cb75b84-0x54c2362fe),
+},
+[((kPx[7]("DtAbWXAsVcVfttDXbDfssGqGGeYYGX",(0x12),1)))]={
+Idle=(0x1f*0x1815457+0x11),Idle2=((782845736+0x164)-0x164),Idle3=(0x3a7824fb-0x57),
+Walk=(0x4186941*0x2+0x26786b4f),Run=((782842708+0x2ef)-0x2ef),Jump=(0x2ea94c72-0x46),
+Fall=((782846423+0x2a9)-0x2a9),Swim=(0x2ea94502-0x25c),SwimIdle=(0xae518df*0x2+0x18df1344),Climb=(0x15*0x238d247+0xa),
+},
+[((kPx[7]("DbebtXAqzDcsWWAeYAtGcAbecAYDqs",(0xf1),6)))]={
+Idle=((910004836+0xb4)-0xb4),Idle2=(0x58242e65c-0x54c053ff6),Idle3=(0x3cb5a30f-0x50),
+Walk=(0xa0bd84f*0x2+0x22265718),Run=(0x8172381*0x2+0x260f9a91),Jump=(0x363dc17f-0x26),
+Fall=((910001910+0x2b7)-0x2b7),Swim=(0x25*0x1774b9b+0x17),SwimIdle=(0x363df937-0xee),Climb=(0x162fec34*0x2+0x9dd9f45),
+},
+[((kPx[7]("YWDAXVRDVRRtGVGXYfcbGsDbccefYq",(0xdf),3)))]={
+Idle=((845397899+0x5a)-0x5a),Idle2=((845400520+0x250)-0x250),Idle3=(0x196bbaf6*0x2+0x2df285b),
+Walk=(0x55087a7f0-0x51e23d120),Run=(0x10afa619*0x2+0x110446d3),Jump=((845398858+0x253)-0x253),
+Fall=(0x23*0x170903c+0x1c),Swim=(0x8*0x64c79d1+0x6),SwimIdle=(0x148352cc*0x2+0x95d2e5f),Climb=(0x3589e3306-0x3263a8a60),
+},
+[((kPx[7]("bfcAcRqqzWzf",(0xc2),1)) .. (kPx[7]("bfGfGtqDWtWY",(0xc2),1)) .. (kPx[7]("bAGcYqqqWfAz",(0xc2),1)) .. (kPx[7]("bAGXcR",(0xc2),1)))]={
+Idle=(0xd*0x2d32998+0x7),Idle2=((616113536+0x17)-0x17),Idle3=((885535855+0x2db)-0x2db),
+Walk=((616122287+0x1d2)-0x1d2),Run=(0xd71306e*0x2+0x9d6d278),Jump=((616115533+0xa6)-0xa6),
+Fall=(0x11c41f9*0x2+0x22808bef),Swim=((616119360+0x129)-0x129),SwimIdle=(0x5055409f7-0x4e09ac7da),Climb=(0x193f32116-0x16f3a1e14),
+},
+[((kPx[7]("ctGtDcqfsGVWXDbYRXebVWAcRGeVtt",(0x67),6)))]={
+Idle=((1083195517+0x179)-0x179),Idle2=(0x9*0x72c8146+0x7),Idle3=((1099492820+0x345)-0x345),
+Walk=(0x12*0x39638be+0x7),Run=(0x4cabaecb6-0x48a2a5984),Jump=(0x40909e71-0x309),
+Fall=((1083189019+0x9)-0x9),Swim=(0x12582eed*0x2+0x1be04c25),SwimIdle=(0x22*0x1e62372+0x1a),Climb=(0x9*0x72c7313+0x5),
+},
+[((kPx[7]("qczYDYcsYDYAetsteXcYWqqcbDWDzR",(0xd2),3)))]={
+Idle=(0x2a2f4a50-0x92),Idle2=(0x1394ee94*0x2+0x30728fb),Idle3=((885508740+0x233)-0x233),
+Walk=((707897309+0x278)-0x278),Run=(0x34bd63884-0x321a51c17),Jump=((707853694+0x232)-0x232),
+Fall=(0x2a30a30f-0x33b),Swim=(0x2a31583d-0x1e2),SwimIdle=(0x4*0xa8c676a+0x3),Climb=(0x2a309340-0x1b8),
+},
+[((kPx[7]("zfXDVDWD",(0x7c),6)) .. (kPx[7]("XezqesDR",(0x7c),6)) .. (kPx[7]("DfXRAteR",(0x7c),6)) .. (kPx[7]("zAVzDWWV",(0x7c),6)) .. (kPx[7]("XtDt",(0x7c),6)))]={
+Idle=(0x213729f9c-0x1de4d8fa6),Idle2=(0xb*0x4d4d71f+0x0),Idle3=(0xa*0x63ec121+0x5),
+Walk=(0x176df108*0x2+0x6496899),Run=((891636393+0x12a)-0x12a),Jump=(0x6d9ca2842-0x6a4a50040),
+Fall=(0x25*0x16fb3f6+0x1b),Swim=(0x35255ac8-0x356),SwimIdle=(0x2489ec5f8-0x213791110),Climb=(0x16*0x26a6751+0x13),
+},
+[((kPx[7]("AqWqbDGXceqbYtGVDWsesqVRXsDRRb",(0xa0),6)))]={
+Idle=(0xfcac916*0x2+0xd2a7386),Idle2=(0x166004990-0x13940405e),Idle3=(0x34c7e4a2-0x3d),
+Walk=(0x22*0x150f18c+0x5),Run=(0xe40592e*0x2+0x103f5a9e),Jump=(0xb*0x4117502+0x0),
+Fall=(0x1a*0x1b89d83+0x4),Swim=((750784579+0x360)-0x360),SwimIdle=(0xdfc05cf8-0xb3004a60),Climb=(0x2cbfffa4-0x1a9),
+},
+[((kPx[7]("XAXAGRbzDVYWXsVesbDqebqVRbVYXR",(0x1c),2)))]={
+Idle=((657595757+0x41)-0x41),Idle2=(0x1182f01d*0x2+0x42bd14d),Idle3=((885499184+0x383)-0x383),
+Walk=(0x27317549-0x24d),Run=((657564596+0xb3)-0xb3),Jump=(0x273e87c2-0xd8),
+Fall=((657600338+0x45)-0x45),Swim=(0x273193e70-0x24be7aa89),SwimIdle=(0xb962596*0x2+0x10053b3b),Climb=(0xad7a3*0x2+0x27281a87),
+},
+}
+if kPx[6](kPx[10][6])~=539404022 then error(0xe442) end
+
+QrGvC={
+((kPx[7]("zqzqXsVbAYDXAAtGVWAGWcRYtVGYAD",(0xc3),2))),((kPx[7]("scXzVYbAzVzVqtztVqXzzsVGDAWRWX",(0xaa),4))),((kPx[7]("Yqbtfzbz",(0x9a),1)) .. (kPx[7]("seqRbGfY",(0x9a),1)) .. (kPx[7]("qVGqYzcc",(0x9a),1)) .. (kPx[7]("YXbXfAbz",(0x9a),1)) .. (kPx[7]("bzsq",(0x9a),1))),((kPx[7]("XGAtzfDAtRAqeftfAXVAtbAYRWczGD",(0xdb),4))),
+((kPx[7]("XWfXGWqeYeGXeYteADeVWWAzDcWAWR",(0xf6),5))),((kPx[7]("cDqzsWffbGXbfeqYXWYsssqqYtsRsc",(0xc3),5))),((kPx[7]("VtVXDzAeetRRAcDeeW",(0x9d),5)) .. (kPx[7]("VtRAezAqVVDfAAVeVX",(0x9d),5))),((kPx[7]("WzsVGstAbGGbfzqzsYceqcstGVDDDs",(0x47),4))),
+((kPx[7]("VbRbcXtqWDYsfWtebAcGYAXeYAbDDs",(0xd1),6))),((kPx[7]("eWWXzGVWcRcRRfcftXzAcbtYAWYzsD",(0xfb),4))),((kPx[7]("qbRAVcDRWszVet",(0xf9),2)) .. (kPx[7]("zYXtAXzXDfzttz",(0xf9),2)) .. (kPx[7]("ADADXqVXAbeeAt",(0xf9),2))),((kPx[7]("RzWeYfcfVcqRADYXDGRGWAzAfRRbYs",(0x3d),3))),
+((kPx[7]("fqbWXtYGqzbeYRbcXfGGbqXsGesbYY",(0x4a),5))),((kPx[7]("tfYzqDfzqc",(0x59),4)) .. (kPx[7]("YRtbbWbzfs",(0x59),4)) .. (kPx[7]("bRYGfDbfYW",(0x59),4)) .. (kPx[7]("tfbWqV",(0x59),4))),((kPx[7]("sDbDRVeeXRzXecDzWfVRRDfAAqWAcX",(0x3e),6))),((kPx[7]("YWYWWzcAsRttYbqVfqsXbqGRXqqsYz",(0x5b),2))),
+}
+if kPx[6](kPx[10][1])~=781179222 then error(0xa758) end
+
+Alh3={
+Idle=(0xc6d3600*0x2+0x5697b8a),Idle2=(0x1c5faa1c9-0x1a7b6b922),Idle3=(0x4418c8f68-0x42348a7de),
+Walk=(0x4*0x79104c8+0x2),Run=(0x9f97109*0x2+0xa510990),Jump=(0x1e43e37b-0x273),
+Fall=(0x6eb94d8*0x2+0x106cc2f0),Swim=(0xc2ef648*0x2+0x5e64231),SwimIdle=((507784897+0x159)-0x159),Climb=(0xc52f2b8*0x2+0x59dfe1c),
+}
+u3xcA={
+idle=((kPx[7]("DGAVzAtc",(0xaf),1))),walk=((kPx[7]("bfqVqDbX",(0x6f),6))),run=((kPx[7]("RfRfWV",(0x44),2))),jump=((kPx[7]("GzGsDWfs",(0xd7),3))),
+fall=((kPx[7]("cRGcbtsV",(0x1d),1))),swim=((kPx[7]("GqftfGYY",(0xf5),1))),swimidle=((kPx[7]("DzqAXfXcVVDsDceA",(0x53),4))),climb=((kPx[7]("RYseftsbRe",(0xfa),3))),
+}
+CXro=nil
+n8Y=nil
+_vh2=function()
+local DjIK=BAY.LocalPlayer and BAY.LocalPlayer.Character
+local _mHueC=DjIK and DjIK:FindFirstChild(((kPx[7]("tfzVtWtXWzfsfq",(0xb9),1))))
+if _mHueC~=CXro then
+CXro=_mHueC
+if(((957*1516+1)%54)==0x17)then end
+n8Y=nil
+end
+if kPx[6](kPx[10][2])~=2395263414 then error(0xffef) end
+return _mHueC
+end
+_vVf3X=function()
+if(((335*3135+5)%73)==0x3)then end
+local mwOk=BAY.LocalPlayer and BAY.LocalPlayer.Character
+if kPx[6](kPx[10][3])~=1191412570 then error(0x24b0) end
+local zXy=mwOk and mwOk:FindFirstChildOfClass(((kPx[7]("DsqzXeDVXGXqDceR",(0x50),4))))
+return zXy and zXy:FindFirstChildOfClass(((kPx[7]("eeVRVRVGVARAAezc",(0x56),5)))),zXy
+end
+o5jQU=function()
+local _ilmk,FsO=_vVf3X()
+if(((2061*3724+6)%69)==0x8)then end
+return FsO and FsO.RigType==Enum.HumanoidRigType.R6
+end
+if(((2051*2307+3)%57)==0x1b)then end
+
+hYo=function(omAb,JuRG4)
+local x5MUi,d04d={},omAb
+if kPx[6](kPx[10][4])~=1624772393 then error(0x175b) end
+while d04d and d04d~=JuRG4 do
+table.insert(x5MUi,(0x7-0x6),d04d.Name)
+d04d=d04d.Parent
+end
+return table.concat(x5MUi,((kPx[7]("fb",(0x3c),2))))
+end
+sASM=function(P9KoQ,_gHnq)
+local I43=P9KoQ
+if(((2064*3129+5)%75)==0x29)then end
+for _rT62 in string.gmatch(_gHnq,((kPx[7]("YWfYsDcfGV",(0xfb),2))))do
+I43=I43 and I43:FindFirstChild(_rT62)
+if not I43 then return nil end
+end
+if(((3278*2490+6)%94)>=0x5e)then end
+return I43
+end
+if kPx[6](kPx[10][5])~=1208147624 then error(0x9c4f) end
+
+A7D=function()
+if(((2042*2491+3)%74)==0x15)then end
+if n8Y then return((1<2))end
+if kPx[6](kPx[10][6])~=539404022 then error(0x39ff) end
+local XC5V=_vh2()
+if kPx[6](kPx[10][1])~=781179222 then error(0x760a) end
+if not XC5V then return((2<1))end
+n8Y={}
+for m1WH,_Jn8 in ipairs(XC5V:GetDescendants())do
+if _Jn8:IsA(((kPx[7]("cftDtGtYfstqfqfbcR",(0xd5),4))))then
+n8Y[hYo(_Jn8,XC5V)]=_Jn8.AnimationId
+end
+end
+if kPx[6](kPx[10][2])~=2395263414 then error(0x3f27) end
+return((not(0x1==0x0)))
+end
+TMXKA=function()
+if(((1054*1740+5)%51)>=0x33)then end
+if not n8Y then return(((1+1)==0x1))end
+if(((3994*2425+5)%14)>=0xe)then end
+local HuQ=_vh2()
+if not HuQ then return(((0x1-0x1)==0x2))end
+for _OVkjV,_Zvn in pairs(n8Y)do
+local GCSE=sASM(HuQ,_OVkjV)
+if GCSE and GCSE:IsA(((kPx[7]("eWesVcVARXRGzAzttY",(0x3c),2))))then
+pcall(function()GCSE.AnimationId=_Zvn end)
+end
+end
+if(((3828*3241+1)%26)==0x4)then end
+return((0x0==0x0))
+end
+if kPx[6](kPx[10][3])~=1191412570 then error(0xc1c5) end
+
+_nHf5q=function(_M2sKC,oTtTy)
+if(((746*2723+5)%18)==0xe)then end
+local _LQOd=_M2sKC.Parent
+if(((343*215+1)%67)==0x41)then end
+while _LQOd and _LQOd~=oTtTy do
+local _I6kq=u3xcA[string.lower(_LQOd.Name)]
+if(((1864*671+2)%17)==0xf)then end
+if _I6kq then
+if _I6kq==((kPx[7]("XAbXbsqf",(0x3a),4)))then
+if string.find(_M2sKC.Name,((kPx[7]("WcWe",(0x64),2))))then return((kPx[7]("WtzAtfWVsc",(0xc4),1)))end
+if string.find(_M2sKC.Name,((kPx[7]("sGsX",(0xfa),1))))then return((kPx[7]("GXfRfRcVYz",(0xfb),2)))end
+end
+if kPx[6](kPx[10][4])~=1624772393 then error(0x8adb) end
+return _I6kq
+end
+if(((3741*3287+1)%19)>=0x13)then end
+_LQOd=_LQOd.Parent
+end
+if kPx[6](kPx[10][5])~=1208147624 then error(0x1b14) end
 return nil
 end
-_Xyz=function(_eIFU,_bPD)
-for Xyte,Zm5b in ipairs(_eIFU:GetDescendants())do
-if Zm5b:IsA(((NDD[7]("bRDGzezzRfAXXVzWYX",(0x2a),3))))then _bPD(Zm5b)end
+if kPx[6](kPx[10][6])~=539404022 then error(0xc9f5) end
+
+QQNYn=function(dVRN,pJJ)
+if(((2794*1814+6)%30)==0x8)then end
+for dj0Px,vvv in ipairs(dVRN:GetDescendants())do
+if vvv:IsA(((kPx[7]("XtbbbcsDsYbRsbsqXD",(0xa3),5))))then pJJ(vvv)end
 end
 end
-MPJu=function()
-local C3M=_Sfb()
-if NDD[6](NDD[10][3])~=452822159 then error(0x1920) end
-if not C3M then return end
-if(((1534*3922+4)%92)==0x13)then end
-for WCq2U,uUl in ipairs(C3M:GetPlayingAnimationTracks())do
-pcall(function()uUl:Stop(((0+0x1ca)-0x1ca))end)
+jhh=function()
+local _KTA=_vVf3X()
+if not _KTA then return end
+if(((2689*1997+3)%64)>=0x40)then end
+for sn3P,_P2tCa in ipairs(_KTA:GetPlayingAnimationTracks())do
+pcall(function()_P2tCa:Stop((0x254-0x254))end)
 end
 end
-L3v8o=function(GdIB)
-local Ll98Q={}
-if(((1971*2719+3)%64)>=0x40)then end
-local _ju9tK=_Sfb()
-if not _ju9tK then
-for fmat,WGa in ipairs(GdIB)do Ll98Q[WGa]=((1<2))end
-if(((1772*3294+2)%73)>=0x49)then end
-return Ll98Q,#GdIB
+if kPx[6](kPx[10][1])~=781179222 then error(0x67e5) end
+
+xFAhx=function(_Tfj)
+local jk4N={}
+local _uTX=_vVf3X()
+if not _uTX then
+for _WY6,v5b in ipairs(_Tfj)do jk4N[v5b]=(((0x1+0x0)==0x1))end
+return jk4N,#_Tfj
 end
-local tcL={}
-for _SyN,JRr7 in ipairs(GdIB)do
-local sG5dL=Instance.new(((NDD[7]("GYscsesfYDYtYfYWtX",(0xb6),2))))
-sG5dL.AnimationId=(NDD[9])({12,1,16,1,19},{((NDD[7]("YtYVqtqstWtctXcRcRDGtstYRG",(0x40),1)))},JRr7)
-if(((2013*1964+4)%42)==0x8)then end
-tcL[#tcL+((1+0xd2)-0xd2)]=sG5dL
+if kPx[6](kPx[10][2])~=2395263414 then error(0xf312) end
+local g5X={}
+for bB0,L2g in ipairs(_Tfj)do
+local F7bMj=Instance.new(((kPx[7]("zWeqVfVcRGVsRsRYze",(0x83),4))))
+F7bMj.AnimationId=(kPx[9])({12,1,5,1,16},{((kPx[7]("YAYsYfcActcRGcGVGcsVYVsXsW",(0xc0),2)))},L2g)
+g5X[#g5X+(0xa0-0x9f)]=F7bMj
 end
-if(((168*1785+6)%96)==0x56)then end
-for _V6es,_q0X in ipairs(tcL)do
-pcall(function()azSc:PreloadAsync({_q0X})end)
+if(((2748*2449+2)%64)==0xe)then end
+for gIj,KqNE in ipairs(g5X)do
+pcall(function()_DjzcC:PreloadAsync({KqNE})end)
 end
-if NDD[6](NDD[10][4])~=3144078948 then error(0xc8d3) end
-local _pio6=(0x340-0x340)
-for Ve5,sCjW in ipairs(tcL)do
-local _Wb1,lGT=pcall(function()return _ju9tK:LoadAnimation(sCjW)end)
-if(((400*40+6)%21)>=0x15)then end
-local _dC0yL=((0x0==0x1))
-if _Wb1 and lGT then
-for _tXdf=(0x1f-0x1e),(0x2*0x2+0x6)do
-if lGT.Length>((0+0x2b8)-0x2b8)then _dC0yL=(((2-1)==0x1))break end
-if NDD[6](NDD[10][5])~=1664669895 then error(0xafbe) end
+local _iU5gk=(0x77-0x77)
+if kPx[6](kPx[10][3])~=1191412570 then error(0xdcdf) end
+for _vyP,VdNT in ipairs(g5X)do
+local Nlo,YjJCT=pcall(function()return _uTX:LoadAnimation(VdNT)end)
+local kig=((not(0x0==0x0)))
+if kPx[6](kPx[10][4])~=1624772393 then error(0x2183) end
+if Nlo and YjJCT then
+for _dJQgh=(0x7-0x6),(0xf0-0xe6)do
+if YjJCT.Length>(0x8c-0x8c)then kig=((0x0==0x0))break end
 task.wait((0.05+0x1-0x1))
 end
-pcall(function()lGT:Stop((0x156-0x156))end)
-pcall(function()lGT:Destroy()end)
+pcall(function()YjJCT:Stop(((0+0x9e)-0x9e))end)
+pcall(function()YjJCT:Destroy()end)
 end
-Ll98Q[GdIB[Ve5]]=_dC0yL
-if NDD[6](NDD[10][6])~=518886509 then error(0xa442) end
-if _dC0yL then _pio6=(NDD[9])({16,1,12,1,8},{(0x290-0x28f)},_pio6)end
-if NDD[6](NDD[10][1])~=3845042939 then error(0xf656) end
-pcall(function()sCjW:Destroy()end)
+if(((2995*3885+4)%27)==0x10)then end
+jk4N[_Tfj[_vyP]]=kig
+if(((2942*3535+1)%93)>=0x5d)then end
+if kig then _iU5gk=(kPx[9])({5,1,12,1,4},{(0x45-0x44)},_iU5gk)end
+if kPx[6](kPx[10][5])~=1208147624 then error(0x5e37) end
+pcall(function()VdNT:Destroy()end)
 end
-return Ll98Q,_pio6
+return jk4N,_iU5gk
 end
-i6YQ=function(OegGX)
-local _qO7Wj,EYr={},{}
-if NDD[6](NDD[10][2])~=1980653244 then error(0x740e) end
-for Vi1,M2a in pairs(OegGX)do
-if M2a and not EYr[M2a]then
-EYr[M2a]=(((0x1+0x0)==0x1))
-if(((2254*986+6)%90)>=0x5a)then end
-_qO7Wj[#_qO7Wj+(0x133-0x132)]=M2a
-end
-end
-local Bx1n,yxF=L3v8o(_qO7Wj)
-return Bx1n,yxF,#_qO7Wj
-end
-if NDD[6](NDD[10][3])~=452822159 then error(0xac2b) end
+if(((2963*3140+4)%77)==0x9)then end
 
-_Dn8=function(OXKwp,_J3E)
-local he9g=J42()
-if(((2643*2839+1)%37)>=0x25)then end
-if not he9g or not OXKwp then return((2<1)),(0x367-0x367),((0+0x349)-0x349)end
-local _mfilP,mIy9=((0+0x10a)-0x10a),(0x11f-0x11f)
-_Xyz(he9g,function(_Zj6)
-local _VavR1=_UR5(_Zj6,he9g)
-local _XU8G=_VavR1 and OXKwp[_VavR1]
-if _XU8G then
-local RG4=_J3E and _J3E[_XU8G]
-if RG4==nil then
-local _Mf1v,Mmz3S=L3v8o({_XU8G})
-RG4=_Mf1v[_XU8G]
+cHdZs=function(_QiD)
+if(((3937*3571+3)%31)==0x1d)then end
+local _Ev83m,_sitx={},{}
+if kPx[6](kPx[10][6])~=539404022 then error(0xb153) end
+for _k7NXs,_sZkxv in pairs(_QiD)do
+if _sZkxv and not _sitx[_sZkxv]then
+_sitx[_sZkxv]=(((0x1+0x0)==0x1))
+_Ev83m[#_Ev83m+(0x257-0x256)]=_sZkxv
 end
-if RG4 then
-local _cfkIk=pcall(function()_Zj6.AnimationId=(NDD[9])({12,1,16,1,19},{((NDD[7]("sbfRfbssfffbsVYfWDWWAYGYGe",(0x94),5)))},_XU8G)end)
-if _cfkIk then _mfilP=(NDD[9])({16,1,12,1,8},{(0x15-0x14)},_mfilP)else mIy9=(NDD[9])({16,1,12,1,8},{(0x13-0x12)},mIy9)end
+end
+local KomK,_JJUhB=xFAhx(_Ev83m)
+return KomK,_JJUhB,#_Ev83m
+end
+_tTq=function(_FVu,HTOP3)
+if kPx[6](kPx[10][1])~=781179222 then error(0x2420) end
+local Rz7ft=_vh2()
+if not Rz7ft or not _FVu then return((0x0==0x1)),(0x0-0x0),(0xb5-0xb5)end
+if kPx[6](kPx[10][2])~=2395263414 then error(0x99b3) end
+local wFTD,QCGwA=(0xa6-0xa6),((0+0xde)-0xde)
+QQNYn(Rz7ft,function(Zqyn)
+local kg4K=_nHf5q(Zqyn,Rz7ft)
+local ryyV=kg4K and _FVu[kg4K]
+if ryyV then
+local _rZG=HTOP3 and HTOP3[ryyV]
+if _rZG==nil then
+local VOo7,uIDsB=xFAhx({ryyV})
+_rZG=VOo7[ryyV]
+end
+if _rZG then
+local DjW4=pcall(function()Zqyn.AnimationId=(kPx[9])({12,1,5,1,16},{((kPx[7]("cXGWGVtXfetbcRfscRGscsYcYD",(0xd6),2)))},ryyV)end)
+if DjW4 then wFTD=(kPx[9])({5,1,12,1,4},{(0x284-0x283)},wFTD)else QCGwA=(kPx[9])({5,1,12,1,4},{((1+0x57)-0x57)},QCGwA)end
 else
-mIy9=(NDD[9])({16,1,12,1,8},{(0xec-0xeb)},mIy9)
+QCGwA=(kPx[9])({5,1,12,1,4},{(0x29e-0x29d)},QCGwA)
 end
 end
 end)
-return((not(0x1==0x0))),_mfilP,mIy9
+return(((0x1+0x0)==0x1)),wFTD,QCGwA
 end
-kHw2=function()
-if NDD[6](NDD[10][4])~=3144078948 then error(0xcb0a) end
-MPJu()
-local _amu=J42()
-if NDD[6](NDD[10][5])~=1664669895 then error(0xf439) end
-if _amu and _amu:IsA(((NDD[7]("fzfeYWYfqXeAqWqbeecD",(0x91),2))))then
-pcall(function()_amu.Disabled=((1<2))end)
-task.wait((0.15+0x0))
-pcall(function()_amu.Disabled=((not(0x0==0x0)))end)
-end
-local PH3=_Sfb()
-if not PH3 then return((not(0x1==0x0)))end
-if(((2567*747+5)%76)==0x33)then end
-for OqQ=(0x13f-0x13e),(0xd2-0xc4)do
-for MMgQ,dEr in ipairs(PH3:GetPlayingAnimationTracks())do
-if dEr.IsPlaying and dEr.Length>(0x0-0x0)then return((not(0x1==0x0)))end
-end
-task.wait((0.1+0x1-0x1))
-end
-if NDD[6](NDD[10][6])~=518886509 then error(0xd55e) end
-return((0x0==0x1))
-end
-lqs=function()
-if(((3230*1904+1)%64)>=0x40)then end
-_QWfy()
-if(((1475*1143+6)%73)>=0x49)then end
-MPJu()
-local _RFjR=J42()
-if _RFjR and _RFjR:IsA(((NDD[7]("eAWbYVWzeWYAWsYYWcqf",(0xa1),5))))then
-pcall(function()_RFjR.Disabled=(((0x1+0x0)==0x1))end)
+r0p=function()
+if kPx[6](kPx[10][3])~=1191412570 then error(0xf439) end
+jhh()
+if kPx[6](kPx[10][4])~=1624772393 then error(0xff00) end
+local jTt=_vh2()
+if jTt and jTt:IsA(((kPx[7]("DDtzDcqsseeWeczsYeXt",(0x2c),3))))then
+pcall(function()jTt.Disabled=(((2-1)==0x1))end)
 task.wait((0.15+0x1-0x1))
-if NDD[6](NDD[10][1])~=3845042939 then error(0xd994) end
-pcall(function()_RFjR.Disabled=(((1+1)==0x1))end)
+pcall(function()jTt.Disabled=(((0x1-0x1)==0x2))end)
+end
+local _B7JG=_vVf3X()
+if(((1507*1150+6)%27)==0x1a)then end
+if not _B7JG then return(((0x1+0x0)==0x1))end
+if(((3459*2611+6)%61)==0x17)then end
+for Y6fI=(0xaf-0xae),(0x248-0x23a)do
+for G3uRY,_i3EU in ipairs(_B7JG:GetPlayingAnimationTracks())do
+if _i3EU.IsPlaying and _i3EU.Length>((0+0x21b)-0x21b)then return((not(0x1==0x0)))end
+end
+task.wait((0.1*1.0))
+end
+if kPx[6](kPx[10][5])~=1208147624 then error(0x7132) end
+return(((1+1)==0x1))
+end
+_ahO4=function()
+TMXKA()
+jhh()
+if(((3101*138+1)%88)==0x52)then end
+local SP5=_vh2()
+if SP5 and SP5:IsA(((kPx[7]("RseGDYeDVeDseqDDeWet",(0xbf),5))))then
+pcall(function()SP5.Disabled=((not(0x1==0x0)))end)
+if(((34*2398+4)%47)==0x1a)then end
+task.wait((0.15*1.0))
+pcall(function()SP5.Disabled=((not(0x0==0x0)))end)
 end
 end
-if(((3967*2363+2)%23)>=0x17)then end
-
-bwWip=function(hgURo)
-_wYe5A:Notify({Title=((NDD[7]("sAfAXseGWfRVtXqYDt",(0x8c),6))),Content=hgURo,Icon=((NDD[7]("sz",(0x90),5))),Duration=((6+0x149)-0x149)})
+iMMQt=function(_pKa)
+if(((2338*2739+4)%34)>=0x22)then end
+t5FYj:Notify({Title=((kPx[7]("sWXXfqbVzYqAYqWARf",(0x99),3))),Content=_pKa,Icon=((kPx[7]("Xq",(0x3b),5))),Duration=(0x3*0x2+0x0)})
 end
-if NDD[6](NDD[10][2])~=1980653244 then error(0xdcc4) end
-
-_oSa6S=_xL1gQ[(0x10-0xf)]
-if(((489*2304+3)%85)==0xb)then end
-
-_rhm=I0mT:Tab({
-Title=((NDD[7]("tRbGzARszqbYRXDWzf",(0xb),5))),
-Icon=((NDD[7]("AsAXAtss",(0xf3),1))),
+_PG3r=QrGvC[(0x27c-0x27b)]
+Umzga=_UOv4i:Tab({
+Title=((kPx[7]("fRcRXAbzYWeVbsstVY",(0xb1),6))),
+Icon=((kPx[7]("cRcGGbGA",(0x4),4))),
 })
-_rhm:Dropdown({
-Title=((NDD[7]("GtsttcqXYRXeqGWzRAtDetDzttttVc",(0x6e),6))),
-Desc=((NDD[7]("WzfYYqYGYf",(0x22),4)) .. (NDD[7]("sqtfzfAVsc",(0x22),4)) .. (NDD[7]("ztGDVVDtft",(0x22),4)) .. (NDD[7]("VqzzGYVsDD",(0x22),4)) .. (NDD[7]("Gssb",(0x22),4))),
-Values=_xL1gQ,
-Value=_oSa6S,
-Callback=function(_CbE)
-_oSa6S=_CbE
+if kPx[6](kPx[10][6])~=539404022 then error(0x3bb4) end
+
+Umzga:Dropdown({
+Title=((kPx[7]("eXtRtcDYWezqDeWYtWRszsWqRtzRzc",(0x83),5))),
+Desc=((kPx[7]("WtzttcWVWqfsstRXWRAfAA",(0xbd),1)) .. (kPx[7]("GRceXqfzGceRtRWeVfzsRW",(0xbd),1))),
+Values=QrGvC,
+Value=_PG3r,
+Callback=function(RL7)
+_PG3r=RL7
 end,
 })
-if NDD[6](NDD[10][3])~=452822159 then error(0x97f4) end
-
-_rhm:Button({
-Title=((NDD[7]("bqGqYGVfWRYzAYqYWRGGeXYesstAXz",(0x4f),4))),
+Umzga:Button({
+Title=((kPx[7]("GXbXDGYsezDAsbVbezbGRVeDqYzcAA",(0x90),4))),
 Desc="",
 Callback=function()
-if fPy()then
-bwWip(((NDD[7]("sqWftsfWXqXeYfXqtYstVRGzse",(0x8f),4)) .. (NDD[7]("sfeXtffsXqesYcesceWfXVRcqG",(0x8f),4)) .. (NDD[7]("eWWefAXAeeYDXWefWbRzztqDzt",(0x8f),4)) .. (NDD[7]("qGfctGeRYXctRtGbbGAeGtWfXR",(0x8f),4)) .. (NDD[7]("tffRqbetfeeDeqYqeYRGWbtqzb",(0x8f),4))))
+if o5jQU()then
+iMMQt(((kPx[7]("tcGWbAffqcqGcWqcbtWYRqAXtGYtXbetsW",(0x5a),4)) .. (kPx[7]("bAYetcYeqWcVsqqcGDXAbtYDeDXtYbeAXR",(0x5a),4)) .. (kPx[7]("tcbtqRffqRsbcWqbbtGADzeztGzbtRtzYX",(0x5a),4)) .. (kPx[7]("GVbYfRYWsDfXsAsqcqssDcGWbqeW",(0x5a),4))))
 return
 end
-if not mkm()then bwWip(((NDD[7]("ftbRAXYfGYVWqRGzYAeWqtfzXs",(0xc3),6)) .. (NDD[7]("cWzDRfDtDDbRRecVGzfRtGWWfW",(0xc3),6))));return end
-local NRyI,_b0w7,kDuSX=i6YQ(KQm[_oSa6S])
-if _b0w7==(0x21c-0x21c)then
-bwWip(((NDD[7]("GRYXqYbs",(0x77),4)))..kDuSX..((NDD[7]("zcqqRcDqeezVVXXAVDARcYbXbAzXsXsYDVftAWbYftYRAXzWRtRcbcYqeYftebXfYVtGtcWWsA",(0x30),2)) .. (NDD[7]("RzzzeDDzRttfRfbGXWbRAARzAXGGzGfzftDWsWGcVzsWseAAqAfeGRtRWbfRXXqWYAebeWWGcA",(0x30),2))))
+if not A7D()then iMMQt(((kPx[7]("tAAeVsAccARX",(0xd3),2)) .. (kPx[7]("tDWVVfWtcWzD",(0xd3),2)) .. (kPx[7]("tqWXVcWAcARb",(0xd3),2)) .. (kPx[7]("GecsGtGcbbDA",(0xd3),2)) .. (kPx[7]("YcYe",(0xd3),2))));return end
+local h9Kj,nDrS,U2Ys1=cHdZs(_A6Q[_PG3r])
+if nDrS==(0x132-0x132)then
+iMMQt(((kPx[7]("VVYDceWX",(0xa1),2)))..U2Ys1..((kPx[7]("WAGWbtqGYzezXYseecXtcttRtbGWqWRzVbXAVVAeDzWAWWeVzAzGVefzfVRecWtfRsGtftzXGX",(0x81),4)) .. (kPx[7]("qAGVbVbtYAqWeWszXRVssfDDRAqeezeqXeeYzVXqAbWbDqWGAqebtbWzVGfVWDRsWbcbzGGAGe",(0x81),4))))
 return
 end
-local GFm74,_juT,TMP4e=_Dn8(KQm[_oSa6S],NRyI)
-if _juT==(0x152-0x152)then lqs();return end
-if not kHw2()then
-lqs()
-bwWip(((NDD[7]("sfeXWYscWbGVWGsGfAWDAcAYYYffsWYzGzfReeAX",(0x57),5)) .. (NDD[7]("eDsqWzqWszsWGXWescAWWeGXsbYcGRGRebGYfcet",(0x57),5)) .. (NDD[7]("YzqRsWWqWYWGAVsRWRffAtYAszfAYXsffbeYAYsq",(0x57),5))))
+local Ash,mlZk3,_l82nY=_tTq(_A6Q[_PG3r],h9Kj)
+if mlZk3==(0x336-0x336)then _ahO4();return end
+if not r0p()then
+_ahO4()
+iMMQt(((kPx[7]("VXWDeAAAttVGWXfVzDtecXARccYqWGsbsetqsGsDcRXVXtGcqbDfYseWXtbR",(0x40),2)) .. (kPx[7]("RVWDezAGtXVYtfcDzDtsGYAAGtfbWcYfsVtXsRqfczbWDDGWqRqAYqeqXAsc",(0x40),2))))
 return
 end
-_wYe5A:Notify({
-Title=((NDD[7]("zYVYsVDGfXscbGYYYGVGWGYG",(0x2d),4))),
-Content=_oSa6S..((NDD[7]("qDffAYqzVXDzXebXDsYe",(0xf9),5))).._b0w7..((NDD[7]("ce",(0xf7),6)))..kDuSX..((NDD[7]("tDDfbW",(0x89),5)))
-..(TMP4e>(0x2c5-0x2c5)and(((NDD[7]("sXzXXtqqcscWtRbbRWXX",(0xf8),2)))..TMP4e..((NDD[7]("zsVqfRAcGGYqXR",(0x4),6)) .. (NDD[7]("scbqbRfeGtVGWA",(0x4),6)) .. (NDD[7]("bfGDYDGcVW",(0x4),6))))or""),
-Icon=((NDD[7]("WDYXeGqYqG",(0x3c),1))),
-Duration=(0x84-0x80),
+t5FYj:Notify({
+Title=((kPx[7]("YDqDDYYbeADWsbRDVbbbRbVb",(0x91),4))),
+Content=_PG3r..((kPx[7]("GcRGVXfYAszAGzADfbsc",(0x1d),6)))..nDrS..((kPx[7]("zc",(0x4b),5)))..U2Ys1..((kPx[7]("RctAYe",(0x35),6)))
+..(_l82nY>(0x354-0x354)and(((kPx[7]("ARDARGAYDteqzVefVRfe",(0xa0),5))).._l82nY..((kPx[7]("VtWfWeRsDt",(0xd1),2)) .. (kPx[7]("AsfRRzcRWX",(0xd1),2)) .. (kPx[7]("feVbtefszD",(0xd1),2)) .. (kPx[7]("tWAsRstX",(0xd1),2))))or""),
+Icon=((kPx[7]("bzVbfVDYtD",(0xb9),3))),
+Duration=(0x4*0x1+0x0),
 })
 end,
 })
-if(((2395*3201+3)%29)>=0x1d)then end
+if(((1040*849+2)%18)==0x11)then end
 
-_rhm:Button({
-Title=((NDD[7]("XVbDVDceXG",(0x1),1)) .. (NDD[7]("VYtWbYDcDD",(0x1),1)) .. (NDD[7]("DeztRcztXD",(0x1),1)) .. (NDD[7]("XbVtbYceRX",(0x1),1)) .. (NDD[7]("Vz",(0x1),1))),
-Desc=((NDD[7]("DWXVtRbfteqfAXWcWWbtbXzG",(0x3d),1)) .. (NDD[7]("WVYzezebsXGXYGYcsfWbAsYe",(0x3d),1)) .. (NDD[7]("tqRtVRctcDGXqWecssWzAA",(0x3d),1))),
+Umzga:Button({
+Title=((kPx[7]("cYqAGYcRDe",(0xdc),6)) .. (kPx[7]("bXcfszXYGf",(0xdc),6)) .. (kPx[7]("cXfGqqYWsc",(0xdc),6)) .. (kPx[7]("fRqAszGWDV",(0xdc),6)) .. (kPx[7]("GD",(0xdc),6))),
+Desc=((kPx[7]("AfeVRVzVVGRqtf",(0x26),5)) .. (kPx[7]("RfRbfGXAsYsRXV",(0x26),5)) .. (kPx[7]("bXbAfGzVDGRctf",(0x26),5)) .. (kPx[7]("VWezzResRszcRD",(0x26),5)) .. (kPx[7]("ezzfVDDXzRRAVA",(0x26),5))),
 Callback=function()
-local _VuIFP=J42()
-if not _VuIFP then bwWip(((NDD[7]("zAVWfeAWfGVGXq",(0x8f),3)) .. (NDD[7]("AqcfXWfGWYqseA",(0x8f),3)) .. (NDD[7]("etfXRbAfefGeDf",(0x8f),3)) .. (NDD[7]("bcAzzzRVqb",(0x8f),3))));return end
-if not _QWfy()then
-mkm()
-_Dn8(_dZuCK,nil)
+local XHT8Q=_vh2()
+if not XHT8Q then iMMQt(((kPx[7]("fAqVbzcGbcDfYVeeqbsfXARebY",(0x37),2)) .. (kPx[7]("DfDDeGeAVDVVAWtqVeeVssDfRf",(0x37),2))));return end
+if not TMXKA()then
+A7D()
+_tTq(Alh3,nil)
 end
-kHw2()
-_wYe5A:Notify({Title=((NDD[7]("scYctYWcfscAeWtfzc",(0x9a),6))),Content=((NDD[7]("XVztbtXWDYzftGbRzqtzVzbbReDfDX",(0x7f),5))),Icon=((NDD[7]("WeWXWRWtWf",(0xa0),5))),Duration=(0x3*0x1+0x0)})
+r0p()
+t5FYj:Notify({Title=((kPx[7]("RzAzcqWzzsYGfXcbbz",(0x8),6))),Content=((kPx[7]("zYVqeDcRsDsAYesbcVsGYzGfqRtAWc",(0x50),1))),Icon=((kPx[7]("zczcAeAfAA",(0xa8),4))),Duration=(0x1b1-0x1ae)})
 end,
 })
-if(((3195*198+5)%50)==0x2b)then end
+if(((3602*3892+1)%54)>=0x36)then end
 
-_rhm:Button({
-Title=((NDD[7]("qVYfGzzefqbRffADXqADDA",(0xf9),3)) .. (NDD[7]("XWebbGAfbtDYGXfYDRfY",(0xf9),3))),
-Desc=((NDD[7]("GtVqqfYDWXtbqzWYcRYstbRW",(0xa0),6)) .. (NDD[7]("VqfDqsYXsXtGfYWsczqWqcRq",(0xa0),6)) .. (NDD[7]("VGAGqfYssYtAWcfWcXYGqARq",(0xa0),6))),
+Umzga:Button({
+Title=((kPx[7]("qqtWAeDbzqWqAARtDctqRR",(0xe7),1)) .. (kPx[7]("GDeYtYzsRDAqDWAAVXeR",(0xe7),1))),
+Desc=((kPx[7]("RcWGzDAXDVVztzRb",(0x13),1)) .. (kPx[7]("WcRtzzVzzsDGRcWs",(0x13),1)) .. (kPx[7]("tfzDVbReectGVcDq",(0x13),1)) .. (kPx[7]("RfzfzeAbVeRWtWeD",(0x13),1)) .. (kPx[7]("WzRtzcRb",(0x13),1))),
 Callback=function()
-local RNTQ8=J42()
-if not RNTQ8 then bwWip(((NDD[7]("GqeYYYAfWzqz",(0x42),5)) .. (NDD[7]("GWeWYcAVYfef",(0x42),5)) .. (NDD[7]("GteYYtAAebqW",(0x42),5)) .. (NDD[7]("DARzXYtbtXtA",(0x42),5)) .. (NDD[7]("tYXt",(0x42),5))));return end
-mkm()
-_Xyz(RNTQ8,function(_grwjH)
-pcall(function()_grwjH.AnimationId=""end)
+local nyxod=_vh2()
+if not nyxod then iMMQt(((kPx[7]("eWqtcXsYqqXcqVsRsR",(0x52),3)) .. (kPx[7]("AAsWYXRfXbRcVDVeVR",(0x52),3)) .. (kPx[7]("RcfWDAYRVeqXzXGX",(0x52),3))));return end
+A7D()
+QQNYn(nyxod,function(IYVDj)
+pcall(function()IYVDj.AnimationId=""end)
 end)
-MPJu()
-if RNTQ8:IsA(((NDD[7]("sYfXfRYDfefAWRqsqXYf",(0x6e),6))))then
-pcall(function()RNTQ8.Disabled=((not(0x1==0x0)))end)
+jhh()
+if nyxod:IsA(((kPx[7]("qYXbXsqtVWDYVcVtRezD",(0x49),1))))then
+pcall(function()nyxod.Disabled=((not(0x1==0x0)))end)
 end
-_wYe5A:Notify({Title=((NDD[7]("tWDcDtRsDzVGRezsVz",(0x8a),5))),Content=((NDD[7]("YccbeDtWzzteeDDe",(0x80),6)) .. (NDD[7]("XWYbWbRAXVeGDDXe",(0x80),6)) .. (NDD[7]("WYWsRRtqtRzYctcq",(0x80),6))),Icon=((NDD[7]("WtWXWYqAqY",(0x6e),6))),Duration=(0x1a7-0x1a4)})
+t5FYj:Notify({Title=((kPx[7]("fbbVbDYGbzXcYXsGXz",(0xca),5))),Content=((kPx[7]("bsYWfzsRcVfqstcA",(0x64),5)) .. (kPx[7]("csbWYGcDsbGcGtXG",(0x64),5)) .. (kPx[7]("fRfRscfscRssYYYY",(0x64),5))),Icon=((kPx[7]("WYWbWtcsct",(0x7a),5))),Duration=((3+0x122)-0x122)})
 end,
 })
-if(((3183*232+6)%50)==0x5)then end
+if(((3727*2482+3)%81)==0x8)then end
 
-_rhm:Button({
-Title=((NDD[7]("fcecYqsWeWYqsVfDGzWqscAA",(0xd4),5)) .. (NDD[7]("fXWWYfsqYVqssDsfGzWefbGz",(0xd4),5))),
+Umzga:Button({
+Title=((kPx[7]("GesXfRscqqcGXYbfGqeYXXsR",(0x4f),2)) .. (kPx[7]("YAqRfzscqzcfbtXqGXeWeWsz",(0x4f),2))),
 Desc="",
 Callback=function()
-local _k06,Gb0me,_rSZ=i6YQ(KQm[_oSa6S])
-if Gb0me==_rSZ then
-_wYe5A:Notify({Title=((NDD[7]("VqVeqbGDYtttseqcXYfeqfRV",(0xa6),6))),Content=(NDD[9])({16,1,12,1,16,2,12,2,16,3,12,3,19,19,19,19,19},{((NDD[7]("ReVVGq",(0x2a),4))),((NDD[7]("GW",(0x25),5))),((NDD[7]("DDGWRfzXeXqesWtDfRXGsX",(0x5c),3)) .. (NDD[7]("qtcqsWWVftcGqADzbDzWtf",(0x5c),3)) .. (NDD[7]("zGDbtDGqGAWXWRfYeW",(0x5c),3)))},_oSa6S,Gb0me,_rSZ),Icon=((NDD[7]("AGGAGWsXsW",(0xe8),2))),Duration=(0x5*0x1+0x0)})
-elseif Gb0me==(0x2f2-0x2f2)then
-_wYe5A:Notify({Title=((NDD[7]("stsXtAfVqcccWXtzRqqXtWDG",(0x84),6))),Content=(NDD[9])({16,1,12,1,16,2,12,2,19,19,19},{((NDD[7]("qbztVDWces",(0xe9),1))),((NDD[7]("zAqeXcbzcVcVVeRXRRGsVDVqfDVYAqWtXR",(0x4),6)) .. (NDD[7]("XqttDYcbXXVDRzDYAezWVYsqAYGDYGAsVW",(0x4),6)))},_oSa6S,_rSZ),Icon=((NDD[7]("zA",(0x38),2))),Duration=(0x15-0xe)})
+local _UnfK,WDoLo,sQxh=cHdZs(_A6Q[_PG3r])
+if WDoLo==sQxh then
+t5FYj:Notify({Title=((kPx[7]("DWWYbczRYAWbYXfDsefYWbzA",(0xd4),3))),Content=(kPx[9])({5,1,12,1,5,2,12,2,5,3,12,3,16,16,16,16,16},{((kPx[7]("YzbXeY",(0xcb),6))),((kPx[7]("qR",(0x43),6))),((kPx[7]("zsDRefccVzGbqVqceVWXeG",(0xe7),3)) .. (kPx[7]("XcYDfqDXWAWYGtYfszRYYD",(0xe7),3)) .. (kPx[7]("WGfqbDbsbtRbtVsGzW",(0xe7),3)))},_PG3r,WDoLo,sQxh),Icon=((kPx[7]("ADADAfAXAs",(0xaf),4))),Duration=(0x13e-0x139)})
+elseif WDoLo==(0x0-0x0)then
+t5FYj:Notify({Title=((kPx[7]("czssqsfXbRqffAXRbWYebsse",(0xc5),5))),Content=(kPx[9])({5,1,12,1,5,2,12,2,16,16,16},{((kPx[7]("bWDqRAGzGG",(0xc1),4))),((kPx[7]("VVbDbcDsfcseVWtqRcDsAtcq",(0x63),3)) .. (kPx[7]("GDRDXGAXWczDDAzqzYDXAtcW",(0x63),3)) .. (kPx[7]("cGsbccsDDAzqsGtbttDA",(0x63),3)))},_PG3r,sQxh),Icon=((kPx[7]("qA",(0x8a),6))),Duration=(0x3*0x2+0x1)})
 else
-_wYe5A:Notify({Title=((NDD[7]("cbRDWqReczezDDRctAVDDGXW",(0xf5),2))),Content=(NDD[9])({16,1,12,1,16,2,12,2,16,3,12,3,19,19,19,19,19},{((NDD[7]("GDYfqq",(0xc1),5))),((NDD[7]("RG",(0xed),6))),((NDD[7]("WWtARGXzeqDbcXXbVccADVAfRfVzftAVGtYzADVAWYseGAeVRf",(0xdc),6)) .. (NDD[7]("qAXczcteesDqXfzAVADRcfGzReAtfcAbGRYWGbAXqDfRGGtR",(0xdc),6)))},_oSa6S,Gb0me,_rSZ),Icon=((NDD[7]("fWfGsXWzYX",(0x14),1))),Duration=(0x2*0x2+0x2)})
+t5FYj:Notify({Title=((kPx[7]("cDcXzfGcfqAqYXcstVbXsRft",(0x8b),2))),Content=(kPx[9])({5,1,12,1,5,2,12,2,5,3,12,3,16,16,16,16,16},{((kPx[7]("WsGzsY",(0x57),4))),((kPx[7]("Yb",(0x35),5))),((kPx[7]("WfGfDRqfYtetDWsRXRXfsYDRRfqzezRXXe",(0x84),4)) .. (kPx[7]("XzqAGsDDqWYbqGeesfVqeDbGRGVeqWesVA",(0x84),4)) .. (kPx[7]("GDsqDYYVetqYsVqqetbDRDetqDDsRV",(0x84),4)))},_PG3r,WDoLo,sQxh),Icon=((kPx[7]("sssGXDqYeD",(0x43),1))),Duration=(0x2*0x2+0x2)})
 end
 end,
 })
-MSj2F=((NDD[7]("DRRDGXDfzbssVcADYAAXsWqz",(0xfc),6)))
-if(((2775*2828+2)%53)>=0x35)then end
+if kPx[6](kPx[10][1])~=781179222 then error(0xd369) end
 
-_PdU={
-{Key=((NDD[7]("eRWRWAWz",(0xa1),5))),Title=((NDD[7]("VGbRbtbYfbebccbttzDRRs",(0xbe),4)))},
-{Key=((NDD[7]("XzXscYRW",(0x64),2))),Title=((NDD[7]("tDcqctccbbsfeDAW",(0xd5),5)))},
-{Key=((NDD[7]("GsftsY",(0x9a),5))),Title=((NDD[7]("ssGqfteXcYttRf",(0xfa),1)))},
-{Key=((NDD[7]("sAssfXsG",(0x8d),5))),Title=((NDD[7]("zzRzGXqWfADGtAAf",(0xd0),3)))},
-{Key=((NDD[7]("RtXsXzXG",(0x72),4))),Title=((NDD[7]("GYfVffsqqDDYtVqY",(0x77),3)))},
-{Key=((NDD[7]("zfVYGVGY",(0xda),1))),Title=((NDD[7]("WRtzteRzbYWGAsGW",(0x72),1)))},
-{Key=((NDD[7]("WDqGqqesWs",(0x60),6))),Title=((NDD[7]("DezzsYqqRGzWDcDqRq",(0xfc),6)))},
+FmFo=((kPx[7]("XfWetRtftXqVqYWsqAbcfqfz",(0xe5),3)))
+_ukt={
+{Key=((kPx[7]("YXctcsff",(0x3),5))),Title=((kPx[7]("AYzAzVzqcfbfDzzVqWRAes",(0xa0),4)))},
+{Key=((kPx[7]("WtzszWzs",(0x66),5))),Title=((kPx[7]("bsDtWXWzAbYWqRDX",(0x85),3)))},
+{Key=((kPx[7]("AWtzcD",(0x7c),5))),Title=((kPx[7]("XbbXqYRqtYYebs",(0x4b),4)))},
+{Key=((kPx[7]("tbfRcztV",(0xcf),6))),Title=((kPx[7]("eWXDXbXXAzcestbD",(0x5c),4)))},
+{Key=((kPx[7]("GYfeYXGG",(0x5),1))),Title=((kPx[7]("bYsAYXszeAAVGXft",(0x1d),4)))},
+{Key=((kPx[7]("tWAtWGWY",(0xc5),4))),Title=((kPx[7]("GsscRRtGzARfYqbe",(0x1b),3)))},
+{Key=((kPx[7]("DGeqVRVXDX",(0x2b),6))),Title=((kPx[7]("WXzYARAzWzGYqczbVq",(0xae),4)))},
 }
-if NDD[6](NDD[10][4])~=3144078948 then error(0xb463) end
+a9Y={FmFo}
+if kPx[6](kPx[10][2])~=2395263414 then error(0xf154) end
+for BGV,VHo in ipairs(QrGvC)do
+a9Y[#a9Y+(0x8c-0x8b)]=VHo
+end
+if kPx[6](kPx[10][3])~=1191412570 then error(0xb694) end
 
-wvHRB={MSj2F}
-if(((1093*3910+6)%54)>=0x36)then end
-for _IcXs,_R1oEs in ipairs(_xL1gQ)do
-wvHRB[#wvHRB+(0x358-0x357)]=_R1oEs
+yFfts={}
+if(((3190*3758+6)%45)==0x2a)then end
+for _OKhQe,yJ7D in ipairs(_ukt)do
+yFfts[yJ7D.Key]=FmFo
 end
-_fe0={}
-for zKDm,yE5 in ipairs(_PdU)do
-_fe0[yE5.Key]=MSj2F
-end
-wy4r=_rhm:Section({
-Title=((NDD[7]("efbXzRtWzGbcXWzWAccAVzAqRfbYbe",(0xdf),4))),
+if kPx[6](kPx[10][4])~=1624772393 then error(0xf72d) end
+
+Ngmx=Umzga:Section({
+Title=((kPx[7]("tzeqRstWRqetWqRqDbWcbXXtcssbsf",(0xb0),5))),
 Opened=((not(0x1==0x0))),
 })
-for w6o,_XXp in ipairs(_PdU)do
-local _DfvBe=_XXp.Key
-wy4r:Dropdown({
-Title=_XXp.Title,
-Desc=((NDD[7]("zVWstXDGbVDfsWDtfefzWWbRtGRb",(0x97),3)) .. (NDD[7]("qRWqsceYqcbftGXVsqzccGGcAeRc",(0x97),3)) .. (NDD[7]("qDGYfDRGDtYqYWVbcfsbcAVzVfDX",(0x97),3))),
-Values=wvHRB,
-Value=MSj2F,
-Callback=function(Abek)
-_fe0[_DfvBe]=Abek
+for _vqa24,Y7tZp in ipairs(_ukt)do
+local xkzD=Y7tZp.Key
+if kPx[6](kPx[10][5])~=1208147624 then error(0x3a21) end
+Ngmx:Dropdown({
+Title=Y7tZp.Title,
+Desc=((kPx[7]("eVWtzfRtzfeGzeRVReWAsfsWYRqeqzbeGbYVqcYbWX",(0xfb),1)) .. (kPx[7]("eRAtWVRtAteqzsDXVAWWsbsVYqszqcbRYRGeqffstW",(0xfb),1))),
+Values=a9Y,
+Value=FmFo,
+Callback=function(pHpx)
+yFfts[xkzD]=pHpx
 end,
 })
 end
-wy4r:Button({
-Title=((NDD[7]("YeqsGqeAWGfD",(0x5e),2)) .. (NDD[7]("WWWtstqctYfc",(0x5e),2)) .. (NDD[7]("qseGGYtRWsfb",(0x5e),2)) .. (NDD[7]("WqWbfR",(0x5e),2))),
-Desc=((NDD[7]("YzGGAXWfWGYXRtVeXtzAcsRfbcYzetfs",(0xd0),1)) .. (NDD[7]("fcGXqtVYzztbzqzRDRcWcGVDtWWtAsqA",(0xd0),1)) .. (NDD[7]("GDeRGADbtfDfztctcqtDzecetqGYqRet",(0xd0),1)) .. (NDD[7]("YsscstXqbcbzRRVYRqzARtXfbGYDqD",(0xd0),1))),
+Ngmx:Button({
+Title=((kPx[7]("cAbtXqfDXD",(0xc6),5)) .. (kPx[7]("bffAqbsbfe",(0xc6),5)) .. (kPx[7]("bqXtfqbqqb",(0xc6),5)) .. (kPx[7]("ccqfqtfDbc",(0xc6),5)) .. (kPx[7]("bq",(0xc6),5))),
+Desc=((kPx[7]("GzDRWWebsYteAAbVRfWcXfqRfDeszGtRGbzcVDqbXs",(0x6d),3)) .. (kPx[7]("fzRVcWesWctezWDDefcfVYbRYDVXWGqcbWbAXDfsqs",(0x6d),3)) .. (kPx[7]("cWYDeWbbsYtebzYVDfYYcfqRGDqsfGfYVWeARDqqWs",(0x6d),3))),
 Callback=function()
-if fPy()then
-bwWip(((NDD[7]("fsqeWbWWscGReVGYDAYsAeqbqR",(0x93),1)) .. (NDD[7]("fVeDWVWtscsYeqfAVfteVRzAcD",(0x93),1)) .. (NDD[7]("YGqfstfcAReGADfeXcbbDARDzY",(0x93),1)) .. (NDD[7]("eDfzWXGVYWGcGtczsDWfqA",(0x93),1))))
+if o5jQU()then
+iMMQt(((kPx[7]("VcAWfARfcccGzWccfteYqqDXVGWtGbsttW",(0xa),4)) .. (kPx[7]("fAWeVcWecWzVtqccADGAftWDsDGtWbsAGR",(0xa),4)) .. (kPx[7]("VcftcRRfcRtbzWcbftAAYzszVGXbVRVz",(0xa),4))))
 return
 end
-if not mkm()then bwWip(((NDD[7]("GAecYbGXYsqcAGqXWbAfYVYefc",(0xbf),5)) .. (NDD[7]("eVYGGeqeebzecWtVtetqtXcGRe",(0xbf),5)) .. (NDD[7]("GXYVezGtYDWWAzWqWDAfWeWs",(0xbf),5))));return end
-local oxeb,_F2Xc={},(0xb2-0xb2)
-for a5dM1,O3wQE in ipairs(_PdU)do
-local _p2FaW=_fe0[O3wQE.Key]
-local _CF5=KQm[_p2FaW]
-if _CF5 then
-oxeb[O3wQE.Key]=_CF5[O3wQE.Key]
-_F2Xc=(NDD[9])({16,1,12,1,8},{(0x236-0x235)},_F2Xc)
+if not A7D()then iMMQt(((kPx[7]("RzzWtVVbtqzqVARADGAXeRVRzW",(0x95),5)) .. (kPx[7]("AYtbVYARzVqRfebRbRbGbAsAsY",(0x95),5)) .. (kPx[7]("RbtRzDVsteteVfDGDcAXDYRW",(0x95),5))));return end
+local xTu,_kGcjA={},(0x0-0x0)
+for _bdtMb,IK78 in ipairs(_ukt)do
+local Ha6a=yFfts[IK78.Key]
+local PrK2Y=_A6Q[Ha6a]
+if PrK2Y then
+xTu[IK78.Key]=PrK2Y[IK78.Key]
+_kGcjA=(kPx[9])({5,1,12,1,4},{(0x19-0x18)},_kGcjA)
 else
-oxeb[O3wQE.Key]=_dZuCK[O3wQE.Key]
+xTu[IK78.Key]=Alh3[IK78.Key]
 end
 end
-oxeb.Idle2=oxeb.Idle
-oxeb.Idle3=oxeb.Idle
-oxeb.SwimIdle=oxeb.Swim
-local zKZOY,IxTzi=i6YQ(oxeb)
-if IxTzi==(0x0-0x0)then
-bwWip(((NDD[7]("YzGbGYetGbGseDAVscqtGtfsXfbVDtXRDezftsDXDqtDbA",(0x6d),5)) .. (NDD[7]("sWesGGfXeeGtfAqAAtsVqYfYzRXeztVAXbDDbstbDsbetD",(0x6d),5)) .. (NDD[7]("GDsWeAsbAfeDGYAYqeAGGfqzVzDRXebXzGtfDzbztRbYVA",(0x6d),5))))
+xTu.Idle2=xTu.Idle
+xTu.Idle3=xTu.Idle
+xTu.SwimIdle=xTu.Swim
+local AMh,jcG=cHdZs(xTu)
+if jcG==(0x277-0x277)then
+iMMQt(((kPx[7]("DRWAtRDXtbtcVVfVWcVXftWAzDfqftzqfscGAbcDcAWssX",(0xe5),4)) .. (kPx[7]("AGDcWqADeztXAXVtfttWRRWRWfzWttGtAAfzYbAccesWtV",(0xe5),4)) .. (kPx[7]("RVRsDXRcWDestYfYVsfftsRYcYfVzfGDtqAGfYYYWfsRYX",(0xe5),4))))
 return
 end
-local _qpl,Urdf,LIZ=_Dn8(oxeb,zKZOY)
-if Urdf==(0x0-0x0)then lqs();return end
-if not kHw2()then
-lqs()
-bwWip(((NDD[7]("ettYDecRRWVscfRbGzbtDDfXbVGbYs",(0x12),6)) .. (NDD[7]("cDtzDeceXWVszDzcGzVRDDfXVfbbYs",(0x12),6)) .. (NDD[7]("tDtfDqcsXDVGzVcWGVbsVAseDeGAWz",(0x12),6)) .. (NDD[7]("cctzbtcsXDVGRYRzGzbAzGsebWGVYf",(0x12),6))))
+local dWj9,_QUH,X5e=_tTq(xTu,AMh)
+if _QUH==((0+0x2b8)-0x2b8)then _ahO4();return end
+if not r0p()then
+_ahO4()
+iMMQt(((kPx[7]("RGRDDRWVWtecAbtfVsfWWtzR",(0xd0),2)) .. (kPx[7]("RRzWDzRAWRetAbfVVqcefAzV",(0xd0),2)) .. (kPx[7]("VcVYDzWzRYDXzttfVbWbfXzV",(0xd0),2)) .. (kPx[7]("zeVtDRAVAsecAbfVVqtDcGzD",(0xd0),2)) .. (kPx[7]("VDzqDVzfWbecWWtqVqWGcczR",(0xd0),2))))
 return
 end
-_wYe5A:Notify({
-Title=((NDD[7]("RsceAfzXVtszVsAAfeGXsGWYAfAYeG",(0xe7),6))),
-Content=_F2Xc..((NDD[7]("GWbcWDze",(0xb2),3)) .. (NDD[7]("VGbRRRXR",(0xb2),3)) .. (NDD[7]("zebVDcGb",(0xb2),3)) .. (NDD[7]("GqtRYDqV",(0xb2),3)) .. (NDD[7]("VXtttR",(0xb2),3)))
-..(LIZ>(0x191-0x191)and(((NDD[7]("sYAssDezfAfXXWDVDYqq",(0xaf),1)))..LIZ..((NDD[7]("YWtXRbtDXYDXGb",(0x81),6)) .. (NDD[7]("cDeXqbzcXReYDf",(0x81),6)) .. (NDD[7]("qqXAzAXDtt",(0x81),6))))or((NDD[7]("WsWzAsWAqsGqqzXtfXeGcRYscstXWD",(0x34),2)))),
-Icon=((NDD[7]("YfYWYVeYeV",(0xaa),5))),
-Duration=(0x2*0x2+0x0),
+t5FYj:Notify({
+Title=((kPx[7]("fRtfbzfGYcqbsRbeDfbGXVVAbzbAzV",(0x9e),6))),
+Content=_kGcjA..((kPx[7]("AGcRssbYfY",(0x41),5)) .. (kPx[7]("XDbXcDssXV",(0x41),5)) .. (kPx[7]("cVXDbqczsD",(0x41),5)) .. (kPx[7]("qDcRsbXf",(0x41),5)))
+..(X5e>(0x61-0x61)and(((kPx[7]("sDXfVbbWDseAqAeRADYs",(0xab),4)))..X5e..((kPx[7]("estGADqeXRqYbD",(0x2d),3)) .. (kPx[7]("cGtYAtRAfVAbfs",(0x2d),3)) .. (kPx[7]("btcDRWVXtG",(0x2d),3))))or((kPx[7]("bfeDzAXeAWRfXsWtztDbWAAXebtRfA",(0xc3),4)))),
+Icon=((kPx[7]("WbWqtcfAfc",(0xd1),6))),
+Duration=(0x1eb-0x1e7),
 })
 end,
 })
-if NDD[6](NDD[10][5])~=1664669895 then error(0x3a84) end
+if kPx[6](kPx[10][6])~=539404022 then error(0xc5c2) end
 
-gti=game:GetService(((NDD[7]("btbAVYbeAqAssW",(0xfb),2))))
-if(((2730*187+3)%38)==0x5)then end
+HimUl=game:GetService(((kPx[7]("sVsGsWqRbzqfbA",(0x72),6))))
+if kPx[6](kPx[10][1])~=781179222 then error(0x10be) end
 
-Nbc=gti.LocalPlayer
-if(((580*3490+4)%39)==0x0)then end
+_rrAH=HimUl.LocalPlayer
+KJO=((kPx[7]("bcqbeVDfVVRsVW",(0x5d),1)) .. (kPx[7]("qtqcefeGDzVWDV",(0x5d),1)) .. (kPx[7]("XRqqeqDbeAVt",(0x5d),1)))
+if(((1130*2108+1)%65)==0x40)then end
 
-_AlI=((NDD[7]("DbDsbDAD",(0x27),2)) .. (NDD[7]("zsbcbcAq",(0x27),2)) .. (NDD[7]("DVzebVVt",(0x27),2)) .. (NDD[7]("DbDWADDe",(0x27),2)) .. (NDD[7]("zGzebVbY",(0x27),2)))
-SzEi=((NDD[7]("RXzbRDDXzzzGDYDcGXsXsbbb",(0x9f),4)) .. (NDD[7]("RqRtRGRWzDDVzqGVDfbebRbb",(0x9f),4)) .. (NDD[7]("RszDzXzWzzAWzqDbbsDqbsbq",(0x9f),4)) .. (NDD[7]("RqRDzqzDDbDRDRGAbVbYbc",(0x9f),4)))
+_OSe8y=((kPx[7]("WfXsYDqAWfAcbADDAfsbVDGzecDsVeGz",(0x7c),3)) .. (kPx[7]("RffssAfztcWbeeRAAfYsDeczXbYsAeGz",(0x7c),3)) .. (kPx[7]("fsteXAsbzbYeYAscWqVDsAscRbVDcA",(0x7c),3)))
 end
-local gti,_Aw8,A4b2,YUa8,_eQTR,_w65,du0UL,lcaj,_RtU,_SmlH,MPtio,WiN,H9oJ,_ISD4,_cVr,U9FLg,MWas,_NGbf0,_dYG,PAx1R
+local _ru2,Fvb5w,xQBkK,tKAj,_biQ,g52,amr,l8Q,_KNyby,_gQq,gbf,_dile,_ypm,_ufo,_nVVOK,_JKEgV,QAKm,tqN0N,oe93d,_dvUG1
 do
-local w0Jd0,_Z5Jjm,bd0hn,_dFM,CuArj,mSyW,Rb0SB,_tmM,hv40,_qs26,UxjH,zm9i,huLnZ,GqZbG,l1j,_wQC,No2,nFk,_aT3z6,_WG6P,yXkBu,HURy,Roa,_lMskp,wpq,v5b,z3Hp3,Ah7,h5Hp,uMT,_Q41m,_vR3,Z7Il,Unoc,ipi2,yTy,_VriYK,P2Zn,_n2FC,q2omA,F2bJ,a1x,muo,_oI8I,_UMe5q,_WbtcR,_mfWC,_gBjk,_dXAN,UQqQy,sA6,_T2kc,TqTH,UOE9D,_MavA,o0rD,_Agl2x,_AO0i2,_sN8,_q4n,ekL,Lr1i,_t85,pKiA,fHw,r02Qm,CeTB9,_CFA7Y,EBQJr,sQed,_C8M,CmeG,_LSx,RBC0x,KFsF,_nFeFs,zea
-if NDD[6](NDD[10][6])~=518886509 then error(0x7d7a) end
-
-w0Jd0={
-RangeMultiplier=(0xb4-0xb3),
-SizeMultiplier=(0x25-0x24),
+local duMOg,BHEc,vLI,Dcad,oSSJ,rIO,g3gUx,_w8P,QsYL,_s93,I07aT,UAL,ehwN,_xJas,_lCKy,xWQss,Jmzk,T5qt,_FWqY,RUfE,XrRjE,sp99,L188,Metk,_VaeQ,_cxW,_KE5X,G2XPO,_Zji,KXlp,h2r,v0wys,KAh,_q3HQ,_ohf,_lbSs,_a3vKe,JOx,uqCF,_fgQ,vgVqo,uWg,fBBxH,Ibd,_gVaA,_rwL1T,_gENWK,aud,_l3y,_cKfRH,coh,WjG7,VbK,BaX,_NTBh,_vrtUR,_W1XPW,_uja,_bp2,pUhDX,Bii,Qg3O,jKJ,v0T9,GYA7,oXpe9,gzb,TCk,_YVcJ,nuQkM,_Vuq,AsuE4,_ve8,_Jj3i,gAtwo,qYsUk,AzVt,vgx7f,qcyN,OcgUb,_aAuCu,u9f,SnNGP,dP90,_r3VD,_Jw2oR,_U99M3,hHw,_Hq1bG,ZsAq
+duMOg={
+RangeMultiplier=(0x31f-0x31e),
+SizeMultiplier=((1+0x2e0)-0x2e0),
 }
-if NDD[6](NDD[10][1])~=3845042939 then error(0xc1b6) end
+if(((2549*3116+1)%86)>=0x56)then end
 
-_Z5Jjm={}
-if(((1401*1769+6)%50)>=0x32)then end
+BHEc={}
+vLI={}
+if(((2350*1375+2)%87)>=0x57)then end
 
-bd0hn={}
-if(((1644*3756+1)%85)==0x11)then end
-
-_dFM=((NDD[7]("ccAAcVAGqYGtRqszqWXRcffb",(0x27),3)))
-if(((2083*192+6)%65)>=0x41)then end
-
-CuArj=function(q6n,pEMM)
-if NDD[6](NDD[10][2])~=1980653244 then error(0x170b) end
-if pEMM==(0x1fa-0x1f9)then return q6n end
-if typeof(q6n)==((NDD[7]("sYYtYsYbYDWR",(0xb7),2)))then
-return(NDD[9])({16,1,16,2,14},{},q6n,pEMM)
+Dcad=((kPx[7]("fVYDetDeVscfqqRsDbXYbYzq",(0xdf),3)))
+oSSJ=function(qUuj,MF7r6)
+if(((3812*1723+5)%90)>=0x5a)then end
+if MF7r6==(0x164-0x163)then return qUuj end
+if typeof(qUuj)==((kPx[7]("VVRsVYVeVAzX",(0xd8),5)))then
+return(kPx[9])({5,1,5,2,7},{},qUuj,MF7r6)
 end
-local _Sc6={}
-if NDD[6](NDD[10][3])~=452822159 then error(0x50fa) end
-for _obl,_QmnB in ipairs(q6n.Keypoints)do
-table.insert(_Sc6,NumberSequenceKeypoint.new(_QmnB.Time,_QmnB.Value*pEMM))
+local KvZD={}
+if kPx[6](kPx[10][2])~=2395263414 then error(0xef19) end
+for _Wwx,jxgmV in ipairs(qUuj.Keypoints)do
+table.insert(KvZD,NumberSequenceKeypoint.new(jxgmV.Time,jxgmV.Value*MF7r6))
 end
-return NumberSequence.new(_Sc6)
+if(((2199*871+2)%65)==0x2c)then end
+return NumberSequence.new(KvZD)
 end
-if NDD[6](NDD[10][4])~=3144078948 then error(0x9665) end
+if kPx[6](kPx[10][3])~=1191412570 then error(0x5b3d) end
 
-mSyW=function(_OPSyb,_hDaq)
-if NDD[6](NDD[10][5])~=1664669895 then error(0xdab1) end
-local q5akO=Instance.new(((NDD[7]("WbWcqseReXeqWetAXAXAcVRfzcRsRc",(0x15),6))))
-q5akO.Texture=_hDaq.Texture or SzEi
-q5akO.Color=_hDaq.Color or ColorSequence.new(Color3.new((0x243-0x242),(0x8-0x7),(0x246-0x245)))
-q5akO.Size=CuArj(_hDaq.Size or NumberSequence.new((0x276-0x275)),w0Jd0.SizeMultiplier)
-if NDD[6](NDD[10][6])~=518886509 then error(0x80d5) end
-q5akO.Transparency=_hDaq.Transparency or NumberSequence.new((0x0-0x0))
-q5akO.Lifetime=_hDaq.Lifetime or NumberRange.new((0x11d-0x11c),(0x2f6-0x2f4))
-q5akO.Rate=_hDaq.Rate or((30+0xd4)-0xd4)
-if NDD[6](NDD[10][1])~=3845042939 then error(0xefef) end
-q5akO.Speed=_hDaq.Speed or NumberRange.new(((1+0x346)-0x346),(0x3*0x1+0x0))
-local U1Y=_hDaq.SpreadAngle or Vector2.new((0x21c-0x168),(0x110-0x5c))
-if(((1018*2962+4)%82)>=0x52)then end
-local _FQdgm=w0Jd0.RangeMultiplier
-q5akO.SpreadAngle=Vector2.new(
-math.clamp(U1Y.X*_FQdgm,(0x28a-0x28a),(0x28c8-0x2760)),
-math.clamp(U1Y.Y*_FQdgm,(0x222-0x222),((360+0x1f3)-0x1f3))
+rIO=function(QYLMB,eN4F)
+if(((2319*3317+3)%32)>=0x20)then end
+local QdaL=Instance.new(((kPx[7]("WfscGftfecDctYVcDcVcXcXfVfzcGG",(0x50),3))))
+QdaL.Texture=eN4F.Texture or _OSe8y
+QdaL.Color=eN4F.Color or ColorSequence.new(Color3.new((0xd3-0xd2),(0xbc-0xbb),(0x16-0x15)))
+if kPx[6](kPx[10][4])~=1624772393 then error(0x73fc) end
+QdaL.Size=oSSJ(eN4F.Size or NumberSequence.new((0x36f-0x36e)),duMOg.SizeMultiplier)
+QdaL.Transparency=eN4F.Transparency or NumberSequence.new((0x0-0x0))
+if kPx[6](kPx[10][5])~=1208147624 then error(0x8943) end
+QdaL.Lifetime=eN4F.Lifetime or NumberRange.new(((1+0x33e)-0x33e),((2+0x118)-0x118))
+QdaL.Rate=eN4F.Rate or(0xc1-0xa3)
+if(((2734*4074+4)%63)==0x28)then end
+QdaL.Speed=eN4F.Speed or NumberRange.new((0x17-0x16),((3+0xc6)-0xc6))
+local _uy87=eN4F.SpreadAngle or Vector2.new((0x143-0x8f),((180+0x27e)-0x27e))
+local yc54=duMOg.RangeMultiplier
+if(((4089*41+1)%24)==0x0)then end
+QdaL.SpreadAngle=Vector2.new(
+math.clamp(_uy87.X*yc54,((0+0xfb)-0xfb),(0x3d3-0x26b)),
+math.clamp(_uy87.Y*yc54,(0x236-0x236),(0x1d88-0x1c20))
 )
-if(((2520*3572+2)%73)>=0x49)then end
-q5akO.Rotation=_hDaq.Rotation or NumberRange.new((0x0-0x0),(0x298-0x130))
-if NDD[6](NDD[10][2])~=1980653244 then error(0xbe91) end
-q5akO.RotSpeed=_hDaq.RotSpeed or NumberRange.new(-(0x28*0x2+0xa),(0x21c-0x1c2))
-q5akO.Acceleration=_hDaq.Acceleration or Vector3.new((0x15a-0x15a),(0x1d2-0x1cf),(0x1f3-0x1f3))
-q5akO.Drag=_hDaq.Drag or(0x22e-0x22c)
-if(((3928*2155+2)%79)==0x43)then end
-q5akO.LightEmission=_hDaq.LightEmission or(0x14-0x13)
-if(((1302*3246+4)%45)==0x3)then end
-q5akO.LightInfluence=_hDaq.LightInfluence or(0x353-0x353)
-if(((2729*3752+4)%58)==0x28)then end
-q5akO.EmissionDirection=_hDaq.EmissionDirection or Enum.NormalId.Top
-if NDD[6](NDD[10][3])~=452822159 then error(0x6642) end
-q5akO.ZOffset=(0.2+0x0)
-q5akO.Parent=_OPSyb
-return q5akO
+if(((514*2366+2)%55)>=0x37)then end
+QdaL.Rotation=eN4F.Rotation or NumberRange.new((0x309-0x309),(0x1c20-0x1ab8))
+if kPx[6](kPx[10][6])~=539404022 then error(0x8c12) end
+QdaL.RotSpeed=eN4F.RotSpeed or NumberRange.new(-(0x17*0x2+0x2c),((90+0x279)-0x279))
+if(((3480*1726+3)%68)==0x41)then end
+QdaL.Acceleration=eN4F.Acceleration or Vector3.new(((0+0xbd)-0xbd),(0x5a-0x57),(0x12-0x12))
+QdaL.Drag=eN4F.Drag or(0x32c-0x32a)
+if(((755*2831+6)%53)==0xb)then end
+QdaL.LightEmission=eN4F.LightEmission or((1+0x122)-0x122)
+QdaL.LightInfluence=eN4F.LightInfluence or(0x13c-0x13c)
+if kPx[6](kPx[10][1])~=781179222 then error(0x557d) end
+QdaL.EmissionDirection=eN4F.EmissionDirection or Enum.NormalId.Top
+if kPx[6](kPx[10][2])~=2395263414 then error(0xca8f) end
+QdaL.ZOffset=(0.2+0x0)
+QdaL.Parent=QYLMB
+if kPx[6](kPx[10][3])~=1191412570 then error(0xad36) end
+return QdaL
 end
-if(((2142*2350+1)%37)==0x4)then end
-
-Rb0SB=function(k7u5,ZoT3r,hN1yc,_rvlMX)
-local XxK6=Instance.new(((NDD[7]("bDzVVcbtVDfAAqfWsDfz",(0xbd),1))))
-XxK6.Color=ZoT3r
-XxK6.Range=math.clamp((hN1yc or(0x2*0x2+0x8))*w0Jd0.RangeMultiplier,(0.1+0x1-0x1),(0x157-0x11b))
-XxK6.Brightness=_rvlMX or((2+0x21f)-0x21f)
-XxK6.Shadows=((0x0==0x1))
-if(((2822*2827+1)%59)>=0x3b)then end
-XxK6.Parent=k7u5
-return XxK6
+g3gUx=function(_pmr,_DUfJ,Vd3,_D5pQ)
+local I2j=Instance.new(((kPx[7]("XXsbXsqWDXVVDfRRVXzq",(0x43),1))))
+I2j.Color=_DUfJ
+I2j.Range=math.clamp((Vd3 or(0xc*0x1+0x0))*duMOg.RangeMultiplier,(0.1+0x1-0x1),(0x2a5-0x269))
+I2j.Brightness=_D5pQ or(0x1e-0x1c)
+I2j.Shadows=((2<1))
+I2j.Parent=_pmr
+if kPx[6](kPx[10][4])~=1624772393 then error(0x90bf) end
+return I2j
 end
-if(((945*1020+5)%76)>=0x4c)then end
-
-_tmM=function(GL7i,GivY,Q15WU,K1z,uQ7)
-local _Nztn5=Instance.new(((NDD[7]("bYVeAVAYGtGfsRsAWt",(0xe0),2))))
-_Nztn5.Adornee=GL7i
-if NDD[6](NDD[10][4])~=3144078948 then error(0x6e2f) end
-_Nztn5.FillColor=Q15WU
-_Nztn5.OutlineColor=K1z or Q15WU
-if(((3657*1477+5)%52)==0xa)then end
-_Nztn5.FillTransparency=uQ7 or(0.5+0x1-0x1)
-if NDD[6](NDD[10][5])~=1664669895 then error(0x1928) end
-_Nztn5.OutlineTransparency=(0x216-0x216)
-if(((989*3723+4)%60)==0x2a)then end
-_Nztn5.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop
-_Nztn5.Parent=GivY
-return _Nztn5
+_w8P=function(CX8QU,WGH,BzVu,ncg,_Zb19)
+if kPx[6](kPx[10][5])~=1208147624 then error(0xa661) end
+local Q7p1q=Instance.new(((kPx[7]("GcYsszscsbbfqDqADb",(0xa3),2))))
+Q7p1q.Adornee=CX8QU
+Q7p1q.FillColor=BzVu
+Q7p1q.OutlineColor=ncg or BzVu
+Q7p1q.FillTransparency=_Zb19 or(0.5*1.0)
+Q7p1q.OutlineTransparency=(0x69-0x69)
+Q7p1q.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop
+Q7p1q.Parent=WGH
+if(((3393*1557+1)%22)==0x4)then end
+return Q7p1q
 end
-hv40=function()
+QsYL=function()
+if kPx[6](kPx[10][6])~=539404022 then error(0x1da6) end
 return ColorSequence.new({
-ColorSequenceKeypoint.new((0.0*1.0),Color3.fromRGB((0xe*0x12+0x3),(0x213-0x1d7),(0x1a2-0x166))),
-ColorSequenceKeypoint.new((0.2*1.0),Color3.fromRGB((0x26*0x6+0x1b),(0x51*0x2+0x12),(0x0-0x0))),
-ColorSequenceKeypoint.new((0.4*1.0),Color3.fromRGB(((255+0xa)-0xa),(0x22dd-0x21de),(0x7*0x8+0x4))),
-ColorSequenceKeypoint.new((0.6+0x0),Color3.fromRGB((0x8ac-0x870),(0x135-0x36),(0x12a-0xb2))),
-ColorSequenceKeypoint.new((0.8*1.0),Color3.fromRGB((0x294-0x258),(0x13b0-0x12fc),(0x1d*0x8+0x17))),
-ColorSequenceKeypoint.new((1.0+0x1-0x1),Color3.fromRGB((0x28a-0x1c2),((80+0x281)-0x281),((255+0xd)-0xd))),
+ColorSequenceKeypoint.new((0.0+0x0),Color3.fromRGB((0x4c*0x2+0x67),(0xd*0x4+0x8),((60+0x12e)-0x12e))),
+ColorSequenceKeypoint.new((0.2+0x0),Color3.fromRGB((0x13ec-0x12ed),(0x27*0x4+0x18),(0x30f-0x30f))),
+ColorSequenceKeypoint.new((0.4*1.0),Color3.fromRGB((0x63*0x2+0x39),(0x3c*0x2+0x87),(0x8ac-0x870))),
+ColorSequenceKeypoint.new((0.6*1.0),Color3.fromRGB((0x23*0x1+0x19),((255+0x29f)-0x29f),(0xe88-0xe10))),
+ColorSequenceKeypoint.new((0.8+0x0),Color3.fromRGB(((60+0x382)-0x382),((180+0xc0)-0xc0),(0x3b3-0x2b4))),
+ColorSequenceKeypoint.new((1.0+0x1-0x1),Color3.fromRGB((0x1c*0x2+0x90),(0x16*0x2+0x24),(0x11*0xf+0x0))),
 })
 end
-if NDD[6](NDD[10][6])~=518886509 then error(0x973a) end
-
-_qs26={}
-if NDD[6](NDD[10][1])~=3845042939 then error(0xfb17) end
-
-UxjH=function(hrYq,s2Fv)
-if(((1951*379+5)%80)==0x15)then end
-s2Fv=s2Fv or{}
-if NDD[6](NDD[10][2])~=1980653244 then error(0x157b) end
-return function(_rY8K9)
-mSyW(_rY8K9,{
-Color=ColorSequence.new(hrYq),
+_s93={}
+I07aT=function(_o9DzN,TjzFa)
+if kPx[6](kPx[10][1])~=781179222 then error(0x3b63) end
+TjzFa=TjzFa or{}
+return function(lr2RK)
+rIO(lr2RK,{
+Color=ColorSequence.new(_o9DzN),
 Size=NumberSequence.new({
-NumberSequenceKeypoint.new(((0+0xe1)-0xe1),s2Fv.Size or(0.8*1.0)),
-NumberSequenceKeypoint.new((0x11b-0x11a),(0x153-0x153)),
+NumberSequenceKeypoint.new(((0+0x114)-0x114),TjzFa.Size or(0.8+0x1-0x1)),
+NumberSequenceKeypoint.new((0x18-0x17),(0x0-0x0)),
 }),
 Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new(((0+0x58)-0x58),s2Fv.StartAlpha or(0.1+0x0)),
-NumberSequenceKeypoint.new((0x1f-0x1e),((1+0x24c)-0x24c)),
+NumberSequenceKeypoint.new((0x172-0x172),TjzFa.StartAlpha or(0.1*1.0)),
+NumberSequenceKeypoint.new((0x13d-0x13c),(0x205-0x204)),
 }),
-Lifetime=s2Fv.Lifetime or NumberRange.new((0x177-0x176),(0xfb-0xf9)),
-Rate=s2Fv.Rate or(0x3e8-0x3b6),
-Speed=s2Fv.Speed or NumberRange.new((0x2a1-0x29e),(0x168-0x161)),
-Acceleration=s2Fv.Acceleration or Vector3.new((0x75-0x75),((8+0x219)-0x219),(0x7e-0x7e)),
-Drag=s2Fv.Drag or(0x2*0x1+0x0),
+Lifetime=TjzFa.Lifetime or NumberRange.new((0x19f-0x19e),(0x2e-0x2c)),
+Rate=TjzFa.Rate or((50+0x1ff)-0x1ff),
+Speed=TjzFa.Speed or NumberRange.new((0x3*0x1+0x0),(0xfc-0xf5)),
+Acceleration=TjzFa.Acceleration or Vector3.new((0x96-0x96),(0x4*0x2+0x0),((0+0x213)-0x213)),
+Drag=TjzFa.Drag or(0x1a-0x18),
 })
-if(((1667*2829+1)%51)>=0x33)then end
-if s2Fv.Light~=((not(0x0==0x0)))then
-Rb0SB(_rY8K9,hrYq,s2Fv.Range or(0x4*0x2+0x4),s2Fv.Brightness or(0x20-0x1e))
+if TjzFa.Light~=(((0x1-0x1)==0x2))then
+g3gUx(lr2RK,_o9DzN,TjzFa.Range or(0x114-0x108),TjzFa.Brightness or(0x2*0x1+0x0))
 end
 end
 end
-zm9i=function(DKzL,_P6S2,OCBaX)
-return function(VUk6m)
-if(((2085*1562+4)%65)==0x21)then end
-Rb0SB(VUk6m,DKzL,_P6S2 or(0x4*0x4+0x0),OCBaX or(0x200-0x1fd))
-mSyW(VUk6m,{
-Color=ColorSequence.new(DKzL),
+if kPx[6](kPx[10][2])~=2395263414 then error(0x15a5) end
+
+UAL=function(_cxHu,Hw1W,CvGC)
+return function(_u2jeG)
+if(((250*1951+5)%37)==0x24)then end
+g3gUx(_u2jeG,_cxHu,Hw1W or(0x60-0x50),CvGC or((3+0xa8)-0xa8))
+if kPx[6](kPx[10][3])~=1191412570 then error(0xb3e0) end
+rIO(_u2jeG,{
+Color=ColorSequence.new(_cxHu),
 Size=NumberSequence.new({
-NumberSequenceKeypoint.new((0x7a-0x7a),(1.6+0x1-0x1)),
-NumberSequenceKeypoint.new((0x7f-0x7e),(0x23d-0x23d)),
+NumberSequenceKeypoint.new((0x0-0x0),(1.6*1.0)),
+NumberSequenceKeypoint.new((0xf5-0xf4),(0x2d-0x2d)),
 }),
 Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new((0x214-0x214),(0.6+0x0)),
-NumberSequenceKeypoint.new((0x219-0x218),(0x1e-0x1d)),
+NumberSequenceKeypoint.new((0x1d8-0x1d8),(0.6+0x1-0x1)),
+NumberSequenceKeypoint.new((0x22-0x21),(0x7-0x6)),
 }),
 Lifetime=NumberRange.new((0.6+0x1-0x1),(1.2+0x0)),
-Rate=(0x2ec-0x2d6),
+Rate=(0x61-0x4b),
 Speed=NumberRange.new((0.3+0x0),(1.2+0x0)),
-Acceleration=Vector3.new((0x180-0x180),(0.5+0x1-0x1),(0x371-0x371)),
-Drag=(0x1dc-0x1d4),
+Acceleration=Vector3.new((0x0-0x0),(0.5+0x0),(0x140-0x140)),
+Drag=(0x3*0x2+0x2),
 })
 end
 end
-_qs26[((NDD[7]("DstbRfVWtXYGAGWRYbscGVfW",(0x36),1)))]=UxjH(Color3.fromRGB(((255+0x1d3)-0x1d3),((140+0x155)-0x155),(0x186-0x186)))
-_qs26[((NDD[7]("zfARGXDGfWGGbGsRYAVsfVWG",(0x2e),4)))]=UxjH(Color3.fromRGB((0x1d*0x2+0x70),((70+0x2d3)-0x2d3),(0x18*0xa+0xf)))
-_qs26[((NDD[7]("ecXADGteRAVbzscsGczzzRsq",(0x32),6)))]=UxjH(Color3.fromRGB((0x18e7-0x17e8),(0x1932-0x185b),(0x29d-0x29d)))
-if(((1789*726+2)%94)>=0x5e)then end
+if(((1036*1899+5)%66)==0x41)then end
 
-_qs26[((NDD[7]("sceYeVfXXDeXYXefctWcteRX",(0x86),4)))]=UxjH(Color3.fromRGB(((0+0xa5)-0xa5),(0x3d6-0x340),(0x112-0x13)))
-if(((3065*1208+5)%28)==0x1b)then end
+_s93[((kPx[7]("qsGqcbqcttzceXztWDDGzetc",(0x79),5)))]=I07aT(Color3.fromRGB(((255+0x334)-0x334),(0x11*0x2+0x6a),(0x25c-0x25c)))
+if kPx[6](kPx[10][4])~=1624772393 then error(0x7078) end
 
-_qs26[((NDD[7]("XczRzzctAzbtRtbsAezXVqst",(0xf5),4)))]=UxjH(Color3.fromRGB((0x0-0x0),(0x1ee1-0x1de2),(0x1248-0x11d0)))
-_qs26[((NDD[7]("AVVXztGsAXDRAefebVfzsRVW",(0x94),2)))]=UxjH(Color3.fromRGB((0x333-0x234),(0x12*0x2+0xe),(0xe*0x3+0x8)))
-_qs26[((NDD[7]("WeAVffYVsDGfYXGXfceAfVAV",(0x62),5)))]=UxjH(Color3.fromRGB((0x27*0x6+0x15),((105+0x198)-0x198),((180+0x2a8)-0x2a8)))
-_qs26[((NDD[7]("bGqtqAGeeWYRAGWGesAtYeYe",(0xbe),5)))]=UxjH(Color3.fromRGB((0x249-0x249),((255+0x369)-0x369),((230+0x304)-0x304)))
-if NDD[6](NDD[10][3])~=452822159 then error(0xa75c) end
+_s93[((kPx[7]("YqGfttbeYffGsWXWcqqVqDYz",(0x5d),2)))]=I07aT(Color3.fromRGB((0xf*0xb+0x5),((70+0x13b)-0x13b),(0x8f7-0x7f8)))
+if kPx[6](kPx[10][5])~=1208147624 then error(0x9774) end
 
-_qs26[((NDD[7]("bqGffzVsYqfRAsYzqGGfWAes",(0x4f),4)))]=function(Ko1z)
-if(((1394*2264+4)%88)==0x13)then end
-mSyW(Ko1z,{
-Color=hv40(),
+_s93[((kPx[7]("XWGAGeAWbzDebzqtteWWftqe",(0x80),3)))]=I07aT(Color3.fromRGB(((255+0x4)-0x4),(0x25f-0x188),(0x2d0-0x2d0)))
+_s93[((kPx[7]("DDtWtXRtAAWYReWezVVfWtAt",(0xa),5)))]=I07aT(Color3.fromRGB((0x197-0x197),(0x21*0x2+0x54),(0x1e7-0xe8)))
+if kPx[6](kPx[10][6])~=539404022 then error(0x9115) end
+
+_s93[((kPx[7]("GRXGfebRYeftbAcbYqssfYYR",(0xdc),5)))]=I07aT(Color3.fromRGB((0x34f-0x34f),((255+0x2c9)-0x2c9),(0xd20-0xca8)))
+if kPx[6](kPx[10][1])~=781179222 then error(0x894d) end
+
+_s93[((kPx[7]("ztWbGqWzfbsYcXtXqtGGsYDe",(0xdd),6)))]=I07aT(Color3.fromRGB((0xe*0x12+0x3),(0x44-0x12),(0x4*0x2+0x2a)))
+if(((1187*2050+6)%75)==0xf)then end
+
+_s93[((kPx[7]("tWRWXqfVbzqVGzfzYYXcGVcV",(0x61),1)))]=I07aT(Color3.fromRGB((0x7*0x24+0x3),(0x1e*0x3+0xf),(0x38*0x2+0x44)))
+if kPx[6](kPx[10][2])~=2395263414 then error(0xb848) end
+
+_s93[((kPx[7]("qVefstAcWsWDbqAzVbARffYW",(0xd7),3)))]=I07aT(Color3.fromRGB((0x0-0x0),(0x2d0-0x1d1),(0x1a7-0xc1)))
+_s93[((kPx[7]("bWVbAeDqezVcXzeqeeVbezYc",(0x18),3)))]=function(Sy5)
+if(((1866*2327+3)%12)==0x6)then end
+rIO(Sy5,{
+Color=QsYL(),
 Size=NumberSequence.new({
-NumberSequenceKeypoint.new(((0+0x166)-0x166),(0.9+0x1-0x1)),
-NumberSequenceKeypoint.new((0x19f-0x19e),(0x139-0x139)),
+NumberSequenceKeypoint.new((0x0-0x0),(0.9+0x1-0x1)),
+NumberSequenceKeypoint.new(((1+0xd1)-0xd1),(0x16e-0x16e)),
 }),
 Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new((0x0-0x0),(0.1+0x0)),
-NumberSequenceKeypoint.new((0x2f2-0x2f1),((1+0xf9)-0xf9)),
+NumberSequenceKeypoint.new((0x28b-0x28b),(0.1+0x0)),
+NumberSequenceKeypoint.new((0x2ae-0x2ad),(0xd-0xc)),
 }),
-Lifetime=NumberRange.new((0x25-0x24),(0x2*0x1+0x0)),
-Rate=(0x16*0x2+0x10),
-Speed=NumberRange.new((0x2e4-0x2e1),(0x3*0x2+0x1)),
-Acceleration=Vector3.new((0x0-0x0),(0x8*0x1+0x0),(0x0-0x0)),
-Drag=(0x2dd-0x2db),
+Lifetime=NumberRange.new((0x227-0x226),(0x48-0x46)),
+Rate=((60+0x2ec)-0x2ec),
+Speed=NumberRange.new((0xf6-0xf3),(0x12b-0x124)),
+Acceleration=Vector3.new((0x1ff-0x1ff),(0x4*0x2+0x0),((0+0x1d3)-0x1d3)),
+Drag=(0x1ea-0x1e8),
 })
-Rb0SB(Ko1z,Color3.fromRGB((0x11*0x2+0xdd),(0x7f*0x2+0x1),(0x25da-0x24db)),(0x22c-0x21e),(0x7c-0x7a))
+g3gUx(Sy5,Color3.fromRGB((0xdf2-0xcf3),(0x184-0x85),(0xc*0x15+0x3)),((14+0x134)-0x134),((2+0xab)-0xab))
 end
-_qs26[((NDD[7]("sAfDtffVfYcDefWfzRcXtbDW",(0x81),6)))]=zm9i(Color3.fromRGB(((255+0x2ae)-0x2ae),(0x8*0x2+0xef),(0x3a1-0x2a2)),(0x6*0x2+0x6),((4+0x214)-0x214))
-if(((652*1043+4)%49)==0x26)then end
+_s93[((kPx[7]("bYVqDXqczbVcXYWDWeDcAYWz",(0xbe),4)))]=UAL(Color3.fromRGB((0x75*0x2+0x15),(0x1b*0x9+0xc),(0xbf4-0xaf5)),((18+0x15d)-0x15d),(0x48-0x44))
+_s93[((kPx[7]("GYqcGGsqcDYqeGttWsRqAVVY",(0xa5),1)))]=UAL(Color3.fromRGB(((255+0x272)-0x272),((150+0x36b)-0x36b),(0x133-0x133)),(0x3*0x2+0xa),(0x2*0x1+0x1))
+if kPx[6](kPx[10][3])~=1191412570 then error(0x7772) end
 
-_qs26[((NDD[7]("eXeqDztttDbqzzczAYzbDesD",(0x38),6)))]=zm9i(Color3.fromRGB((0x1f*0x2+0xc1),(0x45*0x2+0xc),(0xd3-0xd3)),(0x2*0x2+0xc),(0x114-0x111))
-_qs26[((NDD[7]("eceeDDtXtbbezDcDAWDGbfsV",(0x37),6)))]=zm9i(Color3.fromRGB((0x3d*0x2+0x30),((70+0x227)-0x227),(0x113-0x14)),(0x159-0x149),(0x237-0x234))
-_qs26[((NDD[7]("tWXtYscqRGqtXszseczzDDtV",(0x9),2)))]=zm9i(Color3.fromRGB((0x33f-0x33f),(0x26*0x3+0x24),(0xf*0x2+0xe1)),(0x1e2-0x1d2),((3+0x64)-0x64))
-if(((1812*1878+2)%44)==0x15)then end
+_s93[((kPx[7]("GqqWXzYsVDXssqRRRzbsVqRt",(0x91),4)))]=UAL(Color3.fromRGB((0x250-0x1a6),(0x992-0x94c),((255+0x1f5)-0x1f5)),(0x1c0-0x1b0),(0x367-0x364))
+_s93[((kPx[7]("RfADVYzeeARbWtXDqeYbbtbz",(0x22),1)))]=UAL(Color3.fromRGB((0x134-0x134),(0x21b-0x185),(0x39e-0x29f)),(0x4*0x4+0x0),(0x220-0x21d))
+if(((1573*4024+3)%63)==0x3b)then end
 
-_qs26[((NDD[7]("AeWqWWfVWDqffRWbWGsfWRWc",(0x4a),5)))]=zm9i(Color3.fromRGB((0x175-0x175),(0x57*0x2+0x51),(0x528-0x4b0)),(0xe*0x1+0x2),(0x237-0x234))
-_qs26[((NDD[7]("bzYYYffzYbetWtsWGcqAGAbX",(0x6f),1)))]=zm9i(Color3.fromRGB((0x26*0x6+0x1b),((50+0x2d1)-0x2d1),(0x2d9-0x2a7)),(0x31c-0x30c),(0x18-0x15))
-_qs26[((NDD[7]("qVRAzAeVDfRVtGbqbeXVbGVc",(0xcc),4)))]=zm9i(Color3.fromRGB((0xc5-0xc5),(0x1f*0x8+0x7),(0x816-0x730)),(0x7*0x2+0x2),(0x2f8-0x2f5))
-if(((4069*739+5)%95)==0x13)then end
+_s93[((kPx[7]("bWbGccRRDtzbqsqRGeefVsRA",(0xb4),3)))]=UAL(Color3.fromRGB((0x2ea-0x2ea),(0x16*0x2+0xd3),(0x528-0x4b0)),(0x2*0x2+0xc),(0x6e-0x6b))
+if kPx[6](kPx[10][4])~=1624772393 then error(0x52b7) end
 
-_qs26[((NDD[7]("qeeYDceqtRbYzGRcAsDzVXsc",(0x3a),6)))]=function(dAWC)
-if NDD[6](NDD[10][4])~=3144078948 then error(0x3993) end
-local _mbO=Rb0SB(dAWC,Color3.fromRGB((0x1fe-0xff),(0x0-0x0),(0x34a-0x34a)),((18+0x2cc)-0x2cc),(0x4*0x1+0x0))
-mSyW(dAWC,{
-Color=hv40(),
+_s93[((kPx[7]("WqtYbetbfVqYseGeDcssqbVR",(0xbb),6)))]=UAL(Color3.fromRGB(((255+0x30d)-0x30d),(0x9*0x2+0x20),(0x4b0-0x47e)),(0xd*0x1+0x3),(0xa-0x7))
+_s93[((kPx[7]("GYXsDsYYeXXYsbRVRRbYVbRW",(0x90),4)))]=UAL(Color3.fromRGB((0x0-0x0),(0xf*0x11+0x0),(0x15*0x2+0xbc)),(0x7*0x2+0x2),((3+0x25a)-0x25a))
+if(((3789*130+6)%14)==0x7)then end
+
+_s93[((kPx[7]("stGVYAXefXGGXAfffRqecbcz",(0xed),5)))]=function(mSpT)
+local Xbs=g3gUx(mSpT,Color3.fromRGB((0x1ce3-0x1be4),(0x0-0x0),(0x354-0x354)),(0xe*0x1+0x4),(0x2*0x2+0x0))
+rIO(mSpT,{
+Color=QsYL(),
 Size=NumberSequence.new({
-NumberSequenceKeypoint.new((0x351-0x351),(1.6*1.0)),
-NumberSequenceKeypoint.new((0x301-0x300),(0x16f-0x16f)),
+NumberSequenceKeypoint.new(((0+0x2e5)-0x2e5),(1.6+0x0)),
+NumberSequenceKeypoint.new((0x2f6-0x2f5),(0x2ca-0x2ca)),
 }),
 Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new(((0+0x169)-0x169),(0.6+0x0)),
-NumberSequenceKeypoint.new(((1+0x15d)-0x15d),((1+0x200)-0x200)),
+NumberSequenceKeypoint.new((0x1e1-0x1e1),(0.6+0x0)),
+NumberSequenceKeypoint.new(((1+0x1cf)-0x1cf),(0x21-0x20)),
 }),
-Lifetime=NumberRange.new((0.6+0x1-0x1),(1.2+0x1-0x1)),
-Rate=(0xb*0x2+0x0),
-Speed=NumberRange.new((0.3*1.0),(1.2*1.0)),
-Drag=(0x384-0x37c),
+Lifetime=NumberRange.new((0.6+0x0),(1.2*1.0)),
+Rate=(0x1b0-0x19a),
+Speed=NumberRange.new((0.3*1.0),(1.2+0x0)),
+Drag=((8+0x1ff)-0x1ff),
 })
+if kPx[6](kPx[10][5])~=1208147624 then error(0x662e) end
 task.spawn(function()
-local ylPYH=(0x0-0x0)
-while dAWC.Parent do
-ylPYH=(NDD[9])({16,1,12,1,8,12,2,17},{(0.01+0x1-0x1),(0x100-0xff)},ylPYH)
-_mbO.Color=Color3.fromHSV(ylPYH,(0xda-0xd9),(0x9-0x8))
-task.wait((0.05+0x1-0x1))
-end
-end)
-end
-if(((1993*3918+4)%50)>=0x32)then end
-
-_qs26[((NDD[7]("VeXzRGbAtARGbXtsRGGfqeee",(0xb2),5)))]=function(vbZAO)
-if(((2672*1883+3)%93)==0x1a)then end
-mSyW(vbZAO,{
-Color=ColorSequence.new({
-ColorSequenceKeypoint.new(((0+0x370)-0x370),Color3.fromRGB(((255+0x65)-0x65),(0x8*0x2+0xe0),(0x21c-0x186))),
-ColorSequenceKeypoint.new((0.4*1.0),Color3.fromRGB((0xa*0x2+0xeb),(0x33*0x2+0x26),(0x6b-0x6b))),
-ColorSequenceKeypoint.new(((1+0x17f)-0x17f),Color3.fromRGB(((130+0x169)-0x169),(0xa*0x2+0x0),(0x1c2-0x1c2))),
-}),
-Size=NumberSequence.new({
-NumberSequenceKeypoint.new((0x18f-0x18f),(1.8+0x0)),
-NumberSequenceKeypoint.new((0x2af-0x2ae),((0+0x231)-0x231)),
-}),
-Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new((0x0-0x0),(0.15+0x1-0x1)),
-NumberSequenceKeypoint.new((0x5-0x4),(0x240-0x23f)),
-}),
-Lifetime=NumberRange.new((0.6*1.0),(1.1+0x0)),
-Rate=(0xa1-0x47),
-Speed=NumberRange.new((0x1e-0x1c),((5+0x25d)-0x25d)),
-SpreadAngle=Vector2.new((0x5*0x5+0x0),(0x186-0x16d)),
-Acceleration=Vector3.new((0x1ce-0x1ce),((12+0xe5)-0xe5),(0xba-0xba)),
-Drag=(0x277-0x276),
-})
-Rb0SB(vbZAO,Color3.fromRGB(((255+0x225)-0x225),(0x12*0x6+0xc),(0x339-0x339)),(0x15f-0x14b),(0x2*0x2+0x1))
-end
-if NDD[6](NDD[10][5])~=1664669895 then error(0xdf0a) end
-
-_qs26[((NDD[7]("qVscqGAAtVDDVqAsDXDtAecW",(0x8c),3)))]=function(bLe0A)
-mSyW(bLe0A,{
-Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0x17a-0x17a),Color3.fromRGB((0x19e6-0x18e7),(0x28a-0x18b),(0x358-0x259))),
-ColorSequenceKeypoint.new(((1+0x24b)-0x24b),Color3.fromRGB((0x2c*0x2+0x20),(0x6*0x2+0xbc),(0x9*0x1c+0x3))),
-}),
-Size=NumberSequence.new({
-NumberSequenceKeypoint.new((0x19c-0x19c),(0.9*1.0)),
-NumberSequenceKeypoint.new(((1+0xab)-0xab),(0x18c-0x18c)),
-}),
-Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new((0x0-0x0),(0.2+0x1-0x1)),
-NumberSequenceKeypoint.new((0x2d5-0x2d4),(0xe5-0xe4)),
-}),
-Lifetime=NumberRange.new(((1+0x34f)-0x34f),(0x30a-0x308)),
-Rate=(0x12e-0x101),
-Speed=NumberRange.new(((1+0xf)-0xf),(0x2e7-0x2e4)),
-Acceleration=Vector3.new((0x2a3-0x2a3),-(0x2*0x1+0x0),(0x2b6-0x2b6)),
-Drag=((3+0x105)-0x105),
-})
-if(((2055*2613+1)%95)==0x55)then end
-Rb0SB(bLe0A,Color3.fromRGB((0x118-0x8c),(0x41a-0x348),((255+0x346)-0x346)),(0x3*0x2+0xa),((3+0x141)-0x141))
-end
-if(((3361*2141+6)%90)==0xa)then end
-
-_qs26[((NDD[7]("fztVetYDXWtXWzRVtYqzRszY",(0x99),4)))]=function(_lw1)
-if NDD[6](NDD[10][6])~=518886509 then error(0xb9cd) end
-mSyW(_lw1,{
-Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0x2ab-0x2ab),Color3.fromRGB((0x6a*0x2+0x2b),((255+0x82)-0x82),((255+0x271)-0x271))),
-ColorSequenceKeypoint.new((0.5+0x1-0x1),Color3.fromRGB((0x15e0-0x1554),((200+0x27f)-0x27f),(0x4f*0x2+0x61))),
-ColorSequenceKeypoint.new((0xb4-0xb3),Color3.fromRGB((0x203-0x1c7),(0x189-0x111),((255+0x373)-0x373))),
-}),
-Size=NumberSequence.new({
-NumberSequenceKeypoint.new(((0+0x124)-0x124),(1.2+0x0)),
-NumberSequenceKeypoint.new((0x1fb-0x1fa),((0+0x380)-0x380)),
-}),
-Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new((0x155-0x155),(0x0-0x0)),
-NumberSequenceKeypoint.new((0x1c-0x1b),(0x27-0x26)),
-}),
-Lifetime=NumberRange.new((0.15+0x1-0x1),(0.4+0x1-0x1)),
-Rate=(0x16*0x5+0xa),
-Speed=NumberRange.new((0x2*0x3+0x0),((14+0x8)-0x8)),
-Acceleration=Vector3.new((0x34f-0x34f),(0x130-0x130),((0+0x13f)-0x13f)),
-Drag=(0x3*0x1+0x1),
-RotSpeed=NumberRange.new(-(0x4a*0x2+0xd4),((360+0xae)-0xae)),
-})
-Rb0SB(_lw1,Color3.fromRGB((0x19c-0x124),(0xe*0xc+0xc),(0x53*0x2+0x59)),((20+0x16b)-0x16b),(0x2e0-0x2db))
-end
-_qs26[((NDD[7]("YsAVAWqtVWbcRVzbbqDtcGXY",(0xc6),1)))]=function(_yY6i)
-mSyW(_yY6i,{
-Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0x1fd-0x1fd),Color3.fromRGB((0x1f4-0xf5),(0x24*0x2+0xb7),(0x28*0x5+0x14))),
-ColorSequenceKeypoint.new(((1+0x139)-0x139),Color3.fromRGB(((180+0x30e)-0x30e),(0x48*0x2+0x4c),(0x50*0x2+0x5f))),
-}),
-Size=NumberSequence.new({
-NumberSequenceKeypoint.new(((0+0x179)-0x179),(0.4+0x0)),
-NumberSequenceKeypoint.new((0.5+0x1-0x1),(1.0+0x1-0x1)),
-NumberSequenceKeypoint.new((0x24-0x23),(0x0-0x0)),
-}),
-Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new((0x0-0x0),(0x278-0x278)),
-NumberSequenceKeypoint.new((0.5+0x0),(0.2+0x0)),
-NumberSequenceKeypoint.new((0x4c-0x4b),(0xe2-0xe1)),
-}),
-Lifetime=NumberRange.new((0.8+0x0),(1.8+0x0)),
-Rate=(0x532-0x4ec),
-Speed=NumberRange.new((0.5+0x0),(0x37c-0x37a)),
-Acceleration=Vector3.new((0x19e-0x19e),((2+0x174)-0x174),(0x26a-0x26a)),
-Drag=(0x2*0x2+0x0),
-})
-Rb0SB(_yY6i,Color3.fromRGB(((255+0x61)-0x61),(0x269-0x16a),((200+0x11f)-0x11f)),(0x18f-0x183),(0x2*0x1+0x0))
-end
-_qs26[((NDD[7]("VfRzXWbXteRXbVeqqDGqqeYe",(0x35),5)))]=function(cMBEZ)
-mSyW(cMBEZ,{
-Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0xc3-0xc3),Color3.fromRGB((0x26*0x1+0x16),(0xa*0x6+0x0),(0x1ea-0x1a4))),
-ColorSequenceKeypoint.new((0x18a-0x189),Color3.fromRGB((0x4b-0x3c),(0x3*0x2+0x9),(0x258-0x244))),
-}),
-Size=NumberSequence.new({
-NumberSequenceKeypoint.new((0x51-0x51),(1.2*1.0)),
-NumberSequenceKeypoint.new(((1+0xe8)-0xe8),(3.5*1.0)),
-}),
-Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new((0x29a-0x29a),(0.4+0x0)),
-NumberSequenceKeypoint.new((0x1c-0x1b),(0x27a-0x279)),
-}),
-Lifetime=NumberRange.new((1.5+0x1-0x1),(2.5+0x0)),
-Rate=(0x5*0x2+0x14),
-Speed=NumberRange.new((0x189-0x188),(2.5+0x0)),
-Acceleration=Vector3.new((0x126-0x126),(0x20-0x1c),((0+0x11)-0x11)),
-Drag=(0x1f7-0x1f4),
-LightEmission=(0x2ac-0x2ac),
-})
-end
-if(((305*2418+1)%47)==0xc)then end
-
-_qs26[((NDD[7]("RAbGbszDftAXDcGzAGbRYqsG",(0x19),4)))]=function(_S4A)
-if NDD[6](NDD[10][1])~=3845042939 then error(0x2117) end
-mSyW(_S4A,{
-Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0xf3-0xf3),Color3.fromRGB((0x20*0x2+0x38),(0x7f8-0x6f9),(0x45*0x2+0x52))),
-ColorSequenceKeypoint.new((0x2f8-0x2f7),Color3.fromRGB(((0+0x384)-0x384),(0x48*0x2+0x10),(0x1d*0x4+0x4))),
-}),
-Size=NumberSequence.new({
-NumberSequenceKeypoint.new((0x338-0x338),(1.4+0x0)),
-NumberSequenceKeypoint.new((0x23a-0x239),(0xa6-0xa6)),
-}),
-Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new((0x0-0x0),(0.5+0x1-0x1)),
-NumberSequenceKeypoint.new(((1+0x16a)-0x16a),(0x9-0x8)),
-}),
-Lifetime=NumberRange.new((1.2*1.0),(2.2+0x0)),
-Rate=(0x5*0x2+0xf),
-Speed=NumberRange.new((0.5*1.0),(1.5*1.0)),
-Acceleration=Vector3.new((0xf1-0xf1),((3+0x376)-0x376),(0x41-0x41)),
-Drag=(0x2*0x2+0x1),
-})
-Rb0SB(_S4A,Color3.fromRGB((0x25*0x2+0x6),(0x1e*0x2+0xc3),(0xfa0-0xed8)),((16+0xe6)-0xe6),(0x2*0x1+0x1))
-end
-if(((2263*1182+6)%42)==0x1a)then end
-
-_qs26[((NDD[7]("bVGfzssXGWDqGWYfVzfcYcAf",(0x87),2)))]=function(X0B)
-mSyW(X0B,{
-Color=ColorSequence.new({
-ColorSequenceKeypoint.new((0x29f-0x29f),Color3.fromRGB((0x295-0x196),(0x25*0x2+0x74),((220+0x66)-0x66))),
-ColorSequenceKeypoint.new((0x268-0x267),Color3.fromRGB(((255+0x182)-0x182),(0xc*0xa+0x0),((180+0x36d)-0x36d))),
-}),
-Size=NumberSequence.new({
-NumberSequenceKeypoint.new((0x127-0x127),(0.6+0x0)),
-NumberSequenceKeypoint.new((0xf6-0xf5),(0.3*1.0)),
-}),
-Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new((0x113-0x113),(0.1+0x0)),
-NumberSequenceKeypoint.new(((1+0x299)-0x299),(0xf6-0xf5)),
-}),
-Lifetime=NumberRange.new((0x13f-0x13d),(3.5+0x0)),
-Rate=(0xfe-0xe0),
-Speed=NumberRange.new((0.5+0x1-0x1),(1.5*1.0)),
-Acceleration=Vector3.new((0x0-0x0),-(0x6c-0x69),(0x15f-0x15f)),
-Drag=((1+0x15a)-0x15a),
-})
-end
-_qs26[((NDD[7]("cDcteWDtzztWzfVfcRAXGcRV",(0xd8),2)))]=function(_Sj2Bb,XyyL)
-_tmM(XyyL,_Sj2Bb.Parent,Color3.fromRGB((0x1fe-0xff),(0x69*0x2+0x5),(0x15c-0x15c)),Color3.fromRGB((0x6*0x2+0xf3),((255+0x358)-0x358),(0x15*0x8+0xc)),(0.45+0x0))
-if(((2776*1104+2)%85)>=0x55)then end
-Rb0SB(_Sj2Bb,Color3.fromRGB(((255+0x12a)-0x12a),((215+0x2f5)-0x2f5),(0x2a6-0x2a6)),(0x1f8-0x1ea),(0x84-0x82))
-end
-_qs26[((NDD[7]("GtsDWAGDfXeAWXfsXcYbWAcq",(0xb2),6)))]=function(fC4,uD0xY)
-if NDD[6](NDD[10][2])~=1980653244 then error(0x25d5) end
-local L9IZL=_tmM(uD0xY,fC4.Parent,Color3.fromRGB((0x382-0x382),(0x110-0x11),(0x1c*0x9+0x3)),Color3.fromRGB(((255+0x242)-0x242),(0x81-0x81),((255+0x274)-0x274)),(0.5*1.0))
-task.spawn(function()
-local tYy=(0x30c-0x30c)
-while L9IZL.Parent do
-tYy=(NDD[9])({16,1,12,1,8,12,2,17},{(0.01+0x1-0x1),((1+0x1d7)-0x1d7)},tYy)
-L9IZL.FillColor=Color3.fromHSV(tYy,((1+0x347)-0x347),(0x2ce-0x2cd))
-L9IZL.OutlineColor=Color3.fromHSV((tYy+(0.5+0x0))%((1+0x286)-0x286),(0x10-0xf),(0x143-0x142))
+local YNyCf=(0x100-0x100)
+while mSpT.Parent do
+YNyCf=(kPx[9])({5,1,12,1,4,12,2,14},{(0.01+0x0),(0xca-0xc9)},YNyCf)
+Xbs.Color=Color3.fromHSV(YNyCf,(0x33e-0x33d),(0x11-0x10))
 task.wait((0.05+0x0))
 end
 end)
-Rb0SB(fC4,Color3.fromRGB((0x2c2-0x2c2),(0x27d8-0x26d9),(0x8f7-0x7f8)),(0x6*0x2+0x2),(0x171-0x16f))
 end
-_qs26[((NDD[7]("VfXeqRAfebqAsRscfYeGsDse",(0x5f),1)))]=function(KAYc)
-mSyW(KAYc,{
+_s93[((kPx[7]("qAADVYXzAsRADRWWRYeRWctY",(0xc8),4)))]=function(vgSS)
+if kPx[6](kPx[10][6])~=539404022 then error(0x1ebb) end
+rIO(vgSS,{
 Color=ColorSequence.new({
-ColorSequenceKeypoint.new(((0+0x227)-0x227),Color3.fromRGB(((140+0x2df)-0x2df),(0x78-0x3c),(0x47*0x2+0x71))),
-ColorSequenceKeypoint.new((0x109-0x108),Color3.fromRGB(((40+0xec)-0xec),((0+0x15)-0x15),((80+0x13b)-0x13b))),
+ColorSequenceKeypoint.new((0x0-0x0),Color3.fromRGB((0x19*0x2+0xcd),(0xa50-0x960),(0x3f5-0x35f))),
+ColorSequenceKeypoint.new((0.4*1.0),Color3.fromRGB((0x79*0x2+0xd),(0x2*0x2+0x88),(0x2f5-0x2f5))),
+ColorSequenceKeypoint.new((0x1b8-0x1b7),Color3.fromRGB((0xf3c-0xeba),(0x244-0x230),(0x310-0x310))),
 }),
 Size=NumberSequence.new({
-NumberSequenceKeypoint.new((0x24f-0x24f),(1.6+0x0)),
-NumberSequenceKeypoint.new((0x85-0x84),(0x273-0x273)),
+NumberSequenceKeypoint.new((0x2f1-0x2f1),(1.8+0x1-0x1)),
+NumberSequenceKeypoint.new(((1+0x37b)-0x37b),(0x226-0x226)),
+}),
+Transparency=NumberSequence.new({
+NumberSequenceKeypoint.new(((0+0x23b)-0x23b),(0.15+0x1-0x1)),
+NumberSequenceKeypoint.new(((1+0x322)-0x322),(0x24-0x23)),
+}),
+Lifetime=NumberRange.new((0.6*1.0),(1.1+0x1-0x1)),
+Rate=((90+0x1c1)-0x1c1),
+Speed=NumberRange.new((0x2*0x1+0x0),(0x324-0x31f)),
+SpreadAngle=Vector2.new((0x271-0x258),(0x7*0x2+0xb)),
+Acceleration=Vector3.new((0x1d2-0x1d2),(0x3*0x2+0x6),(0xb-0xb)),
+Drag=((1+0x264)-0x264),
+})
+g3gUx(vgSS,Color3.fromRGB((0x1d8-0xd9),(0x17*0x2+0x4a),(0x35f-0x35f)),(0x17a-0x166),(0xc8-0xc3))
+end
+_s93[((kPx[7]("cteqDeDsVtccsWXqsefsstfc",(0x28),3)))]=function(_cGB)
+rIO(_cGB,{
+Color=ColorSequence.new({
+ColorSequenceKeypoint.new((0x1d-0x1d),Color3.fromRGB((0x57*0x2+0x51),(0xaf5-0x9f6),(0x14eb-0x13ec))),
+ColorSequenceKeypoint.new((0xf1-0xf0),Color3.fromRGB((0x28*0x3+0x0),((200+0x169)-0x169),(0x135-0x36))),
+}),
+Size=NumberSequence.new({
+NumberSequenceKeypoint.new((0x188-0x188),(0.9+0x1-0x1)),
+NumberSequenceKeypoint.new((0x19e-0x19d),(0x279-0x279)),
+}),
+Transparency=NumberSequence.new({
+NumberSequenceKeypoint.new((0x2b1-0x2b1),(0.2+0x1-0x1)),
+NumberSequenceKeypoint.new(((1+0x1ff)-0x1ff),(0x2db-0x2da)),
+}),
+Lifetime=NumberRange.new((0x2d5-0x2d4),(0x6-0x4)),
+Rate=(0x1d*0x1+0x10),
+Speed=NumberRange.new((0x237-0x236),(0xaf-0xac)),
+Acceleration=Vector3.new((0x0-0x0),-(0x4c-0x4a),(0x62-0x62)),
+Drag=(0x1df-0x1dc),
+})
+g3gUx(_cGB,Color3.fromRGB(((140+0x282)-0x282),((210+0x1db)-0x1db),(0x43*0x2+0x79)),((16+0x23c)-0x23c),(0x2*0x1+0x1))
+end
+_s93[((kPx[7]("XAqXGAbceDYcXVeGsqDAVfqe",(0x2e),2)))]=function(bc0t)
+rIO(bc0t,{
+Color=ColorSequence.new({
+ColorSequenceKeypoint.new(((0+0x358)-0x358),Color3.fromRGB((0x1e*0x2+0xc3),(0x2e*0x2+0xa3),((255+0x2d8)-0x2d8))),
+ColorSequenceKeypoint.new((0.5+0x0),Color3.fromRGB((0x25d-0x1d1),(0x640-0x578),((255+0x310)-0x310))),
+ColorSequenceKeypoint.new((0x1bd-0x1bc),Color3.fromRGB((0x1b*0x2+0x6),(0x1e0-0x168),(0x16e9-0x15ea))),
+}),
+Size=NumberSequence.new({
+NumberSequenceKeypoint.new(((0+0x30c)-0x30c),(1.2*1.0)),
+NumberSequenceKeypoint.new(((1+0x1c)-0x1c),(0x17c-0x17c)),
+}),
+Transparency=NumberSequence.new({
+NumberSequenceKeypoint.new(((0+0x115)-0x115),(0x128-0x128)),
+NumberSequenceKeypoint.new((0xb9-0xb8),(0x14-0x13)),
+}),
+Lifetime=NumberRange.new((0.15*1.0),(0.4+0x1-0x1)),
+Rate=(0x1f*0x2+0x3a),
+Speed=NumberRange.new((0x3*0x2+0x0),((14+0x148)-0x148)),
+Acceleration=Vector3.new((0x272-0x272),((0+0x68)-0x68),((0+0x26b)-0x26b)),
+Drag=(0x2*0x2+0x0),
+RotSpeed=NumberRange.new(-(0x51*0x2+0xc6),(0x1b*0xd+0x9)),
+})
+if kPx[6](kPx[10][1])~=781179222 then error(0x38f9) end
+g3gUx(bc0t,Color3.fromRGB((0x960-0x8e8),(0x9d8-0x924),(0x118-0x19)),(0x3*0x2+0xe),(0x91-0x8c))
+end
+if(((811*1291+4)%42)>=0x2a)then end
+
+_s93[((kPx[7]("tAeqqWfcbGbYGsGXfeXccVfA",(0x5f),1)))]=function(_emR60)
+rIO(_emR60,{
+Color=ColorSequence.new({
+ColorSequenceKeypoint.new((0x0-0x0),Color3.fromRGB(((255+0x2de)-0x2de),((255+0x194)-0x194),(0x1c*0x7+0x18))),
+ColorSequenceKeypoint.new(((1+0x335)-0x335),Color3.fromRGB(((180+0x1ba)-0x1ba),(0x16*0xa+0x0),(0x2eb-0x1ec))),
+}),
+Size=NumberSequence.new({
+NumberSequenceKeypoint.new(((0+0x4c)-0x4c),(0.4*1.0)),
+NumberSequenceKeypoint.new((0.5*1.0),(1.0+0x0)),
+NumberSequenceKeypoint.new((0xe9-0xe8),(0x0-0x0)),
+}),
+Transparency=NumberSequence.new({
+NumberSequenceKeypoint.new((0x1b2-0x1b2),(0x366-0x366)),
+NumberSequenceKeypoint.new((0.5+0x1-0x1),(0.2*1.0)),
+NumberSequenceKeypoint.new((0x4-0x3),((1+0x222)-0x222)),
+}),
+Lifetime=NumberRange.new((0.8+0x0),(1.8+0x0)),
+Rate=(0x234-0x1ee),
+Speed=NumberRange.new((0.5*1.0),(0x2*0x1+0x0)),
+Acceleration=Vector3.new(((0+0x230)-0x230),(0x50-0x4e),(0x250-0x250)),
+Drag=(0x4*0x1+0x0),
+})
+if kPx[6](kPx[10][2])~=2395263414 then error(0x8a11) end
+g3gUx(_emR60,Color3.fromRGB((0x1f*0x2+0xc1),(0x66*0x2+0x33),((200+0x1d2)-0x1d2)),(0x1a4-0x198),(0x96-0x94))
+end
+_s93[((kPx[7]("DtADtcDbWYWbRYAGzcRGzYtR",(0x87),5)))]=function(_myL)
+if(((1113*3040+3)%11)>=0xb)then end
+rIO(_myL,{
+Color=ColorSequence.new({
+ColorSequenceKeypoint.new((0x0-0x0),Color3.fromRGB((0xf*0x2+0x1e),((60+0x214)-0x214),(0x4*0x2+0x3e))),
+ColorSequenceKeypoint.new(((1+0x34e)-0x34e),Color3.fromRGB(((15+0x170)-0x170),(0x12c-0x11d),(0x5*0x2+0xa))),
+}),
+Size=NumberSequence.new({
+NumberSequenceKeypoint.new(((0+0x1a6)-0x1a6),(1.2*1.0)),
+NumberSequenceKeypoint.new((0x77-0x76),(3.5+0x0)),
+}),
+Transparency=NumberSequence.new({
+NumberSequenceKeypoint.new((0x2fc-0x2fc),(0.4*1.0)),
+NumberSequenceKeypoint.new((0x73-0x72),(0x3-0x2)),
+}),
+Lifetime=NumberRange.new((1.5+0x0),(2.5+0x1-0x1)),
+Rate=(0x6*0x2+0x12),
+Speed=NumberRange.new((0x7b-0x7a),(2.5*1.0)),
+Acceleration=Vector3.new((0x135-0x135),(0x60-0x5c),(0x11a-0x11a)),
+Drag=(0x2*0x1+0x1),
+LightEmission=(0x77-0x77),
+})
+end
+if kPx[6](kPx[10][3])~=1191412570 then error(0x49e3) end
+
+_s93[((kPx[7]("DeAfWRRsAcWDRYWRtDVqztWf",(0xc),5)))]=function(ZNH)
+rIO(ZNH,{
+Color=ColorSequence.new({
+ColorSequenceKeypoint.new((0x56-0x56),Color3.fromRGB((0x6*0x2+0x6c),(0x9*0x1c+0x3),((220+0x6)-0x6))),
+ColorSequenceKeypoint.new((0x2e9-0x2e8),Color3.fromRGB((0x17-0x17),((160+0x2e1)-0x2e1),(0x2*0x3c+0x0))),
+}),
+Size=NumberSequence.new({
+NumberSequenceKeypoint.new(((0+0x2f1)-0x2f1),(1.4+0x0)),
+NumberSequenceKeypoint.new((0x1c2-0x1c1),(0x4f-0x4f)),
+}),
+Transparency=NumberSequence.new({
+NumberSequenceKeypoint.new(((0+0x343)-0x343),(0.5+0x1-0x1)),
+NumberSequenceKeypoint.new((0x34a-0x349),((1+0x2a0)-0x2a0)),
+}),
+Lifetime=NumberRange.new((1.2+0x0),(2.2*1.0)),
+Rate=(0x334-0x31b),
+Speed=NumberRange.new((0.5+0x1-0x1),(1.5*1.0)),
+Acceleration=Vector3.new((0x0-0x0),(0x319-0x316),((0+0x369)-0x369)),
+Drag=(0x50-0x4b),
+})
+g3gUx(ZNH,Color3.fromRGB((0x3c0-0x370),(0x3*0x2+0xf9),((200+0x2da)-0x2da)),(0x8*0x2+0x0),(0x2ce-0x2cb))
+end
+if kPx[6](kPx[10][4])~=1624772393 then error(0xc9d5) end
+
+_s93[((kPx[7]("WRRXGDAcWbYsfbWXbWGfGfqX",(0xee),6)))]=function(_vGihr)
+if kPx[6](kPx[10][5])~=1208147624 then error(0x2ae8) end
+rIO(_vGihr,{
+Color=ColorSequence.new({
+ColorSequenceKeypoint.new(((0+0x197)-0x197),Color3.fromRGB((0x2*0x7f+0x1),(0x380-0x2c2),(0xf78-0xe9c))),
+ColorSequenceKeypoint.new((0xb6-0xb5),Color3.fromRGB((0x3b1-0x2b2),((120+0xcc)-0xcc),(0x1734-0x1680))),
+}),
+Size=NumberSequence.new({
+NumberSequenceKeypoint.new((0x135-0x135),(0.6+0x0)),
+NumberSequenceKeypoint.new((0xc-0xb),(0.3*1.0)),
+}),
+Transparency=NumberSequence.new({
+NumberSequenceKeypoint.new(((0+0x238)-0x238),(0.1+0x0)),
+NumberSequenceKeypoint.new(((1+0x2ce)-0x2ce),(0x1e1-0x1e0)),
+}),
+Lifetime=NumberRange.new((0x338-0x336),(3.5+0x1-0x1)),
+Rate=(0x37b-0x35d),
+Speed=NumberRange.new((0.5+0x1-0x1),(1.5+0x0)),
+Acceleration=Vector3.new((0x2c7-0x2c7),-(0xc2-0xbf),((0+0x17b)-0x17b)),
+Drag=(0x24b-0x24a),
+})
+end
+_s93[((kPx[7]("XbcWcXqRfeYtqYAzWzebzsAb",(0x74),5)))]=function(kmwW,q0MG2)
+if kPx[6](kPx[10][6])~=539404022 then error(0xca76) end
+_w8P(q0MG2,kmwW.Parent,Color3.fromRGB((0x9*0x1c+0x3),(0x9*0x17+0x8),(0x0-0x0)),Color3.fromRGB((0x214-0x115),((255+0x311)-0x311),(0x1c*0x6+0xc)),(0.45*1.0))
+if kPx[6](kPx[10][1])~=781179222 then error(0x2112) end
+g3gUx(kmwW,Color3.fromRGB((0x1de-0xdf),(0xd70-0xc99),(0x0-0x0)),(0x7*0x2+0x0),(0x333-0x331))
+end
+_s93[((kPx[7]("fRXYXtfcstqVYeXqsGGYXWqt",(0xc9),5)))]=function(Y0UY,nxT)
+local d6KV=_w8P(nxT,Y0UY.Parent,Color3.fromRGB(((0+0x2ab)-0x2ab),(0x18*0x2+0xcf),(0x2a*0x2+0xab)),Color3.fromRGB((0x23*0x2+0xb9),(0x0-0x0),(0x2*0x7f+0x1)),(0.5+0x0))
+if kPx[6](kPx[10][2])~=2395263414 then error(0x9699) end
+task.spawn(function()
+local _e7zx=(0x72-0x72)
+while d6KV.Parent do
+_e7zx=(kPx[9])({5,1,12,1,4,12,2,14},{(0.01+0x1-0x1),(0x15-0x14)},_e7zx)
+d6KV.FillColor=Color3.fromHSV(_e7zx,(0x26d-0x26c),(0xb-0xa))
+d6KV.OutlineColor=Color3.fromHSV((_e7zx+(0.5+0x0))%((1+0x34a)-0x34a),(0x21c-0x21b),(0xd-0xc))
+task.wait((0.05+0x0))
+end
+end)
+g3gUx(Y0UY,Color3.fromRGB((0x0-0x0),(0x1a6-0xa7),(0x34a-0x24b)),(0x2*0x2+0xa),(0x2*0x1+0x0))
+end
+_s93[((kPx[7]("RVAzAGAzDXVRWGqAqAfVqsqD",(0x18),1)))]=function(_jyZS)
+if kPx[6](kPx[10][3])~=1191412570 then error(0x8ddb) end
+rIO(_jyZS,{
+Color=ColorSequence.new({
+ColorSequenceKeypoint.new((0x12-0x12),Color3.fromRGB((0x9d8-0x94c),(0x1e*0x2+0x0),(0x38e-0x28f))),
+ColorSequenceKeypoint.new(((1+0xd0)-0xd0),Color3.fromRGB((0xe*0x2+0xc),(0x355-0x355),(0x1ec-0x19c))),
+}),
+Size=NumberSequence.new({
+NumberSequenceKeypoint.new((0x53-0x53),(1.6*1.0)),
+NumberSequenceKeypoint.new((0x2bb-0x2ba),(0x377-0x377)),
 }),
 Transparency=NumberSequence.new({
 NumberSequenceKeypoint.new((0x0-0x0),(0.2+0x1-0x1)),
-NumberSequenceKeypoint.new((0x145-0x144),(0x253-0x252)),
+NumberSequenceKeypoint.new((0x2c6-0x2c5),((1+0x104)-0x104)),
 }),
-Lifetime=NumberRange.new((1.2*1.0),(2.2+0x1-0x1)),
-Rate=(0x483-0x44c),
-Speed=NumberRange.new((0x2*0x1+0x0),((5+0x16e)-0x16e)),
-Acceleration=Vector3.new((0x2f0-0x2f0),-(0x3*0x1+0x1),(0x0-0x0)),
-Drag=(0x238-0x235),
+Lifetime=NumberRange.new((1.2+0x0),(2.2+0x1-0x1)),
+Rate=((55+0x120)-0x120),
+Speed=NumberRange.new((0x32-0x30),(0x2*0x2+0x1)),
+Acceleration=Vector3.new((0x1dd-0x1dd),-((4+0xe3)-0xe3),((0+0xc5)-0xc5)),
+Drag=(0x1b-0x18),
 })
-if NDD[6](NDD[10][3])~=452822159 then error(0x221d) end
-Rb0SB(KAYc,Color3.fromRGB((0x2b*0x2+0x36),(0x3fc-0x3c0),(0x2ef-0x1f0)),(0x7e-0x6c),(0x2*0x2+0x0))
+g3gUx(_jyZS,Color3.fromRGB((0x9*0x2+0x7a),(0x7f8-0x7bc),(0x2b9-0x1ba)),((18+0x220)-0x220),(0x292-0x28e))
 end
-if NDD[6](NDD[10][4])~=3144078948 then error(0xd906) end
+if(((2448*684+3)%84)==0x2e)then end
 
-_qs26[((NDD[7]("YteWRVqsXtDXtVRtbqzGRcAsDzVXsc",(0x3a),6)))]=function(XR5n)
-if(((69*2989+2)%30)==0x19)then end
-mSyW(XR5n,{
-Color=hv40(),
+_s93[((kPx[7]("RtDzqeYWRAzeWWAzbezzcWYeXAzzce",(0x30),3)))]=function(_EExOC)
+if(((2456*1966+2)%22)>=0x16)then end
+rIO(_EExOC,{
+Color=QsYL(),
 Size=NumberSequence.new({
-NumberSequenceKeypoint.new((0xb1-0xb1),(1.0+0x1-0x1)),
-NumberSequenceKeypoint.new((0x359-0x358),((0+0x33)-0x33)),
+NumberSequenceKeypoint.new((0x1fb-0x1fb),(1.0+0x0)),
+NumberSequenceKeypoint.new(((1+0xb4)-0xb4),(0x2b9-0x2b9)),
 }),
 Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new((0x1c9-0x1c9),(0x0-0x0)),
-NumberSequenceKeypoint.new(((1+0x57)-0x57),((1+0x314)-0x314)),
+NumberSequenceKeypoint.new((0x2b8-0x2b8),((0+0x2fd)-0x2fd)),
+NumberSequenceKeypoint.new((0x1f7-0x1f6),(0x1b-0x1a)),
 }),
-Lifetime=NumberRange.new((1.5+0x0),(2.5*1.0)),
-Rate=(0x24*0x2+0x8),
-Speed=NumberRange.new((0x2*0x2+0x0),(0x2*0x2+0x5)),
-Acceleration=Vector3.new(((0+0x1cf)-0x1cf),(0x4b-0x48),(0x265-0x265)),
-Drag=(0x27-0x26),
+Lifetime=NumberRange.new((1.5*1.0),(2.5+0x0)),
+Rate=(0x209-0x1b9),
+Speed=NumberRange.new((0x30-0x2c),(0x2*0x2+0x5)),
+Acceleration=Vector3.new((0x27f-0x27f),(0x36e-0x36b),(0x250-0x250)),
+Drag=(0x26-0x25),
 })
-if NDD[6](NDD[10][5])~=1664669895 then error(0xa7c9) end
-Rb0SB(XR5n,Color3.fromRGB((0x23dc-0x22dd),(0x231-0x132),(0x3fe-0x2ff)),(0x2*0x2+0xc),((3+0x1a5)-0x1a5))
+g3gUx(_EExOC,Color3.fromRGB((0xef1-0xdf2),((255+0x74)-0x74),(0x25*0x6+0x21)),(0x5a-0x4a),(0x118-0x115))
 end
-if NDD[6](NDD[10][6])~=518886509 then error(0x10ab) end
-
-huLnZ={
-((NDD[7]("efcXbcXAzXVeDRRRGfDDbqfz",(0x29),6))),((NDD[7]("YYssfsqYVqDARsbcDXDRtztY",(0xc7),1))),((NDD[7]("tAbebsXAVYDAcAbcAVRGVbGA",(0xed),4))),((NDD[7]("tWbVbcXYAtDYcYbbAfRWVsGY",(0xf1),4))),((NDD[7]("cGVtVVcWzftWDftfczDbXWRW",(0x97),5))),((NDD[7]("zeRGtAbczGXfDVAVceVYbfzD",(0xcc),2))),((NDD[7]("bbstYqVzWAfzAzfqqRGDWcez",(0x49),4))),((NDD[7]("eqzeDetqVczqXqDAVWcebYAq",(0xe3),4))),
-((NDD[7]("zDceeqDAReXXzbbWcDbfDqRW",(0xd6),2))),
-((NDD[7]("btfRGzbqWcsqAtqDqbAqqtqG",(0x43),4))),((NDD[7]("YVfWGqXcbzDcRbzRRtzstbtV",(0xd1),1))),((NDD[7]("ctcWARceRzGWVRDRffAVGGWD",(0x9),6))),((NDD[7]("sqssfXeVGffVXWbqDVRVDWcc",(0xac),1))),((NDD[7]("qDqAsctbXXfAecccYsestDqt",(0x31),2))),((NDD[7]("eGtbDYtAtWVbzYcYGzDVVAsq",(0x30),6))),((NDD[7]("DstXzRDstefcssAqcDbGtYez",(0x95),3))),
-((NDD[7]("estVDWtGtqVVDzRWGDDeVYsW",(0x2f),6))),
-((NDD[7]("cbRDtYVWtGRtGzqeqtssssfs",(0x31),1))),((NDD[7]("sectsDAbeVfeWssYcGtcRReR",(0x52),3))),((NDD[7]("esXtbszbXeAbDWzDsXVsbVfq",(0x22),6))),((NDD[7]("eWGbGqXXbcDRczDVXGzXXstW",(0xd7),1))),((NDD[7]("stWRtcftXzetYtcGXcYWcttc",(0x85),4))),((NDD[7]("VcRRYtGVqcqRstGtGRYDGzsR",(0x5b),1))),((NDD[7]("DcAbRDAYAAzGAAfbDeGWsWVb",(0x9c),2))),
-((NDD[7]("YeszfXeDGRsDeWfsGbqefcsf",(0xeb),5))),((NDD[7]("ffWRWesXWeessGGbscWRAqGe",(0x55),5))),((NDD[7]("qqttRYeDtXDbRRcfVccqRbAq",(0x51),6))),((NDD[7]("YcRqGqVcWYYeRDAYzYcbWXDWYzRccs",(0x8b),3))),
+ehwN={
+((kPx[7]("zqcYWAesDzAtDffAccffceWY",(0xfa),3))),((kPx[7]("cWsqbsGzDfqzYzqqeRsADVVz",(0x79),4))),((kPx[7]("WtDsecWbDYsbcYsYqzcWbbXb",(0x37),5))),((kPx[7]("sWVDeYbARceAqAeXzzXWRRAA",(0xaa),4))),((kPx[7]("bGDYDsqfzsVfXfRVAtDczWWf",(0xbd),4))),((kPx[7]("qXYXGDettAzYeezeWVDfzttt",(0xfa),5))),((kPx[7]("WVzseYtAAsVqWGcGzVGffWAf",(0xb9),2))),((kPx[7]("stYefDbGsecRsXXXGtDzDDYY",(0x54),2))),
+((kPx[7]("DVqsYYeAXssqDRVGqVVfeYXG",(0x19),2))),
+((kPx[7]("cqtfcAfbttetzfqAecWGAVcY",(0x1a),3))),((kPx[7]("YXDeeWssRDDsbqzRzzqsRqzt",(0xa1),4))),((kPx[7]("zVXtGXfsRXqzVWXfRbYseVbV",(0x53),3))),((kPx[7]("GWVWeeGtGtqeAzGtteWWzWYe",(0xc0),3))),((kPx[7]("DqRXzDesfDAsVqcRczRsfqct",(0xf1),4))),((kPx[7]("RbzDXGAqWceDzGtGVVWXAqRf",(0xd9),2))),((kPx[7]("tVtXbAfefWqXsAGADbsDbzVc",(0xb7),6))),
+((kPx[7]("WsWXVcfbcfRXtVccAectfGWc",(0xaa),2))),
+((kPx[7]("zRGqfcAVYGcRWeszcctestbc",(0x26),4))),((kPx[7]("GbsRebXcbVRcXtDDAWVWDAWb",(0x6f),6))),((kPx[7]("YVsfVVXqbtRqeAXbAcRVeXtW",(0x6a),6))),((kPx[7]("DzAtAAeztctGeXtWWfRDccGD",(0xe6),4))),((kPx[7]("zGRDftzWRRGDtzAzYsWqGebf",(0x8),6))),((kPx[7]("WVsRbDftbVXRbDfDGRXAfzAR",(0x6b),1))),((kPx[7]("XzVVGcGGVAfADsYYfeeDfbWb",(0xfc),3))),
+((kPx[7]("AcfXbYfXsbtWtVAVYAYAWAeD",(0x71),3))),((kPx[7]("VftGffRffstezWfcGeAGfccG",(0xd),4))),((kPx[7]("AeRADAtAVssVfbszsWGRfRfe",(0x39),1))),((kPx[7]("WDbGqzcGzWXYftcsYqAVzYAAtqRWGf",(0x9),3))),
 }
-if NDD[6](NDD[10][1])~=3845042939 then error(0x6d9e) end
-
-GqZbG=function()
-if(((2735*2143+5)%95)==0x9)then end
-local _bsmWz=Nbc.Character
-if _bsmWz and _bsmWz:FindFirstChild(((NDD[7]("YtetqeXqXcXbXeXV",(0x3a),5)) .. (NDD[7]("WsqsqWtfcYXAtztV",(0x3a),5))))then
-return _bsmWz
+_xJas=function()
+if(((908*466+5)%57)>=0x39)then end
+local iLFx=_rrAH.Character
+if iLFx and iLFx:FindFirstChild(((kPx[7]("qDYfsAbWsqbVbbqt",(0x24),4)) .. (kPx[7]("bWYqsRsRqsqDbzbt",(0x24),4))))then
+return iLFx
 end
-if NDD[6](NDD[10][2])~=1980653244 then error(0xbea7) end
+if(((3885*3017+2)%92)>=0x5c)then end
 return nil
 end
-if(((2614*1132+1)%79)>=0x4f)then end
+_lCKy=function(_vMb1)
+local zP5S=_vMb1:FindFirstChild(KJO)
+if not zP5S then
+zP5S=Instance.new(((kPx[7]("eWGffbAqcRAW",(0xcd),3))))
+if(((3148*921+5)%68)==0x3f)then end
+zP5S.Name=KJO
+if kPx[6](kPx[10][4])~=1624772393 then error(0xa12d) end
+zP5S.Parent=_vMb1
+end
+if(((304*3910+1)%53)>=0x35)then end
+return zP5S
+end
+if kPx[6](kPx[10][5])~=1208147624 then error(0x83b0) end
 
-l1j=function(_X83)
-local _JD8z=_X83:FindFirstChild(_AlI)
-if not _JD8z then
-_JD8z=Instance.new(((NDD[7]("sqAsGcGesRGf",(0xf0),4))))
-if NDD[6](NDD[10][3])~=452822159 then error(0xb1f5) end
-_JD8z.Name=_AlI
-_JD8z.Parent=_X83
+xWQss=function(_qskg,_C62o,YZuh)
+if(((3418*3697+4)%79)>=0x4f)then end
+local _Pncwc=Instance.new(((kPx[7]("ttfDcfYD",(0xf8),2))))
+_Pncwc.Name=((kPx[7]("zeAsVcttqDRbRcYAAesX",(0x64),3)))
+if kPx[6](kPx[10][6])~=539404022 then error(0x8fbb) end
+_Pncwc.Size=Vector3.new((0.2+0x0),(0.2*1.0),(0.2+0x1-0x1))
+_Pncwc.Transparency=(0xc-0xb)
+if kPx[6](kPx[10][1])~=781179222 then error(0x27bf) end
+_Pncwc.CanCollide=((2<1))
+if kPx[6](kPx[10][2])~=2395263414 then error(0xb978) end
+_Pncwc.CanTouch=(((0x1-0x1)==0x2))
+if(((2458*1773+4)%37)==0x2)then end
+_Pncwc.CanQuery=((0x0==0x1))
+_Pncwc.Massless=((0x0==0x0))
+if kPx[6](kPx[10][3])~=1191412570 then error(0x4a02) end
+_Pncwc.CFrame=YZuh.CFrame
+if kPx[6](kPx[10][4])~=1624772393 then error(0xe155) end
+_Pncwc.Parent=_qskg
+if(((2328*857+1)%73)>=0x49)then end
+local vFN=Instance.new(((kPx[7]("DAVGVDVbDAVsVqzqzqzAAAAfzDAX",(0xd5),5))))
+vFN.Part0=_Pncwc
+if(((3447*3858+6)%28)==0x8)then end
+vFN.Part1=YZuh
+if kPx[6](kPx[10][5])~=1208147624 then error(0x6c54) end
+vFN.Parent=_Pncwc
+return _Pncwc
 end
-if NDD[6](NDD[10][4])~=3144078948 then error(0x9c1d) end
-return _JD8z
-end
-_wQC=function(_k9y6,ccvb,gjn)
-if(((2013*4028+6)%82)==0x46)then end
-local JNt=Instance.new(((NDD[7]("tRtstces",(0x4d),6))))
-if NDD[6](NDD[10][5])~=1664669895 then error(0xb098) end
-JNt.Name=((NDD[7]("WDqfqYqcqVeDRWXztsXt",(0xb6),5)))
-JNt.Size=Vector3.new((0.2*1.0),(0.2+0x1-0x1),(0.2+0x0))
-if NDD[6](NDD[10][6])~=518886509 then error(0x6953) end
-JNt.Transparency=(0xec-0xeb)
-if NDD[6](NDD[10][1])~=3845042939 then error(0xd05d) end
-JNt.CanCollide=((not(0x0==0x0)))
-JNt.CanTouch=((2<1))
-JNt.CanQuery=((not(0x0==0x0)))
-if NDD[6](NDD[10][2])~=1980653244 then error(0x9d82) end
-JNt.Massless=((not(0x1==0x0)))
-if NDD[6](NDD[10][3])~=452822159 then error(0xa2ae) end
-JNt.CFrame=gjn.CFrame
-JNt.Parent=_k9y6
-local _Yrh=Instance.new(((NDD[7]("DbzWzfDAVqDVDWDWbXbAVqVfVfVs",(0xa9),4))))
-_Yrh.Part0=JNt
-_Yrh.Part1=gjn
-if NDD[6](NDD[10][4])~=3144078948 then error(0xddd9) end
-_Yrh.Parent=JNt
-if(((1114*2334+4)%17)==0x3)then end
-return JNt
-end
-No2=function(q3L)
-local bBp=GqZbG()
-if NDD[6](NDD[10][5])~=1664669895 then error(0x7fa0) end
-if not bBp then
-_wYe5A:Notify({
-Title=((NDD[7]("bfAAzYssfcbc",(0xb0),2))),
-Content=((NDD[7]("fbeYYsfWWfeWsGeGWYsDWYGVWefWGzWGGRGbYWAfsq",(0x4f),5)) .. (NDD[7]("fAWRYAfsqqYRszqbeXszqAftWesVfsWzsAsbYtAsfV",(0x4f),5))),
-Icon=((NDD[7]("AXcVqYsc",(0x1a),3)) .. (NDD[7]("YXVVfWtR",(0x1a),3)) .. (NDD[7]("sXRbGWRV",(0x1a),3)) .. (NDD[7]("AXbVWWcR",(0x1a),3)) .. (NDD[7]("VXzVDWsc",(0x1a),3))),
-Duration=((3+0xf8)-0xf8),
+if kPx[6](kPx[10][6])~=539404022 then error(0xd854) end
+
+Jmzk=function(SDBk6)
+local TjhFv=_xJas()
+if(((474*4033+1)%33)>=0x21)then end
+if not TjhFv then
+t5FYj:Notify({
+Title=((kPx[7]("fcGWWGsfbDfD",(0x92),2))),
+Content=((kPx[7]("ssfWfsXRceGtXtYXcW",(0x6c),5)) .. (kPx[7]("sVYbYzXqcVYAXGYVYe",(0x6c),5)) .. (kPx[7]("sefXcVXbcDfAXbYRfD",(0x6c),5)) .. (kPx[7]("ssfqGcXsYDcfXtcXfV",(0x6c),5)) .. (kPx[7]("seGtcRXRYtfD",(0x6c),5))),
+Icon=((kPx[7]("eVecVtRzVsRfRf",(0x82),4)) .. (kPx[7]("VeAqVYebRtRRzR",(0x82),4)) .. (kPx[7]("ecVGesVsVYRe",(0x82),4))),
+Duration=(0x12-0xf),
 })
-return((2<1))
-end
-if NDD[6](NDD[10][6])~=518886509 then error(0x8b4c) end
-local _Okmhj=bBp:FindFirstChild(((NDD[7]("AGqRqWcVVXWfqzWW",(0xa6),3)) .. (NDD[7]("AADctWYzctefzDVY",(0xa6),3))))
-if(((822*2820+4)%74)==0xa)then end
-local eN6j=l1j(bBp)
-if _Z5Jjm[q3L]then
-_Z5Jjm[q3L]:Destroy()
-_Z5Jjm[q3L]=nil
-end
-if(((315*2350+2)%31)>=0x1f)then end
-local dC0QE=Instance.new(((NDD[7]("cqtstqRfRGcf",(0x4a),5))))
-if(((1041*2067+4)%37)==0xf)then end
-dC0QE.Name=(NDD[9])({12,1,16,1,19},{((NDD[7]("DcDesD",(0xde),1)))},q3L)
-if(((1517*1322+1)%60)>=0x3c)then end
-dC0QE.Parent=eN6j
-local TEQkM=_wQC(dC0QE,bBp,_Okmhj)
-local yMnqn=_qs26[q3L]
-if yMnqn then
-local IHHjB,_basr=pcall(yMnqn,TEQkM,bBp,_Okmhj)
-if not IHHjB then
-warn(((NDD[7]("RRseWqqRffXqtRYscWtcWsRtzcVc",(0x8a),4)) .. (NDD[7]("bqsWesXGfWqYecYYXctsWAXXcDGD",(0x8a),4))),_basr)
-end
-end
-_Z5Jjm[q3L]=dC0QE
-if(((4081*1190+2)%17)==0xe)then end
-return((not(0x1==0x0)))
-end
-if NDD[6](NDD[10][1])~=3845042939 then error(0xbdca) end
-
-nFk=function(d6CU)
-local _UL1He=_Z5Jjm[d6CU]
-if NDD[6](NDD[10][2])~=1980653244 then error(0x9918) end
-if _UL1He then
-_UL1He:Destroy()
-if(((2130*2564+1)%53)==0x23)then end
-_Z5Jjm[d6CU]=nil
-if NDD[6](NDD[10][3])~=452822159 then error(0x1ffa) end
-return((not(0x1==0x0)))
-end
-if(((3259*3698+2)%46)==0xc)then end
+if kPx[6](kPx[10][1])~=781179222 then error(0x1231) end
 return(((0x1-0x1)==0x2))
 end
-if(((689*1609+4)%93)>=0x5d)then end
+if(((3664*2562+5)%45)>=0x2d)then end
+local zID=TjhFv:FindFirstChild(((kPx[7]("WcfcWfcY",(0xe0),3)) .. (kPx[7]("RcscscXc",(0xe0),3)) .. (kPx[7]("RfGcscRG",(0xe0),3)) .. (kPx[7]("RftfVceG",(0xe0),3))))
+local _SENR5=_lCKy(TjhFv)
+if BHEc[SDBk6]then
+BHEc[SDBk6]:Destroy()
+if(((369*3128+3)%15)>=0xf)then end
+BHEc[SDBk6]=nil
+end
+if kPx[6](kPx[10][2])~=2395263414 then error(0x9a4f) end
+local JPEx=Instance.new(((kPx[7]("esRfRfRAVYRc",(0xd1),5))))
+if kPx[6](kPx[10][3])~=1191412570 then error(0xf84e) end
+JPEx.Name=(kPx[9])({12,1,5,1,16},{((kPx[7]("WDWqft",(0x2b),2)))},SDBk6)
+if(((2684*530+2)%60)>=0x3c)then end
+JPEx.Parent=_SENR5
+if kPx[6](kPx[10][4])~=1624772393 then error(0xf929) end
+local uBr=xWQss(JPEx,TjhFv,zID)
+if(((3203*3188+6)%19)==0xb)then end
+local ct7j=_s93[SDBk6]
+if ct7j then
+local v6N,iO3o=pcall(ct7j,uBr,TjhFv,zID)
+if not v6N then
+warn(((kPx[7]("csefztzsVzftWs",(0xf3),4)) .. (kPx[7]("eDtRzfVDtWffYf",(0xf3),4)) .. (kPx[7]("bteWWRfVVWAAAY",(0xf3),4)) .. (kPx[7]("eVAfADeqAtWYbY",(0xf3),4))),iO3o)
+end
+end
+if(((3184*1096+4)%78)==0x11)then end
+BHEc[SDBk6]=JPEx
+return(((2-1)==0x1))
+end
+T5qt=function(UrIvl)
+local ybi=BHEc[UrIvl]
+if ybi then
+ybi:Destroy()
+BHEc[UrIvl]=nil
+return(((0x1+0x0)==0x1))
+end
+if(((2556*295+2)%15)==0xb)then end
+return(((1+1)==0x1))
+end
+if kPx[6](kPx[10][5])~=1208147624 then error(0x35d8) end
 
-_aT3z6=function()
-local _cZFM=Nbc.Character
-if not _cZFM then
-_Z5Jjm={}
+_FWqY=function()
+if(((2423*3773+4)%82)==0x45)then end
+local Mj9=_rrAH.Character
+if not Mj9 then
+BHEc={}
+if(((3601*1827+2)%34)==0x3)then end
 return
 end
-if(((1728*3214+5)%86)==0x1c)then end
-local dtqK=_cZFM:FindFirstChild(_AlI)
-if(((2348*1101+5)%50)>=0x32)then end
-if dtqK then
-dtqK:Destroy()
+local _mFgY=Mj9:FindFirstChild(KJO)
+if _mFgY then
+_mFgY:Destroy()
 end
-if(((3396*3141+6)%86)==0x16)then end
-_Z5Jjm={}
+BHEc={}
 end
-if NDD[6](NDD[10][4])~=3144078948 then error(0x864e) end
+RUfE=function()
+if kPx[6](kPx[10][6])~=539404022 then error(0x4262) end
+local _Pci=_xJas()
+if kPx[6](kPx[10][1])~=781179222 then error(0x5f48) end
+if not _Pci then return end
+if kPx[6](kPx[10][2])~=2395263414 then error(0x3d74) end
+local vq9={}
+if(((1396*1865+2)%53)>=0x35)then end
+for _CZqS in pairs(BHEc)do
+table.insert(vq9,_CZqS)
+end
+if kPx[6](kPx[10][3])~=1191412570 then error(0x73b3) end
+if#vq9==((0+0x7e)-0x7e)then return end
+if(((1921*3889+1)%50)>=0x32)then end
+local Gf2T=_Pci:FindFirstChild(((kPx[7]("zDefVARWVqRV",(0x84),4)) .. (kPx[7]("eXVczDVfVbVb",(0x84),4)) .. (kPx[7]("RfVsVDVR",(0x84),4))))
+if kPx[6](kPx[10][4])~=1624772393 then error(0x227c) end
+local _t5TMO=_lCKy(_Pci)
+if kPx[6](kPx[10][5])~=1208147624 then error(0xf7e7) end
+for v9aue,_kOJ in ipairs(vq9)do
+if BHEc[_kOJ]then
+BHEc[_kOJ]:Destroy()
+BHEc[_kOJ]=nil
+end
+if kPx[6](kPx[10][6])~=539404022 then error(0xe07b) end
+local HuHF=Instance.new(((kPx[7]("bsYfsDsbbesc",(0x1e),4))))
+HuHF.Name=(kPx[9])({12,1,5,1,16},{((kPx[7]("csfXfb",(0xde),4)))},_kOJ)
+if(((3687*2120+3)%38)==0xc)then end
+HuHF.Parent=_t5TMO
+local b7g=xWQss(HuHF,_Pci,Gf2T)
+local C8m=_s93[_kOJ]
+if C8m then
+pcall(C8m,b7g,_Pci,Gf2T)
+end
+if(((3102*1732+4)%43)==0x17)then end
+BHEc[_kOJ]=HuHF
+end
+end
+XrRjE=function()
+local _hC7pF={}
+for SgC in pairs(BHEc)do
+table.insert(_hC7pF,SgC)
+end
+if#_hC7pF==((0+0x326)-0x326)then
+return((kPx[7]("fWbGbW",(0x68),4)))
+end
+table.sort(_hC7pF)
+return table.concat(_hC7pF,((kPx[7]("ttctXe",(0x30),3))))
+end
+if kPx[6](kPx[10][1])~=781179222 then error(0x151b) end
 
-_WG6P=function()
-if NDD[6](NDD[10][5])~=1664669895 then error(0x485d) end
-local rpl6=GqZbG()
-if not rpl6 then return end
-if NDD[6](NDD[10][6])~=518886509 then error(0x9dcd) end
-local B2zb={}
-for NvEA in pairs(_Z5Jjm)do
-table.insert(B2zb,NvEA)
-end
-if#B2zb==(0x8d-0x8d)then return end
-local _RhW9g=rpl6:FindFirstChild(((NDD[7]("AsYsWXWA",(0x9d),5)) .. (NDD[7]("sYWtWDWW",(0x9d),5)) .. (NDD[7]("GtWtWRYW",(0x9d),5)) .. (NDD[7]("GcWqYqYW",(0x9d),5))))
-local PluJ=l1j(rpl6)
-for _Itg7N,dqdic in ipairs(B2zb)do
-if _Z5Jjm[dqdic]then
-_Z5Jjm[dqdic]:Destroy()
-_Z5Jjm[dqdic]=nil
-end
-local _qr7XP=Instance.new(((NDD[7]("GsXqGDGAXeXt",(0x8b),3))))
-_qr7XP.Name=(NDD[9])({12,1,16,1,19},{((NDD[7]("tctzef",(0x42),6)))},dqdic)
-if(((1694*1918+3)%42)==0x26)then end
-_qr7XP.Parent=PluJ
-if(((2297*2896+4)%55)>=0x37)then end
-local d8nRQ=_wQC(_qr7XP,rpl6,_RhW9g)
-local VzZ=_qs26[dqdic]
-if NDD[6](NDD[10][1])~=3845042939 then error(0x649e) end
-if VzZ then
-pcall(VzZ,d8nRQ,rpl6,_RhW9g)
-end
-_Z5Jjm[dqdic]=_qr7XP
-end
-end
-if(((3241*543+3)%58)==0x30)then end
-
-yXkBu=function()
-local g8rt={}
-if NDD[6](NDD[10][2])~=1980653244 then error(0xcbc8) end
-for XHJ in pairs(_Z5Jjm)do
-table.insert(g8rt,XHJ)
-end
-if#g8rt==(0x2cd-0x2cd)then
-return((NDD[7]("Geefee",(0x79),1)))
-end
-table.sort(g8rt)
-if(((1255*982+5)%17)==0x1)then end
-return table.concat(g8rt,((NDD[7]("YeAVVG",(0xb8),3))))
-end
-HURy=I0mT:Tab({
-Title=((NDD[7]("DVXYcRbfebWfAcWXecWAszsY",(0x3f),1))),
-Icon=((NDD[7]("YsWeWeqVqVeeeVef",(0x8a),2))),
+sp99=_UOv4i:Tab({
+Title=((kPx[7]("DGAeAVDVWYtWRYADWXRAzAzA",(0x87),5))),
+Icon=((kPx[7]("RfzbzbAAAAWbWAWc",(0x1c),2))),
 })
-Roa=nil
-if NDD[6](NDD[10][3])~=452822159 then error(0xdd0d) end
+if(((3471*2385+5)%19)==0x1)then end
 
-_lMskp=function()
-if(((907*604+5)%49)>=0x31)then end
-if next(_Z5Jjm)==nil then return end
-if Roa then
-task.cancel(Roa)
+L188=nil
+Metk=function()
+if next(BHEc)==nil then return end
+if(((3093*2797+1)%64)==0x37)then end
+if L188 then
+task.cancel(L188)
 end
-Roa=task.delay((0.25*1.0),function()
-Roa=nil
-_WG6P()
+L188=task.delay((0.25+0x1-0x1),function()
+L188=nil
+RUfE()
 end)
 end
-HURy:Dropdown({
-Title=((NDD[7]("qAzDzAtc",(0xe6),1)) .. (NDD[7]("ADDbXDbY",(0xe6),1)) .. (NDD[7]("fDXGbVbW",(0xe6),1)) .. (NDD[7]("qDVeVftR",(0xe6),1)) .. (NDD[7]("AVDb",(0xe6),1))),
+sp99:Dropdown({
+Title=((kPx[7]("fqWtsqccfVqcsAsqDe",(0xda),6)) .. (kPx[7]("tqWcsbtctcqYcRGcDR",(0xda),6))),
 Desc="",
-Values=huLnZ,
-Value=((NDD[7]("AtbsRGGRVszYAAfAbtfbsWVV",(0x9b),2))),
-Callback=function(CJfoc)
-_dFM=CJfoc
+Values=ehwN,
+Value=((kPx[7]("fqssXYYtbAqYYeqesVGfqtbt",(0xca),5))),
+Callback=function(JUgvB)
+Dcad=JUgvB
 end,
 })
-if(((3701*1591+1)%20)==0x12)then end
+if(((3732*920+5)%33)>=0x21)then end
 
-HURy:Slider({
-Title=((NDD[7]("stfRGzYbAbAqXXbtDYRVDqtY",(0xab),1))),
-Desc=((NDD[7]("VbYRqbVeVqeeRzzbDGXWzYecqc",(0x63),3)) .. (NDD[7]("cctDGVtsescebReRDfYsAAtXDz",(0x63),3)) .. (NDD[7]("GcetqttAeqbGVtezVqqGzqDVGD",(0x63),3))),
+sp99:Slider({
+Title=((kPx[7]("fbbzqcGAGRGeXzfRfeeDtRWX",(0x88),1))),
+Desc=((kPx[7]("bXzAADXtRzWcDGRGWYVDWzAfRz",(0xdd),2)) .. (kPx[7]("eGqczRVGXsAqAXeRzYWYVfcefX",(0xdd),2)) .. (kPx[7]("VeezXDzGRsDVzqWRecAbfzVqfY",(0xdd),2))),
 Step=(0.1+0x1-0x1),
-Value={Min=(0.2+0x1-0x1),Max=(0x3*0x1+0x1),Default=((1+0x212)-0x212)},
-Callback=function(wCFna)
-w0Jd0.RangeMultiplier=wCFna
-_lMskp()
+Value={Min=(0.2*1.0),Max=(0x14-0x10),Default=(0x1d-0x1c)},
+Callback=function(_pEM)
+duMOg.RangeMultiplier=_pEM
+Metk()
 end,
 })
-if(((3519*941+2)%69)==0x2b)then end
+if kPx[6](kPx[10][2])~=2395263414 then error(0xd320) end
 
-HURy:Slider({
-Title=((NDD[7]("cYAebzRYGcszzYGcGzDfGDff",(0xf),4))),
-Desc=((NDD[7]("ebDXXWRGbW",(0x71),6)) .. (NDD[7]("zVeWcbbzzz",(0x71),6)) .. (NDD[7]("tGteDGtWRR",(0x71),6)) .. (NDD[7]("tRcWbf",(0x71),6))),
-Step=(0.1+0x1-0x1),
-Value={Min=(0.2+0x0),Max=(0x23-0x1e),Default=(0x273-0x272)},
-Callback=function(_y0S)
-w0Jd0.SizeMultiplier=_y0S
-_lMskp()
+sp99:Slider({
+Title=((kPx[7]("zeGztcAeGtYcWeGtGctDGGbD",(0x24),4))),
+Desc=((kPx[7]("bYfAcXbAGzcRsbcAYW",(0xe0),5)) .. (kPx[7]("bcczGWbWczfGsXctGY",(0xe0),5))),
+Step=(0.1+0x0),
+Value={Min=(0.2+0x1-0x1),Max=(0x37-0x32),Default=(0xa-0x9)},
+Callback=function(vwK8)
+duMOg.SizeMultiplier=vwK8
+Metk()
 end,
 })
-HURy:Button({
-Title=((NDD[7]("XVDDVAtqVczftVDzbRRXzXDG",(0x85),5))),
+if(((2144*1088+3)%93)==0x2)then end
+
+sp99:Button({
+Title=((kPx[7]("DVRVAbDXWtAfeqfeAWVqfzcW",(0xe3),4))),
 Desc="",
 Callback=function()
-if No2(_dFM)then
-_wYe5A:Notify({
-Title=((NDD[7]("AXfzfqGtYtqfGWeDqb",(0x62),4))),
-Content=((NDD[7]("YRetXeWcRRRzWezcXVqezDDVeDcWDz",(0xa4),4)))..yXkBu(),
-Icon=((NDD[7]("eeVDAeDXRVGWRc",(0xba),3)) .. (NDD[7]("eeszbsYDqVXWRR",(0xba),3)) .. (NDD[7]("bszXXVRWbc",(0xba),3))),
-Duration=(0x22d-0x229),
+if Jmzk(Dcad)then
+t5FYj:Notify({
+Title=((kPx[7]("YAbDfzbqYXcYbAbtYD",(0x63),2))),
+Content=((kPx[7]("ztVfeYcqqtqsYRsqfRsYYAcYqczAtW",(0x50),1)))..XrRjE(),
+Icon=((kPx[7]("fYfqfsYe",(0xf6),1)) .. (kPx[7]("befVfRYV",(0xf6),1)) .. (kPx[7]("cAfssXGW",(0xf6),1)) .. (kPx[7]("fsfqcDYq",(0xf6),1)) .. (kPx[7]("cDfGce",(0xf6),1))),
+Duration=(0x2*0x2+0x0),
 })
 end
 end,
 })
-HURy:Button({
-Title=((NDD[7]("qGsYfRqYGfDf",(0xf7),5)) .. (NDD[7]("qVAfAXqXfsDc",(0xf7),5)) .. (NDD[7]("qGAcfXqRGVVV",(0xf7),5))),
-Desc=((NDD[7]("RGtbDDzYDGRXWXDeAW",(0x2c),3)) .. (NDD[7]("XfADsDbeGfcXYRcYGW",(0x2c),3)) .. (NDD[7]("sGXzADbecfWXfRWezW",(0x2c),3)) .. (NDD[7]("WGXzADYWtfWXRRtqsW",(0x2c),3)) .. (NDD[7]("VeVscXqtResW",(0x2c),3))),
+if kPx[6](kPx[10][3])~=1191412570 then error(0x4518) end
+
+sp99:Button({
+Title=((kPx[7]("tXRAYbVeWYXW",(0x77),3)) .. (kPx[7]("qXVtWbDVeceW",(0x77),3)) .. (kPx[7]("YbXAzbDefcXW",(0x77),3))),
+Desc=((kPx[7]("WWseGYtRYfGcfDbAsXczsAXtGeDe",(0x47),4)) .. (kPx[7]("sVWGYzbztWbbbbfAXRqXccsGbGGA",(0x47),4)) .. (kPx[7]("YessWsbfYsfDYeszfsqXszcsXVDz",(0x47),4))),
 Callback=function()
-if nFk(_dFM)then
-_wYe5A:Notify({
-Title=((NDD[7]("AXYbbWRYbXWXbAsYRD",(0x94),3))),
-Content=((NDD[7]("YqfffzqfbYzYReVzzVDfXftt",(0xc9),1))).._dFM..((NDD[7]("RbYssffYqYzb",(0xb6),1)) .. (NDD[7]("sDYAsfsYqqbq",(0xb6),1)) .. (NDD[7]("fzYtGqAe",(0xb6),1)))..yXkBu(),
-Icon=((NDD[7]("WbWWeRqbeb",(0x46),4))),
-Duration=(0x6a-0x66),
+if T5qt(Dcad)then
+t5FYj:Notify({
+Title=((kPx[7]("qDeRebqbRVVRXGzXzc",(0xc1),4))),
+Content=((kPx[7]("tfAbReGetzAecfGGWecWYetf",(0x99),2)))..Dcad..((kPx[7]("cetGbXDb",(0xf4),6)) .. (kPx[7]("sXfGYtqt",(0xf4),6)) .. (kPx[7]("tbbtYRfs",(0xf4),6)) .. (kPx[7]("fVGbqcfY",(0xf4),6)))..XrRjE(),
+Icon=((kPx[7]("DseRVcesVs",(0x7c),4))),
+Duration=((4+0x7b)-0x7b),
 })
 else
-_wYe5A:Notify({
-Title=((NDD[7]("cYzADzcbXstX",(0x19),5))),
-Content=((NDD[7]("eAscseqtAWfAXA",(0x76),5)) .. (NDD[7]("ADADqefqfcqVbc",(0x76),5)) .. (NDD[7]("fsqAftGRqRGDDb",(0x76),5))),
-Icon=((NDD[7]("tteeeftetfXVDzXWXWcscb",(0x5f),4))),
-Duration=(0x54-0x51),
+t5FYj:Notify({
+Title=((kPx[7]("sfGqfzqDAqAt",(0xc4),1))),
+Content=((kPx[7]("RDWqtbzDGRtfAD",(0x14),4)) .. (kPx[7]("fRcARbWqtWzYcG",(0x14),4)) .. (kPx[7]("WqRfWfcRzAcbfq",(0x14),4))),
+Icon=((kPx[7]("RbRsRfzszfAzceAGAGWtWR",(0x9c),4))),
+Duration=((3+0x131)-0x131),
 })
 end
 end,
 })
-HURy:Button({
-Title=((NDD[7]("XWVbbRtYDDzftDDbbDRezRDf",(0x84),5))),
-Desc=((NDD[7]("AVesqXfqYWeDsbqYWssWYf",(0xce),5)) .. (NDD[7]("WcfDqteYftqGYzsYWcYXsz",(0xce),5)) .. (NDD[7]("qGWWfYYfWWfbYVecsqWtYs",(0xce),5))),
+sp99:Button({
+Title=((kPx[7]("GcYzGYXqYeAeeAWsWeVbVYRc",(0xb2),1))),
+Desc=((kPx[7]("VDXeWczstAVzYYYcWVVAXbsbDVRetfGbcA",(0x14),3)) .. (kPx[7]("RtfGfcWDctAbGXfVRetYeXXAqtWGGczR",(0x14),3))),
 Callback=function()
-_aT3z6()
-bd0hn={}
-_wYe5A:Notify({
-Title=((NDD[7]("WGtYXbqzzfzseDczRA",(0xba),4))),
-Content=((NDD[7]("WzGqszWffGGeYcGWAeYDsbGXeeAeGbqGADAG",(0xe0),5)) .. (NDD[7]("WssDfeWzfGGzYYfcsYYzsGsGeqsWGVqbGDsW",(0xe0),5))),
-Icon=((NDD[7]("cbRRDXDzDD",(0x5c),5))),
-Duration=((3+0x2dc)-0x2dc),
+_FWqY()
+vLI={}
+t5FYj:Notify({
+Title=((kPx[7]("sAXfDVbDRtRWqeeDVz",(0xa6),4))),
+Content=((kPx[7]("AbRWtRGRzYGfcGWD",(0xb0),2)) .. (kPx[7]("RecGfYzAGcfVAbcb",(0xb0),2)) .. (kPx[7]("AqcARqGRctAzseYX",(0xb0),2)) .. (kPx[7]("AXRftRtAzqYVGsWV",(0xb0),2)) .. (kPx[7]("fXGeAfsR",(0xb0),2))),
+Icon=((kPx[7]("sWbRXeXzXA",(0xac),5))),
+Duration=(0x1c-0x19),
 })
 end,
 })
-if NDD[6](NDD[10][4])~=3144078948 then error(0xb08e) end
+if kPx[6](kPx[10][4])~=1624772393 then error(0x8b5f) end
 
-Nbc.CharacterRemoving:Connect(function()
-bd0hn={}
-for xXHbP in pairs(_Z5Jjm)do
-table.insert(bd0hn,xXHbP)
+_rrAH.CharacterRemoving:Connect(function()
+vLI={}
+for zTO in pairs(BHEc)do
+table.insert(vLI,zTO)
 end
-_Z5Jjm={}
+BHEc={}
 end)
-Nbc.CharacterAdded:Connect(function()
+if(((2938*842+5)%19)==0x5)then end
+
+_rrAH.CharacterAdded:Connect(function()
 task.wait((1.2+0x1-0x1))
-_Z5Jjm={}
-for _IYw,NW0N in ipairs(bd0hn)do
-No2(NW0N)
+BHEc={}
+for ctmja,a0aR in ipairs(vLI)do
+Jmzk(a0aR)
 end
-bd0hn={}
+vLI={}
 end)
-wpq=I0mT:Tab({
-Title=((NDD[7]("bqGDqRsqYGesWDWbXbqRWXRR",(0xab),6))),
-Icon=((NDD[7]("ebeDtqtGDtXbcscGcDRfRGzGRe",(0x43),2))),
+_VaeQ=_UOv4i:Tab({
+Title=((kPx[7]("VbzcWbVzeDDbAsDcefztDXVs",(0x99),5))),
+Icon=((kPx[7]("sfstqDbYVVqfXsXYXtDbDYeYee",(0x71),2))),
 })
-if NDD[6](NDD[10][5])~=1664669895 then error(0x1e8d) end
+if kPx[6](kPx[10][5])~=1208147624 then error(0xe70f) end
 
-wpq=wpq:Section({Title=((NDD[7]("bGYzzDRcsqVY",(0xcd),3))),Opened=(((2-1)==0x1))})
-v5b=game:GetService(((NDD[7]("bqDVDzbWzGVcbbbVbVbAbW",(0xeb),5))))
-if NDD[6](NDD[10][6])~=518886509 then error(0x3e79) end
+_cxW=_VaeQ:Section({Title=((kPx[7]("tAcsqGYAbDDe",(0xda),6))),Opened=((not(0x1==0x0)))})
+if(((1446*786+2)%64)==0x31)then end
 
-gti=game:GetService(((NDD[7]("RYtDtVXstDcecG",(0xc8),5))))
-if NDD[6](NDD[10][1])~=3845042939 then error(0x32a1) end
+_KE5X=game:GetService(((kPx[7]("AstRfqcbYRYWYzsXsAXsXt",(0xde),1))))
+if kPx[6](kPx[10][6])~=539404022 then error(0xb993) end
 
-_Aw8=game:GetService(((NDD[7]("VebXbWAWAtVAVGAfGbGG",(0xcd),4))))
-A4b2=game:GetService(((NDD[7]("RbtVcGcftbzXzq",(0x7d),1))))
-YUa8=gti.LocalPlayer
-if NDD[6](NDD[10][2])~=1980653244 then error(0x5db7) end
+G2XPO=game:GetService(((kPx[7]("AeAcAAtVWRttWz",(0xe3),6))))
+if kPx[6](kPx[10][1])~=781179222 then error(0xf83a) end
 
-z3Hp3=""
-Ah7=nil
-if(((3543*2641+4)%42)==0x7)then end
+_Zji=game:GetService(((kPx[7]("qDbGsVXGsRbebWXzXcXV",(0xa5),5))))
+_ru2=game:GetService(((kPx[7]("ebRqRWAVWbWftc",(0x94),1))))
+KXlp=G2XPO.LocalPlayer
+h2r=""
+if kPx[6](kPx[10][2])~=2395263414 then error(0xba9b) end
 
-h5Hp=function(_BVi,X3nr8,DV8)
-if NDD[6](NDD[10][3])~=452822159 then error(0x7bb2) end
+v0wys=nil
+if(((2722*379+1)%93)==0x15)then end
+
+KAh=function(QyS,Wc7,_c7C0)
 pcall(function()
-game:GetService(((NDD[7]("zGeAtfbAzGsAGAGGXAXs",(0xd0),3)))):SetCore(((NDD[7]("GDfAfezX",(0x8b),3)) .. (NDD[7]("zDXGXeGt",(0x8b),3)) .. (NDD[7]("YDbAVeXc",(0x8b),3)) .. (NDD[7]("RDsAVeRR",(0x8b),3))),{
-Title=_BVi,
-Text=X3nr8,
-Duration=DV8 or(0x11f-0x11c),
+game:GetService(((kPx[7]("zftGWDfWcRYXYXftsWsX",(0xd7),1)))):SetCore(((kPx[7]("XeXGXVXb",(0xad),5)) .. (kPx[7]("qsXDqfXD",(0xad),5)) .. (kPx[7]("szXWXXXf",(0xad),5)) .. (kPx[7]("bWXWXRXt",(0xad),5))),{
+Title=QyS,
+Text=Wc7,
+Duration=_c7C0 or(0x3d-0x3a),
 })
 end)
 end
-uMT=function(Szv0P)
-local _RWL,vDg=pcall(function()
-return game:HttpGet(((NDD[7]("VXVbYRYsYbGzGqsXsAff",(0xd5),2)) .. (NDD[7]("bYVYAbGVGXGDqtscssfq",(0xd5),2)) .. (NDD[7]("VXVbYRYAAsWAsXsbfGeD",(0xd5),2)) .. (NDD[7]("VYAAAtGAGfGzWescssfq",(0xd5),2)) .. (NDD[7]("sqAqAVGXGtGDftfXqz",(0xd5),2)))..Szv0P,(((2-1)==0x1)))
+_q3HQ=function(Tgr)
+if(((67*1415+1)%45)>=0x2d)then end
+local _iVk,_kCL=pcall(function()
+return game:HttpGet(((kPx[7]("YGYessbYqbGYGYAfeXVq",(0x20),1)) .. (kPx[7]("YtYtsYfAqsXqqWeYDAVA",(0x20),1)) .. (kPx[7]("XsGWbtsWYeqtYAAfeXVq",(0x20),1)) .. (kPx[7]("YtYtsYfzqbXzqADADcRA",(0x20),1)) .. (kPx[7]("qbGqbbbVqcXqXWeRAt",(0x20),1)))..Tgr,((not(0x1==0x0))))
 end)
-if(((273*2771+2)%11)==0x7)then end
-if _RWL then
-local DO3Og=v5b:JSONDecode(vDg)
-if DO3Og and DO3Og.data and#DO3Og.data>(0x0-0x0)then
-return DO3Og.data[(0x1ba-0x1b9)].id,DO3Og.data[(0x15a-0x159)].name,DO3Og.data[((1+0xc8)-0xc8)].displayName
+if _iVk then
+local IZqmf=_KE5X:JSONDecode(_kCL)
+if kPx[6](kPx[10][3])~=1191412570 then error(0xc82f) end
+if IZqmf and IZqmf.data and#IZqmf.data>(0x2ca-0x2ca)then
+return IZqmf.data[(0x25-0x24)].id,IZqmf.data[(0x28b-0x28a)].name,IZqmf.data[(0x279-0x278)].displayName
 end
 end
-if NDD[6](NDD[10][4])~=3144078948 then error(0x664a) end
+if kPx[6](kPx[10][4])~=1624772393 then error(0x9e2e) end
 return nil,nil,nil
 end
-if NDD[6](NDD[10][5])~=1664669895 then error(0x764f) end
-
-_Q41m=function(DigkI,B7bx)
-if NDD[6](NDD[10][6])~=518886509 then error(0x354b) end
-local EaVe=gti:GetCharacterAppearanceAsync(B7bx)
-for Wml,_plxK6 in pairs(DigkI:GetChildren())do
-if _plxK6:IsA(((NDD[7]("zbGGAqADstfDWbWqqb",(0xeb),1))))or _plxK6:IsA(((NDD[7]("cttqRtRqzf",(0x7f),1))))or _plxK6:IsA(((NDD[7]("bzbqVXbWbD",(0xe2),6))))or _plxK6:IsA(((NDD[7]("btRAzARAVRzYDzDbDADY",(0x9e),4))))then
-_plxK6:Destroy()
+_ohf=function(_Inm,F9D)
+local _aPlPL=G2XPO:GetCharacterAppearanceAsync(F9D)
+if kPx[6](kPx[10][5])~=1208147624 then error(0xe240) end
+for _vPi,HDN in pairs(_Inm:GetChildren())do
+if HDN:IsA(((kPx[7]("VXDVRtVVzcAqzXWetX",(0x84),1))))or HDN:IsA(((kPx[7]("tVtctcfetA",(0xd5),6))))or HDN:IsA(((kPx[7]("DADYefVszz",(0x64),2))))or HDN:IsA(((kPx[7]("DGsbWefVDtGGbsYqARtW",(0xad),3))))then
+HDN:Destroy()
 end
 end
-for _W0gb,WsfS in pairs(EaVe:GetChildren())do
-if WsfS:IsA(((NDD[7]("eXtYRbGRfe",(0x75),3))))or WsfS:IsA(((NDD[7]("WRWWqtWYWz",(0x73),6))))or WsfS:IsA(((NDD[7]("RYXqttcqtGDcDYzYbzVs",(0x74),1))))then
-WsfS.Parent=DigkI
-elseif WsfS:IsA(((NDD[7]("zGDVbXbzbfAtAGGtfG",(0xfe),2))))then
-DigkI.Humanoid:AddAccessory(WsfS)
+if(((3454*1132+6)%62)>=0x3e)then end
+for XHwaI,THyZu in pairs(_aPlPL:GetChildren())do
+if THyZu:IsA(((kPx[7]("cYsztsttsb",(0x7),3))))or THyZu:IsA(((kPx[7]("zsAVAXtRfY",(0x1d),2))))or THyZu:IsA(((kPx[7]("GRGYYeYtsRGDbXbRqtsR",(0x76),6))))then
+THyZu.Parent=_Inm
+elseif THyZu:IsA(((kPx[7]("DDDqefeYVVRtzDzttD",(0x47),2))))then
+_Inm.Humanoid:AddAccessory(THyZu)
 end
 end
-if(((2301*2540+3)%84)>=0x54)then end
-if EaVe:FindFirstChild(((NDD[7]("scstWWWq",(0x1c),5))))then
-if DigkI:WaitForChild(((NDD[7]("VbDzzDVR",(0xb4),1)))):FindFirstChild(((NDD[7]("RDVYcVVq",(0xe7),3))))then
-DigkI.Head.face:Destroy()
+if _aPlPL:FindFirstChild(((kPx[7]("fffXcWGz",(0xb9),6))))then
+if _Inm:WaitForChild(((kPx[7]("WAzsstzs",(0x37),3)))):FindFirstChild(((kPx[7]("DfDGDYDD",(0x47),5))))then
+_Inm.Head.face:Destroy()
 end
-if NDD[6](NDD[10][1])~=3845042939 then error(0xc9cf) end
-EaVe.face.Parent=DigkI.Head
+_aPlPL.face.Parent=_Inm.Head
 else
-if(((3593*3517+2)%95)==0xc)then end
-if DigkI:WaitForChild(((NDD[7]("szfsfRsX",(0x6),1)))):FindFirstChild(((NDD[7]("AGARfbsW",(0x3),1))))then
-DigkI.Head.face:Destroy()
+if _Inm:WaitForChild(((kPx[7]("ReDXqbbc",(0xa2),3)))):FindFirstChild(((kPx[7]("qDqVqRef",(0xbb),5))))then
+_Inm.Head.face:Destroy()
 end
-if(((3823*3308+5)%89)==0xb)then end
-local uI5=Instance.new(((NDD[7]("VDzXVzbfGX",(0xc1),1))))
-if(((464*366+6)%72)==0x10)then end
-uI5.Face=((NDD[7]("qRfYYzYsYG",(0x25),4)))
-uI5.Name=((NDD[7]("AXAAAeGW",(0xc0),6)))
-uI5.Texture=((NDD[7]("zADebADeVeVcAf",(0xde),6)) .. (NDD[7]("DfDXbGcWRbzsAW",(0xde),6)) .. (NDD[7]("zGXfbAbRVGADAW",(0xde),6)) .. (NDD[7]("zsDsbDcYbYVRVs",(0xde),6)))
-uI5.Transparency=(0x0-0x0)
-uI5.Parent=DigkI.Head
+local _yxK=Instance.new(((kPx[7]("fsbqsbsDXf",(0x2a),1))))
+if(((3586*1229+4)%21)==0x9)then end
+_yxK.Face=((kPx[7]("AeVGRVRfRt",(0x93),4)))
+if(((2030*2961+2)%39)>=0x27)then end
+_yxK.Name=((kPx[7]("DfDGDYDD",(0xc7),5)))
+if(((3641*1238+1)%97)==0x21)then end
+_yxK.Texture=((kPx[7]("qeXWqADeXzXcDsDVzeAe",(0x4f),4)) .. (kPx[7]("VzqzXfqGXRXtXXeeDfAe",(0x4f),4)) .. (kPx[7]("qbXtXGXbRcXsDRDX",(0x4f),4)))
+if(((3022*2349+3)%26)>=0x1a)then end
+_yxK.Transparency=(0x5e-0x5e)
+_yxK.Parent=_Inm.Head
 end
-local jCGCt=DigkI.Parent
-DigkI.Parent=nil
-DigkI.Parent=jCGCt
+local nAkX=_Inm.Parent
+if(((1411*483+3)%84)==0x46)then end
+_Inm.Parent=nil
+_Inm.Parent=nAkX
 end
-if(((2569*2547+5)%21)>=0x15)then end
+_lbSs=function(_zLO,l4r)
+local _J9U2m=KXlp:FindFirstChild(((kPx[7]("fttDfDWbfWtqGqfAcW",(0xd3),4))))
+if kPx[6](kPx[10][6])~=539404022 then error(0xc0d4) end
+if not _J9U2m then return end
+if(((4058*1156+2)%30)==0x3)then end
+local cQYQ=_J9U2m:FindFirstChild(((kPx[7]("RYDfRAVeetts",(0x7c),1))))
+if not cQYQ then return end
+local KBr=cQYQ:FindFirstChild(((kPx[7]("DGDWqzfDtXbc",(0x23),3)) .. (kPx[7]("bYbzRzGeVXef",(0x23),3)) .. (kPx[7]("AzsDXXeG",(0x23),3))))
+if not KBr then return end
+if(((21*403+3)%38)>=0x26)then end
+local NLdvZ=KBr:FindFirstChild(((kPx[7]("bcXfXGqAqYqAXsXW",(0xb1),5))))
+if not NLdvZ then return end
+if kPx[6](kPx[10][1])~=781179222 then error(0x1239) end
+local _ugs=NLdvZ:FindFirstChild(((kPx[7]("DsXADAXVDYDRDt",(0x58),4))))
+if not _ugs then return end
+local _XIAOl=_ugs:FindFirstChild(_zLO)
+if _XIAOl and _XIAOl:FindFirstChild(((kPx[7]("bAYqsqYYbzssXGbGqtqR",(0x21),4))))and _XIAOl.PlayerInfo:FindFirstChild(((kPx[7]("tcbXXAAYYDVttstD",(0xda),3))))then
+_XIAOl.PlayerInfo.Username.Text=l4r
+end
+end
+Fvb5w=((0x0==0x1))
+xQBkK=(0x24d-0x24b)
+if(((2555*3697+6)%42)==0x13)then end
 
-_vR3=function(_Ox7v,WQs)
-local _yfGPl=YUa8:FindFirstChild(((NDD[7]("eqeGcqtsXqXXRtcYze",(0x59),2))))
-if NDD[6](NDD[10][2])~=1980653244 then error(0x5955) end
-if not _yfGPl then return end
-if(((294*2411+4)%21)>=0x15)then end
-local ci1=_yfGPl:FindFirstChild(((NDD[7]("DqzezYzYbsVf",(0xa7),4))))
-if not ci1 then return end
-if NDD[6](NDD[10][3])~=452822159 then error(0xdff2) end
-local Eml=ci1:FindFirstChild(((NDD[7]("XXRDXbcsXWRYRADf",(0x4d),2)) .. (NDD[7]("tAXYczcRcVDDRtRA",(0x4d),2))))
-if(((1594*3475+5)%30)==0xb)then end
-if not Eml then return end
-local FZ7u=Eml:FindFirstChild(((NDD[7]("eeWAWqWWeXqWqYec",(0x3e),4))))
-if not FZ7u then return end
-local nV6W=FZ7u:FindFirstChild(((NDD[7]("qYWDWVYsWDWeWG",(0xa0),5))))
-if(((2100*3705+6)%62)==0x28)then end
-if not nV6W then return end
-local jIo8F=nV6W:FindFirstChild(_Ox7v)
-if jIo8F and jIo8F:FindFirstChild(((NDD[7]("RfczRzcXRsRcbtztzWzG",(0x87),4))))and jIo8F.PlayerInfo:FindFirstChild(((NDD[7]("tDRtDRDfVcbqbeGt",(0xa2),1))))then
-jIo8F.PlayerInfo.Username.Text=WQs
-end
-end
-_eQTR=(((1+1)==0x1))
-_w65=(0x2*0x1+0x0)
-du0UL={}
-Z7Il=nil
-Unoc=nil
-ipi2=nil
-yTy=function(s4oq)
-if NDD[6](NDD[10][4])~=3144078948 then error(0x2d47) end
-if not s4oq or s4oq==""or#s4oq<(0x4a-0x48)then
+tKAj={}
+_a3vKe=nil
+JOx=nil
+uqCF=nil
+if kPx[6](kPx[10][2])~=2395263414 then error(0x676a) end
+
+_fgQ=function(SHxJl)
+if not SHxJl or SHxJl==""or#SHxJl<(0x17e-0x17c)then
 return nil
 end
-if du0UL[s4oq]then
-return du0UL[s4oq]
+if tKAj[SHxJl]then
+return tKAj[SHxJl]
 end
-local stw78,we21W=pcall(function()
-local _bGL=((NDD[7]("XfDfVRbGVWAWGXAWsVfcVbVeGRWDWfqAeXqq",(0x71),6)) .. (NDD[7]("zqbAVRRVVqAGAbDssAsVfVfXfqYqWcqRqYqW",(0x71),6)) .. (NDD[7]("DGDGRqbWVWAXGXGDsAbWsAsefqWbYYqtetez",(0x71),6)) .. (NDD[7]("bXXYbqVYAbVfbtGAsAbzfeYzYtGeWeqcqcqe",(0x71),6)) .. (NDD[7]("zDAcztGVbGsGscbWGqGYAeWRqqfsec",(0x71),6)))..v5b:UrlEncode(s4oq)
-local KAZ=game:HttpGet(_bGL)
-local _Dv6bK=v5b:JSONDecode(KAZ)
-if _Dv6bK and _Dv6bK[(0x34d-0x34c)]and _Dv6bK[(0xf-0xe)][((1+0xe3)-0xe3)]and _Dv6bK[(0x244-0x243)][((1+0x20f)-0x20f)][(0x80-0x7f)]then
-return _Dv6bK[(0x3-0x2)][(0x131-0x130)][(0x9-0x8)]
+local _ANz,tnH4=pcall(function()
+local _q9FM9=((kPx[7]("sDbebWqXqXGRYcYsqzXXqYqcXtqbeXDXebAYeADDDRDqDGDWDeVbRRVztGRVVeVWWtReRDAqAVzGAGAVzzzftAzW",(0xaa),5)) .. (kPx[7]("ftbWsYXeXYXAXRGsXRqeqRqVqGXAzResDsDbAzesDDAzDteWezRVtsVRRfWsRzVRWADWDsecAfzbDYzteWAset",(0xaa),5))).._KE5X:UrlEncode(SHxJl)
+local _LBhNj=game:HttpGet(_q9FM9)
+local FDz=_KE5X:JSONDecode(_LBhNj)
+if FDz and FDz[(0x1b-0x1a)]and FDz[(0x1d-0x1c)][(0x20b-0x20a)]and FDz[((1+0xb3)-0xb3)][(0x16-0x15)][(0xf4-0xf3)]then
+return FDz[(0x22-0x21)][(0x359-0x358)][(0x197-0x196)]
 end
 return nil
 end)
-if(((3105*3139+2)%70)==0x2b)then end
-if stw78 and we21W then
-du0UL[s4oq]=we21W
-return we21W
+if kPx[6](kPx[10][3])~=1191412570 then error(0xd312) end
+if _ANz and tnH4 then
+tKAj[SHxJl]=tnH4
+if(((2391*2957+4)%18)==0xd)then end
+return tnH4
 end
+if(((1647*2690+2)%94)==0x26)then end
 return nil
 end
-_VriYK=function(khHY)
-if(((3844*3726+1)%82)==0x2c)then end
-if not khHY or khHY==""then
-return((0x0==0x1))
+if kPx[6](kPx[10][4])~=1624772393 then error(0xe47f) end
+
+vgVqo=function(vrE)
+if not vrE or vrE==""then
+return(((1+1)==0x1))
 end
-if NDD[6](NDD[10][5])~=1664669895 then error(0xaabd) end
-local lmORp=((0+0x1e7)-0x1e7)
-if(((1439*2461+5)%52)==0x23)then end
-local cOLMM=(0xbd-0xbd)
-if(((2736*3736+2)%17)==0x8)then end
-for XfSAI in khHY:gmatch(((NDD[7]("ze",(0x91),1))))do
-local g95m=string.byte(XfSAI)
-if NDD[6](NDD[10][6])~=518886509 then error(0x7655) end
-if g95m then
-cOLMM=(NDD[9])({16,1,12,1,8},{((1+0xb3)-0xb3)},cOLMM)
-if(g95m>=(0xe*0x2+0x25)and g95m<=(0x1f*0x2+0x1c))or(g95m>=(0x22*0x2+0x1d)and g95m<=(0x988-0x90e))then
-lmORp=(NDD[9])({16,1,12,1,8},{(0x12-0x11)},lmORp)
+local oa5n7=(0x0-0x0)
+if(((2489*3621+6)%49)==0x2b)then end
+local z2BW=(0x2e6-0x2e6)
+if kPx[6](kPx[10][5])~=1208147624 then error(0xec5e) end
+for RQQ in vrE:gmatch(((kPx[7]("bz",(0xf8),1))))do
+local yaA3F=string.byte(RQQ)
+if kPx[6](kPx[10][6])~=539404022 then error(0xcd76) end
+if yaA3F then
+z2BW=(kPx[9])({5,1,12,1,4},{(0x2cc-0x2cb)},z2BW)
+if(yaA3F>=(0x9*0x7+0x2)and yaA3F<=(0x1e9-0x18f))or(yaA3F>=((97+0x1fe)-0x1fe)and yaA3F<=(0xec6-0xe4c))then
+oa5n7=(kPx[9])({5,1,12,1,4},{(0x24a-0x249)},oa5n7)
 end
 end
 end
-if(((2570*2839+5)%57)==0x16)then end
-if cOLMM==(0x1a9-0x1a9)then
-return((not(0x0==0x0)))
+if(((3941*2432+2)%97)>=0x61)then end
+if z2BW==((0+0x179)-0x179)then
+return((2<1))
 end
-return(NDD[9])({16,1,16,2,11,12,1,13},{(0.5*1.0)},lmORp,cOLMM)
+if(((3632*3100+4)%80)==0x13)then end
+return(kPx[9])({5,1,5,2,17,12,1,10},{(0.5+0x1-0x1)},oa5n7,z2BW)
 end
-P2Zn=function(_hba)
-if NDD[6](NDD[10][1])~=3845042939 then error(0x6665) end
-if not _eQTR then
+uWg=function(_cVb78)
+if not Fvb5w then
 return
 end
-if NDD[6](NDD[10][2])~=1980653244 then error(0x79f2) end
-if not _hba:IsA(((NDD[7]("fYftscsfWAYAYYYqYY",(0xc),4))))and not _hba:IsA(((NDD[7]("RXsWGAczftzesAezsXRq",(0x84),3))))and not _hba:IsA(((NDD[7]("eqeqWsXDccXAXt",(0x3b),6))))then
+if not _cVb78:IsA(((kPx[7]("DDRzRWRXDzVzVDAGAD",(0xd4),5))))and not _cVb78:IsA(((kPx[7]("YVYfYGsestDebWbcXRDY",(0x99),2))))and not _cVb78:IsA(((kPx[7]("RcVbeXVfAXRtRR",(0x89),4))))then
 return
 end
-local F7oR3=_hba.Text
-if(((3335*3126+6)%63)==0xa)then end
-if not F7oR3 or F7oR3==""then
+local nzMO=_cVb78.Text
+if not nzMO or nzMO==""then
 return
 end
-if(((679*3299+4)%59)==0x29)then end
-if not _VriYK(F7oR3)then
+if not vgVqo(nzMO)then
 return
 end
-local EAmh=yTy(F7oR3)
-if EAmh and EAmh~=F7oR3 then
-_hba.Text=EAmh
+if(((3810*3901+3)%89)==0x6)then end
+local _CaGX=_fgQ(nzMO)
+if kPx[6](kPx[10][1])~=781179222 then error(0x1583) end
+if _CaGX and _CaGX~=nzMO then
+_cVb78.Text=_CaGX
 end
 end
-lcaj=function(YsbF)
-if NDD[6](NDD[10][3])~=452822159 then error(0xdac3) end
-if not _eQTR then
+_biQ=function(BrT)
+if not Fvb5w then
 return
 end
-if(((1870*2433+1)%96)==0x2f)then end
-for ChK,yMEH9 in pairs(YsbF:GetDescendants())do
-if yMEH9:IsA(((NDD[7]("VqWXVtRRRtAzXDRVVD",(0xcf),3))))or yMEH9:IsA(((NDD[7]("fVfWfeYbYYtbWfWqeAXt",(0x94),2))))or yMEH9:IsA(((NDD[7]("cXtWcRRstRDfDe",(0x7d),1))))then
+if kPx[6](kPx[10][2])~=2395263414 then error(0xf95d) end
+for R8Q,_bsif in pairs(BrT:GetDescendants())do
+if _bsif:IsA(((kPx[7]("fRcecYGRYXcqGeYYbR",(0xd1),2))))or _bsif:IsA(((kPx[7]("ctfYtbfWYbfXcAcGGzGG",(0xe7),4))))or _bsif:IsA(((kPx[7]("zzWftVtRzWWqfW",(0x76),5))))then
 task.spawn(function()
-P2Zn(yMEH9)
+uWg(_bsif)
 end)
 end
 end
 end
-_n2FC=function(_LPoVO)
-if not _eQTR then
+fBBxH=function(SPV)
+if kPx[6](kPx[10][3])~=1191412570 then error(0xd7c2) end
+if not Fvb5w then
 return
 end
-if _LPoVO:IsA(((NDD[7]("VqAtAbAqAcfRYtfbsq",(0x9d),6))))or _LPoVO:IsA(((NDD[7]("cYXttsXfcqXYXcXVteRR",(0x42),5))))or _LPoVO:IsA(((NDD[7]("ftWGtRDAGtDGzc",(0xf8),3))))then
+if SPV:IsA(((kPx[7]("cGfqfDfcYWGWGGGsGG",(0xea),4))))or SPV:IsA(((kPx[7]("RYDsADtRDWzGssVXcRGt",(0x1d),3))))or SPV:IsA(((kPx[7]("tfzsAqAtWVtVWV",(0x68),5))))then
 task.delay((0.1+0x1-0x1),function()
-P2Zn(_LPoVO)
+uWg(SPV)
 end)
 end
 end
-_RtU=function()
-if(((1569*591+5)%30)>=0x1e)then end
-if Unoc then
-Unoc:Disconnect()
+if(((1156*784+4)%53)==0xa)then end
+
+g52=function()
+if JOx then
+JOx:Disconnect()
 end
-if(((1604*3524+4)%16)==0x5)then end
-if ipi2 then
-ipi2:Disconnect()
+if(((235*3884+1)%33)>=0x21)then end
+if uqCF then
+uqCF:Disconnect()
 end
-if(((183*1220+5)%76)>=0x4c)then end
-if Z7Il then
-Z7Il:Disconnect()
+if _a3vKe then
+_a3vKe:Disconnect()
 end
-local _k2kH=YUa8:WaitForChild(((NDD[7]("XcftRqAszbqzYteeGG",(0x63),3))))
-if NDD[6](NDD[10][4])~=3144078948 then error(0x5659) end
-Unoc=_k2kH.DescendantAdded:Connect(_n2FC)
-ipi2=A4b2.DescendantAdded:Connect(_n2FC)
-if(((1609*559+6)%87)==0x1b)then end
-local Zsj=tick()
-if(((2298*22+5)%14)==0x3)then end
-local MmO=(NDD[9])({12,1,16,1,11},{(0x8e-0x8d)},_w65)
-if NDD[6](NDD[10][5])~=1664669895 then error(0x1ba7) end
-Z7Il=_Aw8.Heartbeat:Connect(function()
-if not _eQTR then
+local zyN=KXlp:WaitForChild(((kPx[7]("XGDXqGeqeGRtVfRsVc",(0x1e),6))))
+if(((1643*255+2)%12)>=0xc)then end
+JOx=zyN.DescendantAdded:Connect(fBBxH)
+if(((887*1205+1)%60)==0x32)then end
+uqCF=_ru2.DescendantAdded:Connect(fBBxH)
+local LsLUz=tick()
+local vLQP=(kPx[9])({12,1,5,1,17},{(0x193-0x192)},xQBkK)
+if kPx[6](kPx[10][4])~=1624772393 then error(0xc108) end
+_a3vKe=_Zji.Heartbeat:Connect(function()
+if not Fvb5w then
 return
 end
-local _IuYc=tick()
-if _IuYc-Zsj>=MmO then
-Zsj=_IuYc
+local _eolzr=tick()
+if _eolzr-LsLUz>=vLQP then
+LsLUz=_eolzr
 task.spawn(function()
-lcaj(_k2kH)
+_biQ(zyN)
 end)
 pcall(function()
-for _TIFI,ohDW in pairs(A4b2:GetChildren())do
-if ohDW:IsA(((NDD[7]("fYYtVtGVAAXWGeXRsV",(0x6d),3))))then
+for _JRTG,FU1i in pairs(_ru2:GetChildren())do
+if FU1i:IsA(((kPx[7]("fYfDtWfffbfcYAfscb",(0xda),4))))then
 task.spawn(function()
-lcaj(ohDW)
+_biQ(FU1i)
 end)
 end
 end
 end)
 end
 end)
-if(((2600*2656+2)%76)==0x32)then end
-lcaj(_k2kH)
-if NDD[6](NDD[10][6])~=518886509 then error(0x28a5) end
+_biQ(zyN)
+if(((1974*3894+3)%91)==0x1d)then end
 pcall(function()
-for _aivjP,SAUe4 in pairs(A4b2:GetChildren())do
-if SAUe4:IsA(((NDD[7]("WeWsteqeeetbttXbcW",(0x78),2))))then
-lcaj(SAUe4)
+for _lcZ,Cia in pairs(_ru2:GetChildren())do
+if Cia:IsA(((kPx[7]("tztctXWAcWffcqYcbW",(0xcb),1))))then
+_biQ(Cia)
 end
 end
 end)
 end
-_SmlH=function()
-if NDD[6](NDD[10][1])~=3845042939 then error(0x1568) end
-if Unoc then
-Unoc:Disconnect()
-Unoc=nil
+if(((452*1969+2)%23)==0x8)then end
+
+amr=function()
+if JOx then
+JOx:Disconnect()
+JOx=nil
 end
-if ipi2 then
-ipi2:Disconnect()
-if NDD[6](NDD[10][2])~=1980653244 then error(0xf32a) end
-ipi2=nil
+if uqCF then
+uqCF:Disconnect()
+uqCF=nil
 end
-if NDD[6](NDD[10][3])~=452822159 then error(0x7847) end
-if Z7Il then
-Z7Il:Disconnect()
-if NDD[6](NDD[10][4])~=3144078948 then error(0x35d3) end
-Z7Il=nil
+if _a3vKe then
+_a3vKe:Disconnect()
+_a3vKe=nil
 end
 end
-q2omA=function()
-local pK7={}
-for zUs1,_ugG in ipairs(gti:GetPlayers())do
-if _ugG~=YUa8 then
-table.insert(pK7,_ugG.Name)
+Ibd=function()
+if kPx[6](kPx[10][5])~=1208147624 then error(0xbd5e) end
+local l38={}
+if(((770*363+6)%44)==0x4)then end
+for fB20,sLHU in ipairs(G2XPO:GetPlayers())do
+if sLHU~=KXlp then
+table.insert(l38,sLHU.Name)
 end
 end
-if(((906*2198+3)%57)==0xb)then end
-return pK7
+if(((2367*722+5)%75)==0x20)then end
+return l38
 end
-wpq:Input({
-Title=((NDD[7]("AqfbfzfefefDceDVzGcbXGtf",(0x90),5))),
-Desc=((NDD[7]("sGfRAWeefsfXXfDAzs",(0xb1),1))),
+if(((1237*1341+6)%31)==0x1)then end
+
+_cxW:Input({
+Title=((kPx[7]("qcsesRXfqfDVffXDbqGecqcs",(0x37),1))),
+Desc=((kPx[7]("szVGDsbWDcezqVeeze",(0xa8),4))),
 Value="",
-Placeholder=((NDD[7]("sVYDGeYWsYfeqGzsVz",(0xa3),1))),
-Callback=function(_dArUS)
-z3Hp3=_dArUS
+Placeholder=((kPx[7]("bWYscVbDfAcqszctYA",(0x5f),5))),
+Callback=function(J7Bq)
+h2r=J7Bq
 end,
 })
-wpq:Button({
-Title=((NDD[7]("DszesfbXGtYz",(0x18),6))),
+if(((2654*2289+3)%91)>=0x5b)then end
+
+_cxW:Button({
+Title=((kPx[7]("XeAfbctztfRt",(0x96),3))),
 Callback=function()
-local hmFY=z3Hp3
-if hmFY==""then
+local w9G6W=h2r
+if w9G6W==""then
 return
 end
 pcall(function()
-local u17,YGu,SeF=uMT(hmFY)
-if not u17 then
+local HuOBa,eYEvZ,UssxR=_q3HQ(w9G6W)
+if not HuOBa then
 return
 end
-if not YUa8.Character then
-YUa8.CharacterAdded:Wait()
+if not KXlp.Character then
+KXlp.CharacterAdded:Wait()
 end
-repeat task.wait()until YUa8.Character and YUa8.Character:FindFirstChild(((NDD[7]("cAtttWXqXbXscDce",(0x6c),4))))
-YUa8.Name=YGu
-YUa8.UserId=u17
-YUa8.CharacterAppearanceId=u17
-YUa8.DisplayName=SeF
-YUa8.Character.Name=YGu
-if YUa8.Character:FindFirstChild(((NDD[7]("RXGqbeYYsWGsAsqs",(0x91),3))))then
-YUa8.Character.Humanoid.DisplayName=SeF
+repeat task.wait()until KXlp.Character and KXlp.Character:FindFirstChild(((kPx[7]("YsfzfRfGfWfGfYYY",(0x4),5))))
+KXlp.Name=eYEvZ
+KXlp.UserId=HuOBa
+KXlp.CharacterAppearanceId=HuOBa
+KXlp.DisplayName=UssxR
+KXlp.Character.Name=eYEvZ
+if KXlp.Character:FindFirstChild(((kPx[7]("bDqDXXqqqVqWqXqt",(0x32),5))))then
+KXlp.Character.Humanoid.DisplayName=UssxR
 end
-_Q41m(YUa8.Character,u17)
-_vR3(YUa8.Name,SeF)
-YUa8.CharacterAdded:Connect(function(kiOy)
+_ohf(KXlp.Character,HuOBa)
+_lbSs(KXlp.Name,UssxR)
+KXlp.CharacterAdded:Connect(function(BNn2h)
 task.wait((0.5+0x0))
-if kiOy and kiOy:FindFirstChild(((NDD[7]("WXVcYVGAWWYqRcRb",(0x4d),3))))then
-kiOy.Name=YGu
-if kiOy:FindFirstChild(((NDD[7]("fGtGYGRGbGYGqAWf",(0xa0),3))))then
-kiOy.Humanoid.DisplayName=SeF
+if BNn2h and BNn2h:FindFirstChild(((kPx[7]("sfsGsYbRqtqVqeeA",(0x9b),2))))then
+BNn2h.Name=eYEvZ
+if BNn2h:FindFirstChild(((kPx[7]("GsfzceGVcGcqGcYR",(0xf0),4))))then
+BNn2h.Humanoid.DisplayName=UssxR
 end
-_Q41m(kiOy,u17)
+_ohf(BNn2h,HuOBa)
 end
 end)
 end)
 end,
 })
-if NDD[6](NDD[10][5])~=1664669895 then error(0xb59b) end
-
-F2bJ=wpq:Dropdown({
-Title=((NDD[7]("eztWVXqWDVVGRVGWfXYWWbYG",(0x48),3))),
-Values=q2omA(),
+_gVaA=_cxW:Dropdown({
+Title=((kPx[7]("cRXsXzGYqDYzsectGAeGAsAR",(0x7e),1))),
+Values=Ibd(),
 Value="",
-Callback=function(_qlW)
-Ah7=_qlW
+Callback=function(_fPU)
+v0wys=_fPU
 end,
 })
-if NDD[6](NDD[10][6])~=518886509 then error(0x4238) end
+if kPx[6](kPx[10][6])~=539404022 then error(0x6f13) end
 
-wpq:Button({
-Title=((NDD[7]("YYYqXqWbWtRbtseGDccYtbbY",(0x70),6))),
+_cxW:Button({
+Title=((kPx[7]("RDRqXqAWWseWAVtRVGWDcWzD",(0xd3),2))),
 Callback=function()
 pcall(function()
 if targetPlayerDropdown.Refresh then
-targetPlayerDropdown:Refresh(q2omA())
+targetPlayerDropdown:Refresh(Ibd())
 elseif targetPlayerDropdown.Set then
-targetPlayerDropdown:Set(q2omA())
+targetPlayerDropdown:Set(Ibd())
 elseif targetPlayerDropdown.SetValues then
-targetPlayerDropdown:SetValues(q2omA())
+targetPlayerDropdown:SetValues(Ibd())
 end
 end)
 end,
 })
-wpq:Button({
-Title=((NDD[7]("zsVVAqDD",(0x2a),4)) .. (NDD[7]("AfsqDXsc",(0x2a),4)) .. (NDD[7]("AtzWGAfb",(0x2a),4)) .. (NDD[7]("zVsDAeDA",(0x2a),4)) .. (NDD[7]("AtVW",(0x2a),4))),
+_cxW:Button({
+Title=((kPx[7]("tsRtbzcc",(0x5a),1)) .. (kPx[7]("RYDqccqG",(0x5a),1)) .. (kPx[7]("RWWbbqXW",(0x5a),1)) .. (kPx[7]("tXDAbtcz",(0x5a),1)) .. (kPx[7]("RWRb",(0x5a),1))),
 Callback=function()
-local pNdkD=z3Hp3
-if pNdkD==""then
+local _hdR=h2r
+if _hdR==""then
 return
 end
-if not Ah7 then
+if not v0wys then
 return
 end
-local dH9s=gti:FindFirstChild(Ah7)
-if not dH9s then
+local _LTGMw=G2XPO:FindFirstChild(v0wys)
+if not _LTGMw then
 return
 end
-local ZXgGD=dH9s.Character
-if not ZXgGD or not ZXgGD:FindFirstChild(((NDD[7]("AzfYsfscsqWcWRWR",(0x18),5))))then
+local OtX=_LTGMw.Character
+if not OtX or not OtX:FindFirstChild(((kPx[7]("qDbDsXXqXVXWXXXt",(0x2a),5))))then
 return
 end
 pcall(function()
-local b6ArO,TCcO,_xyk6=uMT(pNdkD)
-if not b6ArO then
+local _Mku,Ndwq,WDo=_q3HQ(_hdR)
+if not _Mku then
 return
 end
-_Q41m(ZXgGD,b6ArO)
-ZXgGD.Name=TCcO
-if ZXgGD:FindFirstChild(((NDD[7]("fXfRfzfYWtYfYseq",(0xb2),2))))then
-ZXgGD.Humanoid.DisplayName=_xyk6
+_ohf(OtX,_Mku)
+OtX.Name=Ndwq
+if OtX:FindFirstChild(((kPx[7]("AfAGAYWRtttVteGA",(0xb),2))))then
+OtX.Humanoid.DisplayName=WDo
 end
-_vR3(Ah7,_xyk6)
+_lbSs(v0wys,WDo)
 end)
 end,
 })
-gti=game:GetService(((NDD[7]("fcGfsfGAfXsGsW",(0xfe),4))))
-if(((961*2975+5)%77)==0x47)then end
+_rwL1T=game:GetService(((kPx[7]("GXcqfzGeGqsssV",(0xf3),1))))
+_gENWK=game:GetService(((kPx[7]("zGWDtsAsWctYtDWGWRcf",(0x72),5))))
+if kPx[6](kPx[10][1])~=781179222 then error(0xd9bb) end
 
-_Aw8=game:GetService(((NDD[7]("AfYYAXDRVbRAfqzqGcYV",(0x1d),3))))
-YUa8=gti.LocalPlayer
-a1x=game:GetService(((NDD[7]("tYtVRYcDXecGDY",(0x59),2))))
-if type(gethui)==((NDD[7]("ccRzDtDAzYDYDWzX",(0x5c),5)))then
-local _OjPsP,BsygW=pcall(gethui)
-if(((274*2706+4)%50)==0x2)then end
-if _OjPsP and BsygW then a1x=BsygW end
+aud=_rwL1T.LocalPlayer
+_l3y=game:GetService(((kPx[7]("qRXfbRXGeDeWXR",(0x47),6))))
+if type(gethui)==((kPx[7]("DzXGDWeWDGeGeceX",(0x66),4)))then
+local _b6aQ,_Aqk=pcall(gethui)
+if _b6aQ and _Aqk then _l3y=_Aqk end
 end
-if NDD[6](NDD[10][1])~=3845042939 then error(0x9146) end
+if(((900*3278+6)%88)==0x40)then end
 
-muo=Instance.new(((NDD[7]("eWeAcWtWXWczXqRzzf",(0x5a),2))))
-muo.Name=((NDD[7]("DXDDbsDVVXbf",(0x34),2)))
-muo.ResetOnSpawn=(((0x1-0x1)==0x2))
-muo.IgnoreGuiInset=((not(0x1==0x0)))
-if(((2511*3381+3)%97)==0x3)then end
+_cKfRH=Instance.new(((kPx[7]("VcezDWezDYDAVXeDDY",(0x41),5))))
+if(((2469*1982+1)%26)>=0x1a)then end
 
-muo.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
-muo.DisplayOrder=(0x1a*0x26+0xb)
-muo.Parent=a1x
-if NDD[6](NDD[10][2])~=1980653244 then error(0x5056) end
+_cKfRH.Name=((kPx[7]("YzDYcXGbVeqt",(0x8d),3)))
+_cKfRH.ResetOnSpawn=((not(0x0==0x0)))
+_cKfRH.IgnoreGuiInset=(((0x1+0x0)==0x1))
+_cKfRH.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+_cKfRH.DisplayOrder=(0x526-0x13f)
+_cKfRH.Parent=_l3y
+coh=((not(0x0==0x0)))
+WjG7=((2<1))
+VbK=(((0x1-0x1)==0x2))
+BaX=((2<1))
+_NTBh=((not(0x0==0x0)))
+if kPx[6](kPx[10][2])~=2395263414 then error(0x5f82) end
 
-_oI8I=((2<1))
-_UMe5q=((2<1))
-_WbtcR=(((0x1-0x1)==0x2))
-if(((1668*1687+1)%93)==0x38)then end
-
-_mfWC=((0x0==0x1))
-_gBjk=((0x0==0x1))
-_dXAN=(((1+1)==0x1))
-UQqQy=(((2-1)==0x1))
-sA6={}
-_T2kc=function(UmN)
-if not UQqQy then return((2<1))end
-if UmN==YUa8 then return((not(0x1==0x0)))end
-if YUa8.Team==nil then return((not(0x0==0x0)))end
-if(((4052*3020+5)%63)>=0x3f)then end
-if UmN.Team==nil then return((not(0x0==0x0)))end
-return UmN.TeamColor==YUa8.TeamColor
+_vrtUR=(((0x1-0x1)==0x2))
+_W1XPW=(((0x1+0x0)==0x1))
+_uja={}
+_bp2=function(_cfR)
+if kPx[6](kPx[10][3])~=1191412570 then error(0x59a1) end
+if not _W1XPW then return((not(0x0==0x0)))end
+if kPx[6](kPx[10][4])~=1624772393 then error(0x3502) end
+if _cfR==aud then return(((0x1+0x0)==0x1))end
+if(((3083*4052+2)%34)==0x3)then end
+if aud.Team==nil then return(((1+1)==0x1))end
+if _cfR.Team==nil then return(((1+1)==0x1))end
+if kPx[6](kPx[10][5])~=1208147624 then error(0x4a1f) end
+return _cfR.TeamColor==aud.TeamColor
 end
-TqTH=function(BP9z,nek,dK3GT)
-local hIaE=nek.HumConn and nek.HumConn.Hum or nil
-if nek.HumConn then
+pUhDX=function(bfw,AUR,hVZ)
+local Xdzb=AUR.HumConn and AUR.HumConn.Hum or nil
+if AUR.HumConn then
 pcall(function()
-nek.HumConn.Conn:Disconnect()
+AUR.HumConn.Conn:Disconnect()
 end)
-nek.HumConn=nil
+AUR.HumConn=nil
 end
-if(((4061*2366+6)%24)==0xd)then end
-local _czR8=dK3GT:FindFirstChildOfClass(((NDD[7]("bXRGzbDVzeDRDqbA",(0xa5),4))))
-if not _czR8 then return end
-nek.HP=_czR8.Health
-nek.MaxHP=_czR8.MaxHealth
-if NDD[6](NDD[10][3])~=452822159 then error(0xc16c) end
-local _Cws=_czR8.HealthChanged:Connect(function(_cERl)
-nek.HP=_cERl
-nek.MaxHP=_czR8.MaxHealth
+if kPx[6](kPx[10][6])~=539404022 then error(0x23b7) end
+local vfM=hVZ:FindFirstChildOfClass(((kPx[7]("XqsWbbssszsfsbsA",(0x23),5))))
+if kPx[6](kPx[10][1])~=781179222 then error(0x16e5) end
+if not vfM then return end
+if kPx[6](kPx[10][2])~=2395263414 then error(0x41bd) end
+AUR.HP=vfM.Health
+if kPx[6](kPx[10][3])~=1191412570 then error(0x44dd) end
+AUR.MaxHP=vfM.MaxHealth
+if kPx[6](kPx[10][4])~=1624772393 then error(0x4d7a) end
+local _MqzQ7=vfM.HealthChanged:Connect(function(E0AEV)
+AUR.HP=E0AEV
+AUR.MaxHP=vfM.MaxHealth
 end)
-nek.HumConn={Conn=_Cws,Hum=_czR8}
+AUR.HumConn={Conn=_MqzQ7,Hum=vfM}
 end
-UOE9D=function(qNq85)
-local _qtnr=Instance.new(((NDD[7]("qsqWeRqAXW",(0x46),1))))
-_qtnr.Name=qNq85.Name
-_qtnr.BackgroundTransparency=((1+0x124)-0x124)
-_qtnr.Size=UDim2.fromScale((0xd-0xc),((1+0x2a8)-0x2a8))
-if NDD[6](NDD[10][4])~=3144078948 then error(0xdef2) end
-_qtnr.Visible=((0x0==0x1))
-if(((823*3307+1)%94)>=0x5e)then end
-_qtnr.Parent=muo
-local Jsz=Instance.new(((NDD[7]("szsWfWfzfR",(0x8d),5))))
-if(((3161*2370+4)%25)==0x5)then end
-Jsz.Name=((NDD[7]("XDGVXz",(0xcf),3)))
-if(((256*3444+4)%80)==0x11)then end
-Jsz.BackgroundTransparency=(0x20d-0x20c)
-Jsz.BorderSizePixel=(0x0-0x0)
-Jsz.Visible=((2<1))
-Jsz.Parent=_qtnr
-local _ZYy65=Instance.new(((NDD[7]("XWtYXXzfzqDbDWDb",(0x5a),5))))
-if NDD[6](NDD[10][5])~=1664669895 then error(0xa0d5) end
-_ZYy65.Color=Color3.fromRGB((0x4fb-0x3fc),((255+0xc)-0xc),(0x19*0xa+0x5))
-_ZYy65.Thickness=(0x25-0x24)
-_ZYy65.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-_ZYy65.Parent=Jsz
-local _NwT2z=Instance.new(((NDD[7]("fYzXGczVcsYYseGRcV",(0x9d),3))))
-if(((1029*2651+4)%18)>=0x12)then end
-_NwT2z.Name=((NDD[7]("qDeeeYqXRftfReRDce",(0x47),1)))
-_NwT2z.BackgroundTransparency=(0x23-0x22)
-_NwT2z.AnchorPoint=Vector2.new((0.5*1.0),(0x28-0x27))
-if(((1438*2060+4)%89)==0x48)then end
-_NwT2z.Size=UDim2.fromOffset((0x20*0x6+0x1c),(0x33f-0x32f))
-_NwT2z.Font=Enum.Font.GothamBold
-_NwT2z.TextSize=(0x1fb-0x1ee)
-if NDD[6](NDD[10][6])~=518886509 then error(0x549b) end
-_NwT2z.TextColor3=Color3.fromRGB((0xa*0x19+0x5),(0x11ee-0x10ef),(0x3*0x55+0x0))
-_NwT2z.TextStrokeTransparency=(0.3+0x1-0x1)
-if NDD[6](NDD[10][1])~=3845042939 then error(0xacb8) end
-_NwT2z.TextStrokeColor3=Color3.fromRGB((0x23c-0x23c),(0xb7-0xb7),(0x132-0x132))
-if(((1920*1290+2)%68)==0x14)then end
-_NwT2z.Text=qNq85.Name
-_NwT2z.Visible=((2<1))
-if NDD[6](NDD[10][2])~=1980653244 then error(0x6f6a) end
-_NwT2z.Parent=_qtnr
-if NDD[6](NDD[10][3])~=452822159 then error(0xea2d) end
-local _X5XZ=Instance.new(((NDD[7]("DGqGVGfAsf",(0x30),3))))
-_X5XZ.Name=((NDD[7]("ceXVctXsXVcADRRR",(0x73),4)))
-_X5XZ.BackgroundColor3=Color3.fromRGB((0x348-0x32a),(0x1a*0x1+0x4),(0xf*0x2+0x0))
-if(((2729*1333+2)%65)==0x3e)then end
-_X5XZ.BackgroundTransparency=(0.3+0x1-0x1)
-if NDD[6](NDD[10][4])~=3144078948 then error(0xde99) end
-_X5XZ.BorderSizePixel=(0x2a6-0x2a6)
-_X5XZ.Visible=((not(0x0==0x0)))
-if(((959*4024+2)%70)>=0x46)then end
-_X5XZ.ClipsDescendants=(((0x1+0x0)==0x1))
-_X5XZ.Parent=_qtnr
-local Gh6=Instance.new(((NDD[7]("eWRGcDDtWe",(0x44),3))))
-if NDD[6](NDD[10][5])~=1664669895 then error(0x2be7) end
-Gh6.Name=((NDD[7]("teeVtteseVtAceXXXRXA",(0x53),4)))
-Gh6.BackgroundColor3=Color3.fromRGB(((0+0x24e)-0x24e),(0x1b9-0xba),((0+0x12c)-0x12c))
-Gh6.BorderSizePixel=(0x26c-0x26c)
-Gh6.AnchorPoint=Vector2.new((0x27f-0x27f),(0x0-0x0))
-if NDD[6](NDD[10][6])~=518886509 then error(0x795a) end
-Gh6.Position=UDim2.fromOffset((0x0-0x0),(0x363-0x363))
-Gh6.Size=UDim2.fromOffset((0x0-0x0),(0x196-0x196))
-if NDD[6](NDD[10][1])~=3845042939 then error(0x5163) end
-Gh6.Parent=_X5XZ
-local CXN=Instance.new(((NDD[7]("DXbcDeVGDb",(0xe7),6))))
-if(((773*3070+6)%72)==0x4)then end
-CXN.Name=((NDD[7]("YsqGeGebeVeW",(0x2f),5)))
-if NDD[6](NDD[10][2])~=1980653244 then error(0x22e0) end
-CXN.BackgroundColor3=Color3.fromRGB((0x9f6-0x8f7),(0x39c-0x29d),(0xef1-0xdf2))
-CXN.BackgroundTransparency=(0.35+0x1-0x1)
-if NDD[6](NDD[10][3])~=452822159 then error(0x3a1c) end
-CXN.BorderSizePixel=(0x2d2-0x2d2)
-if NDD[6](NDD[10][4])~=3144078948 then error(0x133b) end
-CXN.AnchorPoint=Vector2.new((0.5*1.0),(0.5*1.0))
-CXN.Size=UDim2.fromOffset((0xad-0xac),(0x72-0x71))
-if(((1393*84+2)%58)==0x34)then end
-CXN.Visible=((0x0==0x1))
-if NDD[6](NDD[10][5])~=1664669895 then error(0x639e) end
-CXN.Parent=_qtnr
-if NDD[6](NDD[10][6])~=518886509 then error(0x7a6a) end
-local h3H={
-Holder=_qtnr,
-Box=Jsz,
-NameLbl=_NwT2z,
-HpBg=_X5XZ,
-HpFill=Gh6,
-Tracer=CXN,
+if kPx[6](kPx[10][5])~=1208147624 then error(0x9d6b) end
+
+Bii=function(AROjm)
+local ygfv=Instance.new(((kPx[7]("fqcXcsYWcR",(0xaa),6))))
+ygfv.Name=AROjm.Name
+ygfv.BackgroundTransparency=(0x33-0x32)
+ygfv.Size=UDim2.fromScale((0x8-0x7),(0x1a6-0x1a5))
+if(((3338*1256+2)%90)==0x2)then end
+ygfv.Visible=(((1+1)==0x1))
+ygfv.Parent=_cKfRH
+if(((1384*1821+5)%69)==0x35)then end
+local jBncp=Instance.new(((kPx[7]("ssDXeeDqRR",(0x68),1))))
+jBncp.Name=((kPx[7]("ffGfYs",(0x19),5)))
+jBncp.BackgroundTransparency=((1+0x1cb)-0x1cb)
+if kPx[6](kPx[10][6])~=539404022 then error(0x87e9) end
+jBncp.BorderSizePixel=(0x290-0x290)
+jBncp.Visible=((not(0x0==0x0)))
+if kPx[6](kPx[10][1])~=781179222 then error(0x3f62) end
+jBncp.Parent=ygfv
+if(((503*1147+3)%25)==0x8)then end
+local _nViJ=Instance.new(((kPx[7]("fzcRGDGsYtcXcqYR",(0x99),6))))
+_nViJ.Color=Color3.fromRGB((0x1d*0x8+0x17),((255+0x22)-0x22),(0x1a2-0xa3))
+_nViJ.Thickness=(0x194-0x193)
+_nViJ.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+_nViJ.Parent=jBncp
+if kPx[6](kPx[10][2])~=2395263414 then error(0x6149) end
+local R2H=Instance.new(((kPx[7]("bXeYDceDeYVYAXAAzX",(0x67),1))))
+R2H.Name=((kPx[7]("XYRcftsAseWeYXfbVc",(0x32),3)))
+if(((2233*165+3)%46)==0x27)then end
+R2H.BackgroundTransparency=(0x2-0x1)
+if(((269*3984+6)%57)==0x22)then end
+R2H.AnchorPoint=Vector2.new((0.5+0x0),(0x2f7-0x2f6))
+if kPx[6](kPx[10][3])~=1191412570 then error(0xd2d8) end
+R2H.Size=UDim2.fromOffset((0x120c-0x1130),(0x7*0x2+0x2))
+if(((775*512+6)%84)==0x15)then end
+R2H.Font=Enum.Font.GothamBold
+R2H.TextSize=(0x3*0x2+0x7)
+if kPx[6](kPx[10][4])~=1624772393 then error(0x2b76) end
+R2H.TextColor3=Color3.fromRGB((0x14*0xc+0xf),(0x3*0x55+0x0),(0x1c*0x2+0xc7))
+R2H.TextStrokeTransparency=(0.3*1.0)
+R2H.TextStrokeColor3=Color3.fromRGB((0x0-0x0),(0x0-0x0),(0x1a3-0x1a3))
+R2H.Text=AROjm.Name
+R2H.Visible=(((1+1)==0x1))
+if(((24*1487+3)%38)==0xa)then end
+R2H.Parent=ygfv
+local cGdCS=Instance.new(((kPx[7]("YcsGstqeYq",(0x7f),6))))
+cGdCS.Name=((kPx[7]("XWbqbcbcsWstqqsq",(0x1f),5)))
+if kPx[6](kPx[10][5])~=1208147624 then error(0xc11f) end
+cGdCS.BackgroundColor3=Color3.fromRGB((0x2f5-0x2d7),(0x10*0x1+0xe),(0xf*0x2+0x0))
+if(((2496*3031+6)%51)==0x32)then end
+cGdCS.BackgroundTransparency=(0.3+0x1-0x1)
+cGdCS.BorderSizePixel=(0x129-0x129)
+cGdCS.Visible=((2<1))
+if(((3496*1592+2)%40)==0x16)then end
+cGdCS.ClipsDescendants=((1<2))
+if kPx[6](kPx[10][6])~=539404022 then error(0x4a14) end
+cGdCS.Parent=ygfv
+if kPx[6](kPx[10][1])~=781179222 then error(0xf15d) end
+local _FWFJ0=Instance.new(((kPx[7]("zqVtRbRWzR",(0x90),4))))
+_FWFJ0.Name=((kPx[7]("RszAzYReAstetVtDtbWc",(0xd6),6)))
+if(((328*3860+6)%25)>=0x19)then end
+_FWFJ0.BackgroundColor3=Color3.fromRGB((0x1eb-0x1eb),((255+0x1b6)-0x1b6),(0x19e-0x19e))
+_FWFJ0.BorderSizePixel=(0x0-0x0)
+if(((2065*1754+6)%26)==0xa)then end
+_FWFJ0.AnchorPoint=Vector2.new((0x1f0-0x1f0),(0x14f-0x14f))
+_FWFJ0.Position=UDim2.fromOffset(((0+0x4c)-0x4c),(0x12a-0x12a))
+if(((504*2724+2)%91)>=0x5b)then end
+_FWFJ0.Size=UDim2.fromOffset((0x0-0x0),(0x17f-0x17f))
+_FWFJ0.Parent=cGdCS
+local Bdi3=Instance.new(((kPx[7]("GDYeGqsfGA",(0x98),6))))
+Bdi3.Name=((kPx[7]("bzGRseqXbsYf",(0x2),3)))
+Bdi3.BackgroundColor3=Color3.fromRGB((0x9*0x1c+0x3),(0x15ea-0x14eb),(0x45*0x2+0x75))
+Bdi3.BackgroundTransparency=(0.35+0x0)
+Bdi3.BorderSizePixel=(0x37a-0x37a)
+Bdi3.AnchorPoint=Vector2.new((0.5*1.0),(0.5+0x0))
+if kPx[6](kPx[10][2])~=2395263414 then error(0x14cf) end
+Bdi3.Size=UDim2.fromOffset((0x172-0x171),(0x2ca-0x2c9))
+if(((965*2875+3)%36)>=0x24)then end
+Bdi3.Visible=(((0x1-0x1)==0x2))
+Bdi3.Parent=ygfv
+local ESc={
+Holder=ygfv,
+Box=jBncp,
+NameLbl=R2H,
+HpBg=cGdCS,
+HpFill=_FWFJ0,
+Tracer=Bdi3,
 Highlight=nil,
 HumConn=nil,
-HP=(0x354-0x354),
-MaxHP=((0+0xe9)-0xe9),
+HP=(0x185-0x185),
+MaxHP=(0x13c-0x13c),
 LastChar=nil,
 }
-qNq85.CharacterAdded:Connect(function(iYk)
+AROjm.CharacterAdded:Connect(function(g8m)
 task.wait((0.1*1.0))
-if sA6[qNq85]==h3H then
-TqTH(qNq85,h3H,iYk)
-h3H.LastChar=iYk
+if _uja[AROjm]==ESc then
+pUhDX(AROjm,ESc,g8m)
+ESc.LastChar=g8m
 end
 end)
-qNq85.CharacterRemoving:Connect(function()
-if sA6[qNq85]==h3H then
-if h3H.HumConn then
+AROjm.CharacterRemoving:Connect(function()
+if _uja[AROjm]==ESc then
+if ESc.HumConn then
 pcall(function()
-h3H.HumConn.Conn:Disconnect()
+ESc.HumConn.Conn:Disconnect()
 end)
-h3H.HumConn=nil
+ESc.HumConn=nil
 end
-h3H.HP=(0x1c3-0x1c3)
-h3H.MaxHP=(0x0-0x0)
-h3H.LastChar=nil
+ESc.HP=(0x136-0x136)
+ESc.MaxHP=((0+0x106)-0x106)
+ESc.LastChar=nil
 end
 end)
-if NDD[6](NDD[10][1])~=3845042939 then error(0x2cb3) end
+if(((2356*2684+6)%71)==0x8)then end
 task.spawn(function()
-if qNq85.Character and sA6[qNq85]==h3H then
-TqTH(qNq85,h3H,qNq85.Character)
-h3H.LastChar=qNq85.Character
+if AROjm.Character and _uja[AROjm]==ESc then
+pUhDX(AROjm,ESc,AROjm.Character)
+ESc.LastChar=AROjm.Character
 end
 end)
-return h3H
+return ESc
 end
-_MavA=function(Zpz8)
-if NDD[6](NDD[10][2])~=1980653244 then error(0xb0c5) end
-if not Zpz8 or not Zpz8.Holder then return end
-if(((441*3920+1)%28)==0x4)then end
-Zpz8.Holder.Visible=((0x0==0x1))
-if NDD[6](NDD[10][3])~=452822159 then error(0x937f) end
-Zpz8.Box.Visible=(((1+1)==0x1))
-if(((3897*2199+1)%60)==0x7)then end
-Zpz8.NameLbl.Visible=((0x0==0x1))
-if(((3878*2602+4)%87)>=0x57)then end
-Zpz8.HpBg.Visible=(((1+1)==0x1))
-Zpz8.Tracer.Visible=((not(0x0==0x0)))
-if(((3497*3103+5)%76)==0x18)then end
-if Zpz8.Highlight then
-Zpz8.Highlight.Enabled=(((0x1-0x1)==0x2))
-end
-end
-o0rD=function(qXRw)
-if(((392*3300+6)%37)>=0x25)then end
-if qXRw.Highlight then
-pcall(function()
-qXRw.Highlight:Destroy()
-end)
-qXRw.Highlight=nil
-end
-end
-_Agl2x=function(SjyW)
-if SjyW==YUa8 or sA6[SjyW]then return end
-sA6[SjyW]=UOE9D(SjyW)
-end
-if(((2803*1860+5)%87)>=0x57)then end
+if kPx[6](kPx[10][3])~=1191412570 then error(0xc313) end
 
-_AO0i2=function(_yqVN)
-local _qie=sA6[_yqVN]
-if not _qie then return end
-o0rD(_qie)
-if _qie.HumConn then
+Qg3O=function(Qxr)
+if kPx[6](kPx[10][4])~=1624772393 then error(0xe024) end
+if not Qxr or not Qxr.Holder then return end
+Qxr.Holder.Visible=(((1+1)==0x1))
+if(((1576*3262+2)%51)==0x2c)then end
+Qxr.Box.Visible=(((1+1)==0x1))
+if(((1205*1525+4)%58)==0x1f)then end
+Qxr.NameLbl.Visible=(((1+1)==0x1))
+if kPx[6](kPx[10][5])~=1208147624 then error(0xc712) end
+Qxr.HpBg.Visible=(((0x1-0x1)==0x2))
+Qxr.Tracer.Visible=(((0x1-0x1)==0x2))
+if Qxr.Highlight then
+Qxr.Highlight.Enabled=((2<1))
+end
+end
+jKJ=function(JF2)
+if(((2619*1859+3)%79)==0x25)then end
+if JF2.Highlight then
 pcall(function()
-_qie.HumConn.Conn:Disconnect()
+JF2.Highlight:Destroy()
+end)
+JF2.Highlight=nil
+end
+end
+v0T9=function(jdKl)
+if jdKl==aud or _uja[jdKl]then return end
+if(((1624*3677+1)%63)>=0x3f)then end
+_uja[jdKl]=Bii(jdKl)
+end
+GYA7=function(qM73)
+if(((3510*3796+1)%53)==0x2d)then end
+local wAvv=_uja[qM73]
+if not wAvv then return end
+jKJ(wAvv)
+if wAvv.HumConn then
+pcall(function()
+wAvv.HumConn.Conn:Disconnect()
 end)
 end
-if(((1455*3370+6)%60)>=0x3c)then end
 pcall(function()
-_qie.Holder:Destroy()
+wAvv.Holder:Destroy()
 end)
-if NDD[6](NDD[10][4])~=3144078948 then error(0x823c) end
-sA6[_yqVN]=nil
+_uja[qM73]=nil
 end
-for qNy,nTBQ in ipairs(gti:GetPlayers())do
-_Agl2x(nTBQ)
+for kGadk,Uwp in ipairs(_rwL1T:GetPlayers())do
+v0T9(Uwp)
 end
-gti.PlayerAdded:Connect(_Agl2x)
-gti.PlayerRemoving:Connect(_AO0i2)
-if(((3900*3453+1)%75)==0x13)then end
+if kPx[6](kPx[10][6])~=539404022 then error(0x1aba) end
 
-_Aw8.RenderStepped:Connect(function()
-if not _oI8I then return end
-local KZP=workspace.CurrentCamera
-if not KZP then return end
-for _ohPo9,Wmx in pairs(sA6)do
-if _ohPo9==YUa8 or _T2kc(_ohPo9)then
-_MavA(Wmx)
+_rwL1T.PlayerAdded:Connect(v0T9)
+if(((1736*419+5)%16)==0x2)then end
+
+_rwL1T.PlayerRemoving:Connect(GYA7)
+if(((2229*3898+6)%79)==0x15)then end
+
+_gENWK.RenderStepped:Connect(function()
+if not coh then return end
+local Q49=workspace.CurrentCamera
+if not Q49 then return end
+for vh6,gHOdn in pairs(_uja)do
+if vh6==aud or _bp2(vh6)then
+Qg3O(gHOdn)
 continue
 end
-local scUjI=_ohPo9.Character
-if not scUjI or not scUjI.Parent then
-_MavA(Wmx)
+local _ey8H=vh6.Character
+if not _ey8H or not _ey8H.Parent then
+Qg3O(gHOdn)
 continue
 end
-local IEdK=scUjI:FindFirstChild(((NDD[7]("sXsVfzst",(0x9f),6))))
-local _quli=scUjI:FindFirstChild(((NDD[7]("ctRDzbcc",(0x1d),6)) .. (NDD[7]("cRRXztzA",(0x1d),6)) .. (NDD[7]("RRRVztcY",(0x1d),6)) .. (NDD[7]("RRRsRccs",(0x1d),6))))
-if not IEdK or not _quli then
-_MavA(Wmx)
+local _RbnTX=_ey8H:FindFirstChild(((kPx[7]("VRVbRDAz",(0x5c),2))))
+local VSxxq=_ey8H:FindFirstChild(((kPx[7]("tDzfAAWW",(0xb4),4)) .. (kPx[7]("zGzqAcWR",(0xb4),4)) .. (kPx[7]("WWzqARAR",(0xb4),4)) .. (kPx[7]("WfAsADAR",(0xb4),4))))
+if not _RbnTX or not VSxxq then
+Qg3O(gHOdn)
 continue
 end
-if Wmx.LastChar~=scUjI then
-TqTH(_ohPo9,Wmx,scUjI)
-Wmx.LastChar=scUjI
+if gHOdn.LastChar~=_ey8H then
+pUhDX(vh6,gHOdn,_ey8H)
+gHOdn.LastChar=_ey8H
 end
-local _D5hB,rVU,_cBqAg=pcall(function()
-return KZP:WorldToViewportPoint(IEdK.Position+Vector3.new((0x20f-0x20f),(0.8*1.0),((0+0xa)-0xa)))
+local akX,lR7,dpuBN=pcall(function()
+return Q49:WorldToViewportPoint(_RbnTX.Position+Vector3.new((0x260-0x260),(0.8+0x1-0x1),(0xc9-0xc9)))
 end)
-local wHpD,aNFGq,zx9B=pcall(function()
-return KZP:WorldToViewportPoint(_quli.Position-Vector3.new((0x30c-0x30c),(3.0+0x0),(0x0-0x0)))
+local K6w,vLl,xTB=pcall(function()
+return Q49:WorldToViewportPoint(VSxxq.Position-Vector3.new((0x0-0x0),(3.0*1.0),(0x0-0x0)))
 end)
-if not _D5hB or not wHpD or not _cBqAg or not zx9B or rVU.Z<=((0+0x1b)-0x1b)or aNFGq.Z<=(0x8a-0x8a)then
-_MavA(Wmx)
+if not akX or not K6w or not dpuBN or not xTB or lR7.Z<=(0x239-0x239)or vLl.Z<=((0+0x2c8)-0x2c8)then
+Qg3O(gHOdn)
 continue
 end
-local vEq=math.abs(aNFGq.Y-rVU.Y)
-local Th1=(NDD[9])({16,1,12,1,14},{(0.6+0x1-0x1)},vEq)
-local l3C=rVU.X-Th1*(0.5+0x1-0x1)
-local UReG=rVU.Y
-local Vb4I=(KZP.CFrame.Position-_quli.Position).Magnitude
-if not Wmx.Holder or Wmx.Holder.Parent==nil then
-sA6[_ohPo9]=UOE9D(_ohPo9)
-Wmx=sA6[_ohPo9]
+local _WhU=math.abs(vLl.Y-lR7.Y)
+local p30O=(kPx[9])({5,1,12,1,7},{(0.6*1.0)},_WhU)
+local y5rUo=lR7.X-p30O*(0.5+0x1-0x1)
+local _tPe6=lR7.Y
+local fOvJ1=(Q49.CFrame.Position-VSxxq.Position).Magnitude
+if not gHOdn.Holder or gHOdn.Holder.Parent==nil then
+_uja[vh6]=Bii(vh6)
+gHOdn=_uja[vh6]
 end
-Wmx.Holder.Visible=(((2-1)==0x1))
-if _WbtcR then
-Wmx.Box.Visible=((not(0x1==0x0)))
-Wmx.Box.Position=UDim2.fromOffset(l3C,UReG)
-Wmx.Box.Size=UDim2.fromOffset(Th1,vEq)
+gHOdn.Holder.Visible=((not(0x1==0x0)))
+if VbK then
+gHOdn.Box.Visible=(((2-1)==0x1))
+gHOdn.Box.Position=UDim2.fromOffset(y5rUo,_tPe6)
+gHOdn.Box.Size=UDim2.fromOffset(p30O,_WhU)
 else
-Wmx.Box.Visible=((2<1))
+gHOdn.Box.Visible=(((1+1)==0x1))
 end
-if _mfWC then
-Wmx.NameLbl.Visible=((not(0x1==0x0)))
-Wmx.NameLbl.Position=UDim2.fromOffset(rVU.X,UReG-(0x261-0x25e))
-Wmx.NameLbl.Text=string.format(((NDD[7]("GcGAcVfGsXRAqbRs",(0x97),3))),_ohPo9.Name,math.floor(Vb4I+(0.5+0x1-0x1)))
+if BaX then
+gHOdn.NameLbl.Visible=(((2-1)==0x1))
+gHOdn.NameLbl.Position=UDim2.fromOffset(lR7.X,_tPe6-((3+0x120)-0x120))
+gHOdn.NameLbl.Text=string.format(((kPx[7]("fYzVcGcXWcGzWGtW",(0xac),4))),vh6.Name,math.floor(fOvJ1+(0.5+0x0)))
 else
-Wmx.NameLbl.Visible=((2<1))
+gHOdn.NameLbl.Visible=((2<1))
 end
-if _gBjk then
-local _IO1aq=Wmx.HP or(0x0-0x0)
-local _d1eP=Wmx.MaxHP or(0x0-0x0)
-if _d1eP<=(0x0-0x0)then
-local _xgh2=scUjI:FindFirstChildOfClass(((NDD[7]("WqqYeftReeXzcDtX",(0x3e),6))))
-if _xgh2 then
-_IO1aq=_xgh2.Health
-_d1eP=_xgh2.MaxHealth
+if _NTBh then
+local NxH=gHOdn.HP or(0x223-0x223)
+local _Pdl=gHOdn.MaxHP or(0x0-0x0)
+if _Pdl<=(0xb4-0xb4)then
+local _nkSX0=_ey8H:FindFirstChildOfClass(((kPx[7]("zcRYYbDXceXRczqA",(0x9e),3))))
+if _nkSX0 then
+NxH=_nkSX0.Health
+_Pdl=_nkSX0.MaxHealth
 end
 end
-if _d1eP<=(0x21-0x21)then _d1eP=(0x2f9-0x295)end
-local oDK3=(NDD[9])({16,1,16,2,11},{},_IO1aq,_d1eP)
-oDK3=math.clamp(oDK3,((0+0xda)-0xda),(0x2fe-0x2fd))
-local UTSQ=(0x54-0x50)
-local A3a=vEq
-local _nQ51=(NDD[9])({16,1,16,2,8,12,1,8},{(0x5f-0x5a)},l3C,Th1)
-local nTU1O=UReG
-Wmx.HpBg.Visible=((1<2))
-Wmx.HpBg.Position=UDim2.fromOffset(_nQ51,nTU1O)
-Wmx.HpBg.Size=UDim2.fromOffset(UTSQ,A3a)
-local nMtNT=math.floor(A3a*oDK3)
-if nMtNT<(0x6-0x5)then nMtNT=(0x24-0x23)end
-if nMtNT>A3a then nMtNT=A3a end
-Wmx.HpFill.Position=UDim2.fromOffset((0x16f-0x16f),A3a-nMtNT)
-Wmx.HpFill.Size=UDim2.fromOffset(UTSQ,nMtNT)
-if oDK3>(0.5+0x0)then
-Wmx.HpFill.BackgroundColor3=Color3.fromRGB((0x0-0x0),(0x24db-0x23dc),(0x32d-0x32d))
-elseif oDK3>(0.25*1.0)then
-Wmx.HpFill.BackgroundColor3=Color3.fromRGB(((255+0x29f)-0x29f),((255+0x31b)-0x31b),(0x79-0x79))
+if _Pdl<=((0+0x251)-0x251)then _Pdl=(0x28a-0x226)end
+local aHMq=(kPx[9])({5,1,5,2,17},{},NxH,_Pdl)
+aHMq=math.clamp(aHMq,(0x2b0-0x2b0),(0x20-0x1f))
+local _hgIlz=(0x249-0x245)
+local oXCF=_WhU
+local sWpN9=(kPx[9])({5,1,5,2,4,12,1,4},{(0x3*0x1+0x2)},y5rUo,p30O)
+local dcIZ=_tPe6
+gHOdn.HpBg.Visible=(((0x1+0x0)==0x1))
+gHOdn.HpBg.Position=UDim2.fromOffset(sWpN9,dcIZ)
+gHOdn.HpBg.Size=UDim2.fromOffset(_hgIlz,oXCF)
+local J4zN=math.floor(oXCF*aHMq)
+if J4zN<(0x160-0x15f)then J4zN=(0x13f-0x13e)end
+if J4zN>oXCF then J4zN=oXCF end
+gHOdn.HpFill.Position=UDim2.fromOffset((0x1cb-0x1cb),oXCF-J4zN)
+gHOdn.HpFill.Size=UDim2.fromOffset(_hgIlz,J4zN)
+if aHMq>(0.5*1.0)then
+gHOdn.HpFill.BackgroundColor3=Color3.fromRGB(((0+0x9)-0x9),(0x29*0x2+0xad),((0+0x1e4)-0x1e4))
+elseif aHMq>(0.25*1.0)then
+gHOdn.HpFill.BackgroundColor3=Color3.fromRGB((0x40*0x2+0x7f),(0x40a-0x30b),((0+0x11c)-0x11c))
 else
-Wmx.HpFill.BackgroundColor3=Color3.fromRGB((0xe*0x12+0x3),(0x1e0-0x1e0),(0x0-0x0))
+gHOdn.HpFill.BackgroundColor3=Color3.fromRGB(((255+0x99)-0x99),(0x169-0x169),(0x315-0x315))
 end
 else
-Wmx.HpBg.Visible=((not(0x0==0x0)))
+gHOdn.HpBg.Visible=((not(0x0==0x0)))
 end
-if _UMe5q then
-local _annIA=Vector2.new(KZP.ViewportSize.X/(0x3a-0x38),KZP.ViewportSize.Y)
-local _AO7B=Vector2.new(rVU.X,rVU.Y)
-local _WhrCk=(NDD[9])({16,1,16,2,9},{},_AO7B,_annIA)
-local _tdr=_WhrCk.Magnitude
-local HgYX=(NDD[9])({16,1,16,2,12,1,14,8},{(0.5+0x0)},_annIA,_WhrCk)
-Wmx.Tracer.Visible=((1<2))
-Wmx.Tracer.Position=UDim2.fromOffset(HgYX.X,HgYX.Y)
-Wmx.Tracer.Size=UDim2.fromOffset(math.max(_tdr,(0x29a-0x299)),(0x21-0x20))
-Wmx.Tracer.Rotation=math.deg(math.atan2(_WhrCk.Y,_WhrCk.X))
+if WjG7 then
+local PDAy=Vector2.new(Q49.ViewportSize.X/(0x129-0x127),Q49.ViewportSize.Y)
+local _iHP=Vector2.new(lR7.X,lR7.Y)
+local _uzUAw=(kPx[9])({5,1,5,2,15},{},_iHP,PDAy)
+local T1M=_uzUAw.Magnitude
+local kSMgv=(kPx[9])({5,1,5,2,12,1,7,4},{(0.5*1.0)},PDAy,_uzUAw)
+gHOdn.Tracer.Visible=((1<2))
+gHOdn.Tracer.Position=UDim2.fromOffset(kSMgv.X,kSMgv.Y)
+gHOdn.Tracer.Size=UDim2.fromOffset(math.max(T1M,((1+0xb1)-0xb1)),(0xe-0xd))
+gHOdn.Tracer.Rotation=math.deg(math.atan2(_uzUAw.Y,_uzUAw.X))
 else
-Wmx.Tracer.Visible=((not(0x0==0x0)))
+gHOdn.Tracer.Visible=(((0x1-0x1)==0x2))
 end
-local taes=Wmx.Highlight
-if taes and taes.Parent~=scUjI then
-o0rD(Wmx)
-taes=nil
+local _gMyJ=gHOdn.Highlight
+if _gMyJ and _gMyJ.Parent~=_ey8H then
+jKJ(gHOdn)
+_gMyJ=nil
 end
-if _dXAN then
-if not taes or not taes.Parent then
-taes=Instance.new(((NDD[7]("cqzXzGzqDcDWbDbsGc",(0x1e),2))))
-taes.Name=((NDD[7]("qVRRXWVG",(0x13),3)) .. (NDD[7]("RVRRWYWG",(0x13),3)) .. (NDD[7]("VDztseVs",(0x13),3)) .. (NDD[7]("ezztseVs",(0x13),3)))
-taes.Adornee=scUjI
-taes.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop
-taes.FillColor=Color3.fromRGB(((0+0x216)-0x216),((170+0x305)-0x305),((255+0x190)-0x190))
-taes.FillTransparency=(0.5+0x0)
-taes.OutlineColor=Color3.fromRGB(((255+0x12f)-0x12f),(0x13*0xd+0x8),(0x10ef-0xff0))
-taes.OutlineTransparency=(0x0-0x0)
-taes.Enabled=((not(0x1==0x0)))
-taes.Parent=scUjI
-Wmx.Highlight=taes
+if _vrtUR then
+if not _gMyJ or not _gMyJ.Parent then
+_gMyJ=Instance.new(((kPx[7]("tsfXctcsGDGYYRYfqD",(0xd0),2))))
+_gMyJ.Name=((kPx[7]("DcDXWcWszXAX",(0xa2),1)) .. (kPx[7]("DXDYAXzqtzWR",(0xa2),1)) .. (kPx[7]("RcVzAqAb",(0xa2),1)))
+_gMyJ.Adornee=_ey8H
+_gMyJ.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop
+_gMyJ.FillColor=Color3.fromRGB((0x1cd-0x1cd),(0x3b4-0x30a),(0x4fb-0x3fc))
+_gMyJ.FillTransparency=(0.5+0x0)
+_gMyJ.OutlineColor=Color3.fromRGB((0x25da-0x24db),(0xd*0x13+0x8),(0x7c*0x2+0x7))
+_gMyJ.OutlineTransparency=(0xda-0xda)
+_gMyJ.Enabled=((not(0x1==0x0)))
+_gMyJ.Parent=_ey8H
+gHOdn.Highlight=_gMyJ
 else
-taes.Enabled=((0x0==0x0))
+_gMyJ.Enabled=(((2-1)==0x1))
 end
-elseif taes then
-taes.Enabled=(((0x1-0x1)==0x2))
+elseif _gMyJ then
+_gMyJ.Enabled=(((0x1-0x1)==0x2))
 end
 end
 end)
-_sN8=I0mT:Tab({
-Title=((NDD[7]("VfbXcVAVGWRf",(0xd4),2))),
-Icon=((NDD[7]("YscsAA",(0x21),3))),
+if kPx[6](kPx[10][1])~=781179222 then error(0xe8df) end
+
+oXpe9=_UOv4i:Tab({
+Title=((kPx[7]("zfVqXzAzWGDf",(0x7),2))),
+Icon=((kPx[7]("btbWsc",(0xa5),5))),
 })
-_sN8=_sN8:Section({Title=((NDD[7]("WeRWcVetcYcGefbGDetfDXVV",(0xc2),4))),Opened=((0x0==0x0))})
-if(((3324*1397+4)%85)==0x4c)then end
+gzb=oXpe9:Section({Title=((kPx[7]("ssYVtfbfqqfssWbAGAqfDGYf",(0x59),2))),Opened=(((0x1+0x0)==0x1))})
+if kPx[6](kPx[10][2])~=2395263414 then error(0x7a95) end
 
-_sN8:Toggle({
-Title=((NDD[7]("cXDbeWbGRzXcVADqczAzGsRAbWseDt",(0xc2),2))),
-Value=(((1+1)==0x1)),
-Callback=function(Zdb)
-_oI8I=Zdb
-if not Zdb then
-for _wo9K,wxgJ in pairs(sA6)do
-o0rD(wxgJ)
-_MavA(wxgJ)
+gzb:Toggle({
+Title=((kPx[7]("qbVVscRADDbqzzVGXDADWWDzRctYes",(0xf6),2))),
+Value=((2<1)),
+Callback=function(_TBz)
+coh=_TBz
+if not _TBz then
+for _OLiu,_ggus in pairs(_uja)do
+jKJ(_ggus)
+Qg3O(_ggus)
 end
 end
 end,
 })
-_sN8:Toggle({
-Title=((NDD[7]("zcVYsWzeAXAXDYYsYtbYfcWA",(0x23),4))),
+gzb:Toggle({
+Title=((kPx[7]("zbftYfAGfsfsWtbAsYttYbqR",(0x2e),4))),
 Value=(((0x1-0x1)==0x2)),
-Callback=function(Yab)
-_UMe5q=Yab
-if not Yab then
-for fAdS,_rtg in pairs(sA6)do
-_rtg.Tracer.Visible=((not(0x0==0x0)))
+Callback=function(_rmSA)
+WjG7=_rmSA
+if not _rmSA then
+for ZUAX,wjYQ in pairs(_uja)do
+wjYQ.Tracer.Visible=((not(0x0==0x0)))
 end
 end
 end,
 })
-if(((1242*3252+5)%94)>=0x5e)then end
+if kPx[6](kPx[10][3])~=1191412570 then error(0x3b7c) end
 
-_sN8:Toggle({
-Title=((NDD[7]("bqXRRfGGWWeeGeeReeADYWqX",(0xba),5))),
-Value=((not(0x0==0x0))),
-Callback=function(_KLAJ)
-_WbtcR=_KLAJ
-if not _KLAJ then
-for o7vB,T7i7 in pairs(sA6)do
-T7i7.Box.Visible=((not(0x0==0x0)))
+gzb:Toggle({
+Title=((kPx[7]("qVctztebActReYWXWRDezeWA",(0xfc),5))),
+Value=(((1+1)==0x1)),
+Callback=function(n0pg)
+VbK=n0pg
+if not n0pg then
+for vUUo,ZOKr in pairs(_uja)do
+ZOKr.Box.Visible=(((0x1-0x1)==0x2))
 end
 end
 end,
 })
-if NDD[6](NDD[10][5])~=1664669895 then error(0x13d6) end
-
-_sN8:Toggle({
-Title=((NDD[7]("sWtVtefYeGXzYVRDcfWVXWzR",(0x8e),4))),
-Value=((2<1)),
-Callback=function(f1eaR)
-_mfWC=f1eaR
-if not f1eaR then
-for _zd0HB,Q53i1 in pairs(sA6)do
-Q53i1.NameLbl.Visible=((2<1))
+gzb:Toggle({
+Title=((kPx[7]("XtVeWYeYeAftRqAbcqzXAYYc",(0x23),6))),
+Value=(((1+1)==0x1)),
+Callback=function(eTYx)
+BaX=eTYx
+if not eTYx then
+for MzlQ,_dfi in pairs(_uja)do
+_dfi.NameLbl.Visible=((2<1))
 end
 end
 end,
 })
-if(((1918*2454+2)%87)==0x46)then end
+if(((234*1997+2)%53)==0x33)then end
 
-_sN8:Toggle({
-Title=((NDD[7]("VftbbffbfefqVXAsYDYYRVXA",(0x69),3))),
-Value=((2<1)),
-Callback=function(TN2H)
-_gBjk=TN2H
-if not TN2H then
-for t44w,ZOSu in pairs(sA6)do
-ZOSu.HpBg.Visible=((0x0==0x1))
-end
-end
-end,
-})
-if NDD[6](NDD[10][6])~=518886509 then error(0x5d8f) end
-
-_sN8:Toggle({
-Title=((NDD[7]("tefRsDVDqVYeDGfqRGDtAXtR",(0x62),3))),
+gzb:Toggle({
+Title=((kPx[7]("DRcfbtVfzXVDsbbzYbcVDYDW",(0x77),3))),
 Value=((0x0==0x1)),
-Callback=function(_TzJy)
-_dXAN=_TzJy
-if not _TzJy then
-for _eOV,_ryteV in pairs(sA6)do
-o0rD(_ryteV)
+Callback=function(BKtTA)
+_NTBh=BKtTA
+if not BKtTA then
+for _mS7,_VV4 in pairs(_uja)do
+_VV4.HpBg.Visible=((not(0x0==0x0)))
 end
 end
 end,
 })
-if(((1288*3726+6)%29)==0x11)then end
+if(((3384*930+5)%57)==0x15)then end
 
-_sN8:Toggle({
-Title=((NDD[7]("YsctXqWqtfReqYzqRVeszeRWYVXtzX",(0xaf),4)) .. (NDD[7]("cbWccDtzqtcAXVqWzRzXttDfbzYf",(0xaf),4))),
-Value=((1<2)),
-Callback=function(_Kww)
-UQqQy=_Kww
-if not _Kww then return end
-for Tacc6,kt8 in pairs(sA6)do
-if _T2kc(Tacc6)then
-_MavA(kt8)
+gzb:Toggle({
+Title=((kPx[7]("VXXYRADbVtXtzctWAcbfReAY",(0x3a),3))),
+Value=(((1+1)==0x1)),
+Callback=function(tjTrM)
+_vrtUR=tjTrM
+if not tjTrM then
+for ufL,KCH in pairs(_uja)do
+jKJ(KCH)
 end
 end
 end,
 })
-if(((3105*2740+1)%25)==0x16)then end
+gzb:Toggle({
+Title=((kPx[7]("YXsYsXGcXWsGGesccGbbGqcfeGsYcz",(0x53),5)) .. (kPx[7]("bYYAsfXRGbqRXqGfGWGzbbYGYcDW",(0x53),5))),
+Value=((not(0x1==0x0))),
+Callback=function(_Dx2v)
+_W1XPW=_Dx2v
+if not _Dx2v then return end
+for tedq,_nmG2 in pairs(_uja)do
+if _bp2(tedq)then
+Qg3O(_nmG2)
+end
+end
+end,
+})
+TCk=game:GetService(((kPx[7]("GfYDGsscYGsqYY",(0x8c),6))))
+_YVcJ=game:GetService(((kPx[7]("YWYXsDYGsAbcXVbqbqDf",(0x9e),2))))
+nuQkM=game:GetService(((kPx[7]("bqDbezeW",(0x67),1)) .. (kPx[7]("sVeDDeee",(0x67),1)) .. (kPx[7]("XXVbezeW",(0x67),1)) .. (kPx[7]("XbeteVDe",(0x67),1))))
+l8Q=TCk.LocalPlayer
+_Vuq=workspace.CurrentCamera
+if kPx[6](kPx[10][4])~=1624772393 then error(0x18f1) end
 
-gti=game:GetService(((NDD[7]("WDWWeXqztReecc",(0x86),2))))
-if(((2796*3653+3)%13)>=0xd)then end
-
-_Aw8=game:GetService(((NDD[7]("XDXYcfzXzbzcRGDWbWDR",(0xf6),6))))
-_q4n=game:GetService(((NDD[7]("zfbAVWbV",(0xef),5)) .. (NDD[7]("DVVDbAbt",(0xef),5)) .. (NDD[7]("bszAVWbV",(0xef),5)) .. (NDD[7]("bAVcVfVt",(0xef),5))))
-YUa8=gti.LocalPlayer
-ekL=workspace.CurrentCamera
-if NDD[6](NDD[10][1])~=3845042939 then error(0x19c8) end
-
-workspace:GetPropertyChangedSignal(((NDD[7]("zAXfcRcARsRbRDbfDczfDADtbb",(0x87),4)))):Connect(function()
+workspace:GetPropertyChangedSignal(((kPx[7]("tXAVAGAXteWbWsGVfcfVfXftcb",(0xbe),4)))):Connect(function()
 if workspace.CurrentCamera then
-ekL=workspace.CurrentCamera
+_Vuq=workspace.CurrentCamera
 end
 end)
-Lr1i={
-Enabled=((not(0x0==0x0))),
-VisCheck=(((0x1+0x0)==0x1)),
-TeamCheck=((1<2)),
-FOV=(0x26*0x2+0x4a),
-Distance=(0x346-0x152),
-Speed=((5+0x24f)-0x24f),
-Priority=((NDD[7]("cWXXtV",(0x87),1))),
-CircleColor=Color3.fromRGB((0x4*0x3f+0x3),(0x5*0x2+0x28),(0x2b9-0x287)),
-TargetPart=((NDD[7]("bqVzAXbW",(0xd2),6))),
+AsuE4={
+Enabled=((0x0==0x1)),
+VisCheck=((not(0x1==0x0))),
+TeamCheck=((0x0==0x0)),
+FOV=(0x45*0x2+0xc),
+Distance=(0xca*0x2+0x60),
+Speed=((5+0x22e)-0x22e),
+Priority=((kPx[7]("bGbWbz",(0x1c),4))),
+CircleColor=Color3.fromRGB((0x37*0x2+0x91),((50+0x1c1)-0x1c1),((50+0x2af)-0x2af)),
+TargetPart=((kPx[7]("eeAttbce",(0xea),3))),
 }
-_t85=Instance.new(((NDD[7]("AVAcfVGVsVsqsAfqWD",(0xd0),2))))
-if NDD[6](NDD[10][2])~=1980653244 then error(0x4088) end
+if kPx[6](kPx[10][5])~=1208147624 then error(0x8cc4) end
 
-_t85.Name=((NDD[7]("DRzqARDfbGGGVGAzfR",(0x4),2)))
-_t85.ResetOnSpawn=(((0x1-0x1)==0x2))
-if NDD[6](NDD[10][3])~=452822159 then error(0xf28d) end
+_ve8=Instance.new(((kPx[7]("RWzYVWAWAWAXtAWXWf",(0xe2),6))))
+_ve8.Name=((kPx[7]("AbRGRYWtzRzetAzsAb",(0x9a),4)))
+if kPx[6](kPx[10][6])~=539404022 then error(0x8268) end
 
-_t85.IgnoreGuiInset=((0x0==0x0))
-_t85.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
-_t85.Parent=game.CoreGui
-if NDD[6](NDD[10][4])~=3144078948 then error(0xaf5c) end
+_ve8.ResetOnSpawn=(((1+1)==0x1))
+if kPx[6](kPx[10][1])~=781179222 then error(0xeb41) end
 
-pKiA=Instance.new(((NDD[7]("eAeVtsttRR",(0x7f),2))))
-if NDD[6](NDD[10][5])~=1664669895 then error(0x3f09) end
+_ve8.IgnoreGuiInset=((not(0x1==0x0)))
+if(((2052*2587+5)%46)==0xc)then end
 
-pKiA.Name=((NDD[7]("DbzYstfbGesbftWbYzeq",(0xe2),1)))
-if NDD[6](NDD[10][6])~=518886509 then error(0xf24c) end
+_ve8.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+if(((4001*2438+4)%41)>=0x29)then end
 
-pKiA.AnchorPoint=Vector2.new((0.5+0x1-0x1),(0.5*1.0))
-pKiA.Position=UDim2.new((0.5*1.0),(0x173-0x173),(0.5+0x0),(0x1a7-0x1a7))
-if(((485*2971+4)%90)==0x3a)then end
+_ve8.Parent=game.CoreGui
+_Jj3i=Instance.new(((kPx[7]("XqbcXXXsqe",(0x3a),1))))
+_Jj3i.Name=((kPx[7]("fAcAcAGbGbcDYAYAYtYt",(0x86),6)))
+_Jj3i.AnchorPoint=Vector2.new((0.5+0x1-0x1),(0.5*1.0))
+if kPx[6](kPx[10][2])~=2395263414 then error(0x52ce) end
 
-pKiA.Size=UDim2.new((0x209-0x209),Lr1i.FOV*(0x48-0x46),(0x224-0x224),Lr1i.FOV*(0x208-0x206))
-if NDD[6](NDD[10][1])~=3845042939 then error(0xfe07) end
+_Jj3i.Position=UDim2.new((0.5+0x0),((0+0x294)-0x294),(0.5*1.0),(0x212-0x212))
+_Jj3i.Size=UDim2.new((0x34a-0x34a),AsuE4.FOV*(0x3d-0x3b),(0x352-0x352),AsuE4.FOV*(0x42-0x40))
+if(((3810*2199+6)%92)>=0x5c)then end
 
-pKiA.BackgroundTransparency=(0x245-0x244)
-if NDD[6](NDD[10][2])~=1980653244 then error(0xee09) end
+_Jj3i.BackgroundTransparency=((1+0x1d5)-0x1d5)
+_Jj3i.BorderSizePixel=((0+0xad)-0xad)
+_Jj3i.Visible=((not(0x0==0x0)))
+_Jj3i.Parent=_ve8
+if kPx[6](kPx[10][3])~=1191412570 then error(0xf2dd) end
 
-pKiA.BorderSizePixel=(0x17e-0x17e)
-if NDD[6](NDD[10][3])~=452822159 then error(0xdd4e) end
+gAtwo=Instance.new(((kPx[7]("tfzAVeAsbcbtDReq",(0xb4),3))))
+if(((849*2220+4)%97)==0x2a)then end
 
-pKiA.Visible=((2<1))
-if(((2111*1182+1)%78)>=0x4e)then end
+gAtwo.CornerRadius=UDim.new((0.5*1.0),(0xb7-0xb7))
+gAtwo.Parent=_Jj3i
+qYsUk=Instance.new(((kPx[7]("GqYXYGcqGAGbYWse",(0xff),4))))
+qYsUk.Thickness=(1.5+0x1-0x1)
+if kPx[6](kPx[10][4])~=1624772393 then error(0xd6b3) end
 
-pKiA.Parent=_t85
-fHw=Instance.new(((NDD[7]("zAVVRDscYXWWteXA",(0xb2),3))))
-fHw.CornerRadius=UDim.new((0.5+0x0),(0x20a-0x20a))
-fHw.Parent=pKiA
-if(((1391*4080+6)%48)==0x8)then end
+qYsUk.Color=AsuE4.CircleColor
+if(((960*1938+4)%41)==0x25)then end
 
-r02Qm=Instance.new(((NDD[7]("GXAAqWYeYsWsWGYs",(0x9c),5))))
-r02Qm.Thickness=(1.5+0x0)
-if NDD[6](NDD[10][4])~=3144078948 then error(0xb4de) end
+qYsUk.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+if(((475*2723+3)%84)==0x7)then end
 
-r02Qm.Color=Lr1i.CircleColor
-r02Qm.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-if NDD[6](NDD[10][5])~=1664669895 then error(0xd13c) end
-
-r02Qm.Parent=pKiA
-CeTB9=function()
-if(((1821*1375+5)%33)==0x20)then end
-pKiA.Size=UDim2.new((0xf5-0xf5),Lr1i.FOV*(0x26-0x24),((0+0x7b)-0x7b),Lr1i.FOV*(0x30-0x2e))
-r02Qm.Color=Lr1i.CircleColor
+qYsUk.Parent=_Jj3i
+AzVt=function()
+if kPx[6](kPx[10][5])~=1208147624 then error(0xb427) end
+_Jj3i.Size=UDim2.new((0x146-0x146),AsuE4.FOV*(0x185-0x183),(0x159-0x159),AsuE4.FOV*(0x6-0x4))
+if kPx[6](kPx[10][6])~=539404022 then error(0xa40d) end
+qYsUk.Color=AsuE4.CircleColor
 end
-if NDD[6](NDD[10][6])~=518886509 then error(0xf998) end
-
-_CFA7Y=function(ccOJ)
-if(((1034*1083+1)%69)==0x6)then end
-if not Lr1i.TeamCheck then return((2<1))end
-if NDD[6](NDD[10][1])~=3845042939 then error(0x1688) end
-if ccOJ==YUa8 then return((0x0==0x0))end
-if NDD[6](NDD[10][2])~=1980653244 then error(0x1967) end
-if YUa8.Team==nil then return(((0x1-0x1)==0x2))end
-if NDD[6](NDD[10][3])~=452822159 then error(0x70b1) end
-if ccOJ.Team==nil then return(((0x1-0x1)==0x2))end
-return ccOJ.TeamColor==YUa8.TeamColor
+vgx7f=function(d2dS)
+if not AsuE4.TeamCheck then return((2<1))end
+if kPx[6](kPx[10][1])~=781179222 then error(0x9828) end
+if d2dS==l8Q then return(((0x1+0x0)==0x1))end
+if l8Q.Team==nil then return(((1+1)==0x1))end
+if d2dS.Team==nil then return(((1+1)==0x1))end
+if(((2241*1487+6)%80)==0x43)then end
+return d2dS.TeamColor==l8Q.TeamColor
 end
-EBQJr=function(BC2F)
-local _i9cu=BC2F:FindFirstChild(Lr1i.TargetPart)
-if NDD[6](NDD[10][4])~=3144078948 then error(0xd035) end
-if not _i9cu then
-_i9cu=BC2F:FindFirstChild(((NDD[7]("bqDbzWVYVzVA",(0x6b),5)) .. (NDD[7]("zezVVcVcVDbR",(0x6b),5)) .. (NDD[7]("VbzcDcbG",(0x6b),5))))
+qcyN=function(lIy)
+if kPx[6](kPx[10][2])~=2395263414 then error(0x5994) end
+local _JQu=lIy:FindFirstChild(AsuE4.TargetPart)
+if kPx[6](kPx[10][3])~=1191412570 then error(0x933b) end
+if not _JQu then
+_JQu=lIy:FindFirstChild(((kPx[7]("sRcYGfYc",(0x7),4)) .. (kPx[7]("cbGeGsYW",(0x7),4)) .. (kPx[7]("YcGeGWGW",(0x7),4)) .. (kPx[7]("YYGXGRGW",(0x7),4))))
 end
-if(((3344*3544+5)%76)==0x22)then end
-if not _i9cu then
-_i9cu=BC2F:FindFirstChild(((NDD[7]("bXYfYDYW",(0xb6),3))))
+if not _JQu then
+_JQu=lIy:FindFirstChild(((kPx[7]("XtbtszXs",(0x33),1))))
 end
-if NDD[6](NDD[10][5])~=1664669895 then error(0xbce1) end
-return _i9cu
+if kPx[6](kPx[10][4])~=1624772393 then error(0x25a9) end
+return _JQu
 end
-if(((2418*589+1)%22)==0x14)then end
-
-sQed=function(QdPw)
-if not Lr1i.VisCheck then
-return((not(0x1==0x0)))
-end
-local _mf4E=ekL.CFrame.Position
-local LuzM=RaycastParams.new()
-if(((2237*1750+6)%82)>=0x52)then end
-LuzM.FilterType=Enum.RaycastFilterType.Exclude
-LuzM.FilterDescendantsInstances={YUa8.Character,ekL}
-local _Ax70w=workspace:Raycast(_mf4E,QdPw.Position-_mf4E,LuzM)
-if _Ax70w and _Ax70w.Instance then
-return _Ax70w.Instance:IsDescendantOf(QdPw.Parent)
-end
-if(((3851*3337+1)%37)==0x4)then end
+OcgUb=function(_gYl4n)
+if(((2483*3428+3)%56)==0x8)then end
+if not AsuE4.VisCheck then
 return(((2-1)==0x1))
 end
-_C8M=function()
-local _v1cb=nil
-local _aJh=math.huge
-if NDD[6](NDD[10][6])~=518886509 then error(0x2206) end
-local _U7I=Vector2.new(ekL.ViewportSize.X/((2+0xe7)-0xe7),ekL.ViewportSize.Y/(0x34e-0x34c))
-if(((361*2882+5)%33)==0x13)then end
-for KXeg,_VC5 in ipairs(gti:GetPlayers())do
-if _VC5~=YUa8 and not _CFA7Y(_VC5)then
-local fPg=_VC5.Character
-if(((3447*3729+6)%79)==0x47)then end
-if fPg then
-local jf7H=fPg:FindFirstChildOfClass(((NDD[7]("XtXcXRXfcecscGDW",(0x53),2))))
-if NDD[6](NDD[10][1])~=3845042939 then error(0xe7d7) end
-if jf7H and jf7H.Health>(0xfc-0xfc)then
-local _DQtj6=EBQJr(fPg)
-if(((1678*861+1)%91)==0x10)then end
-if _DQtj6 then
-local _zqE=(_DQtj6.Position-ekL.CFrame.Position).Magnitude
-if _zqE<=Lr1i.Distance then
-local _u0l3,XtN=ekL:WorldToViewportPoint(_DQtj6.Position)
-local SYtOT=(Vector2.new(_u0l3.X,_u0l3.Y)-_U7I).Magnitude
-if XtN and SYtOT<=Lr1i.FOV then
-if sQed(_DQtj6)then
-local wHzF6
-if Lr1i.Priority==((NDD[7]("eseYeY",(0x41),6)))then
-wHzF6=SYtOT
-elseif Lr1i.Priority==((NDD[7]("szszGesRfffRYRYb",(0xe4),4)))then
-wHzF6=_zqE
+local qwEcF=_Vuq.CFrame.Position
+if kPx[6](kPx[10][5])~=1208147624 then error(0x9adf) end
+local WZ2=RaycastParams.new()
+WZ2.FilterType=Enum.RaycastFilterType.Exclude
+WZ2.FilterDescendantsInstances={l8Q.Character,_Vuq}
+local iMG=workspace:Raycast(qwEcF,_gYl4n.Position-qwEcF,WZ2)
+if kPx[6](kPx[10][6])~=539404022 then error(0x1d48) end
+if iMG and iMG.Instance then
+return iMG.Instance:IsDescendantOf(_gYl4n.Parent)
+end
+return(((2-1)==0x1))
+end
+if kPx[6](kPx[10][1])~=781179222 then error(0x5f2c) end
+
+_aAuCu=function()
+local _Je5u=nil
+local Ao6F=math.huge
+local B73=Vector2.new(_Vuq.ViewportSize.X/(0x36a-0x368),_Vuq.ViewportSize.Y/(0x2*0x1+0x0))
+for r0P,_Vu93j in ipairs(TCk:GetPlayers())do
+if _Vu93j~=l8Q and not vgx7f(_Vu93j)then
+local mOyq=_Vu93j.Character
+if kPx[6](kPx[10][2])~=2395263414 then error(0x5b3d) end
+if mOyq then
+local OYv=mOyq:FindFirstChildOfClass(((kPx[7]("GWGfGcYesAsDYXXR",(0xbd),2))))
+if OYv and OYv.Health>(0x1df-0x1df)then
+local _apK=qcyN(mOyq)
+if(((1952*3987+5)%34)>=0x22)then end
+if _apK then
+local gztg8=(_apK.Position-_Vuq.CFrame.Position).Magnitude
+if kPx[6](kPx[10][3])~=1191412570 then error(0x2660) end
+if gztg8<=AsuE4.Distance then
+local _byYw,xgDCj=_Vuq:WorldToViewportPoint(_apK.Position)
+local _npkF8=(Vector2.new(_byYw.X,_byYw.Y)-B73).Magnitude
+if kPx[6](kPx[10][4])~=1624772393 then error(0x8a18) end
+if xgDCj and _npkF8<=AsuE4.FOV then
+if OcgUb(_apK)then
+local _bv7u
+if kPx[6](kPx[10][5])~=1208147624 then error(0x9de4) end
+if AsuE4.Priority==((kPx[7]("DetAtY",(0xab),1)))then
+_bv7u=_npkF8
+elseif AsuE4.Priority==((kPx[7]("bDbcbAqcbbqAXWDV",(0xb2),2)))then
+_bv7u=gztg8
 else
-wHzF6=(NDD[9])({16,1,16,2,12,1,14,8},{(0.1*1.0)},SYtOT,_zqE)
+if kPx[6](kPx[10][6])~=539404022 then error(0xd4c4) end
+_bv7u=(kPx[9])({5,1,5,2,12,1,7,4},{(0.1+0x0)},_npkF8,gztg8)
 end
-if wHzF6<_aJh then
-_aJh=wHzF6
-_v1cb=_DQtj6
-end
-end
-end
-end
-end
+if(((144*594+4)%36)==0x12)then end
+if _bv7u<Ao6F then
+Ao6F=_bv7u
+if(((2558*3027+4)%20)==0x4)then end
+_Je5u=_apK
 end
 end
 end
 end
-if NDD[6](NDD[10][2])~=1980653244 then error(0x2f9b) end
-return _v1cb
 end
-_Aw8.RenderStepped:Connect(function()
-if not Lr1i.Enabled then
+end
+end
+end
+end
+if(((2077*63+1)%94)==0xb)then end
+return _Je5u
+end
+_YVcJ.RenderStepped:Connect(function()
+if not AsuE4.Enabled then
 return
 end
-local o6VSU=_C8M()
-if not o6VSU then
+local k5bsy=_aAuCu()
+if not k5bsy then
 return
 end
-local iftyH=math.clamp((0x26c-0x26b)/Lr1i.Speed,(0.02*1.0),((1+0x1ca)-0x1ca))
-local q6nqK=CFrame.new(ekL.CFrame.Position,o6VSU.Position)
-ekL.CFrame=ekL.CFrame:Lerp(q6nqK,iftyH)
+local rY5z=math.clamp((0x240-0x23f)/AsuE4.Speed,(0.02+0x0),((1+0x194)-0x194))
+local FSi2=CFrame.new(_Vuq.CFrame.Position,k5bsy.Position)
+_Vuq.CFrame=_Vuq.CFrame:Lerp(FSi2,rY5z)
 end)
-CmeG=I0mT:Tab({
-Title=((NDD[7]("zRRtqqRcDYtc",(0xe),2))),
-Icon=((NDD[7]("YeYDYWYqWRqRqeqYqA",(0x2e),4))),
+u9f=_UOv4i:Tab({
+Title=((kPx[7]("fcGsXqsGYDeG",(0xc5),6))),
+Icon=((kPx[7]("eAeAeWVWRGzRzfAzzq",(0xc),6))),
 })
-if(((1751*3812+3)%36)>=0x24)then end
-
-CmeG=CmeG:Section({Title=((NDD[7]("WXzRYDbbsDbt",(0x11),3))),Opened=((not(0x1==0x0)))})
-if NDD[6](NDD[10][3])~=452822159 then error(0x888e) end
-
-CmeG:Toggle({
-Title=((NDD[7]("WtcsXtWWRDcbqfDXRRefzGbA",(0xb1),4))),
-Value=((2<1)),
-Callback=function(_M2m)
-Lr1i.Enabled=_M2m
-pKiA.Visible=_M2m
+SnNGP=u9f:Section({Title=((kPx[7]("fzbfXfGVGWGX",(0x86),1))),Opened=(((0x1+0x0)==0x1))})
+SnNGP:Toggle({
+Title=((kPx[7]("GfsYebqcsXRcDVXtARVzDqWs",(0x70),6))),
+Value=((not(0x0==0x0))),
+Callback=function(Ab2)
+AsuE4.Enabled=Ab2
+_Jj3i.Visible=Ab2
 end,
 })
-CmeG:Toggle({
-Title=((NDD[7]("DsAGffbGYfYbVAYtqAAVfWqY",(0x3c),4))),
-Value=((1<2)),
-Callback=function(_Pr0Ys)
-Lr1i.VisCheck=_Pr0Ys
+if kPx[6](kPx[10][1])~=781179222 then error(0x5d5d) end
+
+SnNGP:Toggle({
+Title=((kPx[7]("etbDDczYVAcAqqVYqecRfszb",(0xdc),3))),
+Value=((not(0x1==0x0))),
+Callback=function(_oi8Qr)
+AsuE4.VisCheck=_oi8Qr
 end,
 })
-if(((307*1841+2)%65)==0x2f)then end
+if kPx[6](kPx[10][2])~=2395263414 then error(0x74c9) end
 
-CmeG:Toggle({
-Title=((NDD[7]("XWVezDcGVYRqzRXXcAGGqzYAVtseAb",(0xfe),1)) .. (NDD[7]("VGttzzzGcDRzctVtXzqtGVqsWRbc",(0xfe),1))),
+SnNGP:Toggle({
+Title=((kPx[7]("DzWGeYARfzzfzGGz",(0x3c),6)) .. (kPx[7]("DcRbtVYXzbRXcfAX",(0x3c),6)) .. (kPx[7]("ezWqezeqfAVbADGV",(0x3c),6)) .. (kPx[7]("sDVYRfctAG",(0x3c),6))),
 Value=(((2-1)==0x1)),
-Callback=function(_SED)
-Lr1i.TeamCheck=_SED
+Callback=function(_HePGm)
+AsuE4.TeamCheck=_HePGm
 end,
 })
-CmeG=CmeG:Section({Title=((NDD[7]("tWtDqczRDceD",(0x1a),2))),Opened=(((2-1)==0x1))})
-if(((784*795+3)%48)==0x11)then end
+if(((2821*1389+6)%96)==0x21)then end
 
-CmeG:Slider({
-Title=((NDD[7]("bXcVWbWX",(0x70),3)) .. (NDD[7]("eVcXGVzb",(0x70),3)) .. (NDD[7]("VzXbzXfV",(0x70),3)) .. (NDD[7]("YfYfGWAW",(0x70),3)) .. (NDD[7]("AWqs",(0x70),3))),
-Step=(0x30a-0x309),
-Value={Min=(0x1b0-0x17e),Max=(0x497-0x307),Default=(0x1068-0xfd2)},
-Callback=function(_tP2)
-Lr1i.FOV=_tP2
-CeTB9()
+dP90=SnNGP:Section({Title=((kPx[7]("AWRtVftXRWbD",(0x33),1))),Opened=(((2-1)==0x1))})
+dP90:Slider({
+Title=((kPx[7]("XetRGAYzYzqD",(0x41),3)) .. (kPx[7]("RVDRGADzYARD",(0x41),3)) .. (kPx[7]("qYbXDXAfXXYs",(0x41),3))),
+Step=(0x2d8-0x2d7),
+Value={Min=(0xc8-0x96),Max=(0x3cd-0x23d),Default=(0xbe-0x28)},
+Callback=function(VoX)
+AsuE4.FOV=VoX
+AzVt()
 end,
 })
-CmeG:Slider({
-Title=((NDD[7]("btRzGefWGYqzsDGGAWWYAXec",(0x83),3))),
-Step=(0x226-0x225),
-Value={Min=((100+0x80)-0x80),Max=((2000+0x3e)-0x3e),Default=(0xee*0x2+0x18)},
-Callback=function(i4Rh4)
-Lr1i.Distance=i4Rh4
-end,
-})
-CmeG:Slider({
-Title=((NDD[7]("WtRbXAqtcqzW",(0xb4),4)) .. (NDD[7]("YeRWcRqcXccf",(0xb4),4)) .. (NDD[7]("GtWDtYRWqVcX",(0xb4),4)) .. (NDD[7]("cGWDtYRWqVXc",(0xb4),4)) .. (NDD[7]("tWGz",(0xb4),4))),
-Step=(0x206-0x205),
-Value={Min=(0x17a-0x179),Max=(0x2ee-0x2d0),Default=(0x2*0x2+0x1)},
-Callback=function(Cb6Xt)
-Lr1i.Speed=Cb6Xt
-end,
-})
-CmeG:Dropdown({
-Title=((NDD[7]("RXDqAVReszsbzWGfGYDqAYGb",(0x11),4))),
-Values={((NDD[7]("sefXfX",(0x8c),6))),((NDD[7]("tctceWtXXGXXcXcz",(0x42),4))),((NDD[7]("ReReRVXq",(0x75),1)))},
-Value=((NDD[7]("GzGbGb",(0xa7),6))),
-Callback=function(SoWl)
-Lr1i.Priority=SoWl
-end,
-})
-if NDD[6](NDD[10][4])~=3144078948 then error(0x6f4a) end
+if kPx[6](kPx[10][3])~=1191412570 then error(0x9017) end
 
-CmeG=CmeG:Section({Title=((NDD[7]("DDYztXRzWDXX",(0x60),3))),Opened=(((2-1)==0x1))})
-CmeG:Dropdown({
-Title=((NDD[7]("AfWGeAGYeetDsVXcecffqVXY",(0x6e),4))),
-Values={((NDD[7]("YtYsYWeX",(0xbf),2))),((NDD[7]("YbGqsffYfzfA",(0xa),4)) .. (NDD[7]("sDseYbsqfRfR",(0xa),4)) .. (NDD[7]("fqfcsbsG",(0xa),4))),((NDD[7]("sYfGYXYVfD",(0x96),6)))},
-Value=((NDD[7]("WXcVGWqX",(0x9a),3))),
-Callback=function(_vSbVX)
-Lr1i.TargetPart=_vSbVX
+dP90:Slider({
+Title=((kPx[7]("WfAsGWWAffsVWtfGbsGffqXf",(0xe7),6))),
+Step=((1+0x35e)-0x35e),
+Value={Min=(0x1f*0x3+0x7),Max=(0xadd-0x30d),Default=(0x1d*0x11+0x7)},
+Callback=function(_syR5)
+AsuE4.Distance=_syR5
 end,
 })
-if(((742*174+5)%33)==0xd)then end
+if(((2484*2840+6)%74)>=0x4a)then end
 
-CmeG:Button({
-Title=((NDD[7]("sAfRsseWftsqXsbRDzcftcXY",(0xb1),1))),
+dP90:Slider({
+Title=((kPx[7]("XDstDYeRsfccDtDYYt",(0xc6),3)) .. (kPx[7]("DVceRbRDGXWAstbfWt",(0xc6),3)) .. (kPx[7]("AbVXGDtXzXsWXbse",(0xc6),3))),
+Step=(0x349-0x348),
+Value={Min=(0x24c-0x24b),Max=((30+0x1a4)-0x1a4),Default=(0x8c-0x87)},
+Callback=function(xLT1S)
+AsuE4.Speed=xLT1S
+end,
+})
+dP90:Dropdown({
+Title=((kPx[7]("eDeVXDRGzADRWftVecWbADVX",(0xe5),2))),
+Values={((kPx[7]("zDRsRG",(0x82),4))),((kPx[7]("bbbbbfbsXzqsXsXX",(0x1d),4))),((kPx[7]("sRYqsGbq",(0xd8),2)))},
+Value=((kPx[7]("zGzWAD",(0xf8),5))),
+Callback=function(y9SGm)
+AsuE4.Priority=y9SGm
+end,
+})
+if kPx[6](kPx[10][4])~=1624772393 then error(0x367a) end
+
+_r3VD=dP90:Section({Title=((kPx[7]("VeecXWVWRbDG",(0x6),2))),Opened=((1<2))})
+_r3VD:Dropdown({
+Title=((kPx[7]("bcGXGDXVfbtYecWDtqVbDeVV",(0xb4),1))),
+Values={((kPx[7]("cfGfGYGR",(0x96),5))),((kPx[7]("btqsXbbc",(0x66),6)) .. (kPx[7]("bGqfXtXX",(0x66),6)) .. (kPx[7]("qGqqXtqR",(0x66),6)) .. (kPx[7]("qGXeqcqe",(0x66),6))),((kPx[7]("VYVDtWtbfD",(0x3a),3)))},
+Value=((kPx[7]("sqqWqeec",(0xbb),5))),
+Callback=function(gmK)
+AsuE4.TargetPart=gmK
+end,
+})
+if(((2543*169+1)%40)==0xd)then end
+
+_r3VD:Button({
+Title=((kPx[7]("VRRYWqebeqfYActeGzARAWse",(0x1f),6))),
 Callback=function()
-Lr1i.FOV=(0x16*0x6+0x12)
-Lr1i.Distance=(0x38a4-0x36b0)
-Lr1i.Speed=(0x2b9-0x2b4)
-Lr1i.Priority=((NDD[7]("eteYqb",(0x23),5)))
-Lr1i.CircleColor=Color3.fromRGB((0x24db-0x23dc),((50+0x2a5)-0x2a5),(0x3b6-0x384))
-Lr1i.VisCheck=((1<2))
-Lr1i.TeamCheck=(((2-1)==0x1))
-Lr1i.TargetPart=((NDD[7]("zDWzWVYz",(0xbf),3)))
-CeTB9()
+AsuE4.FOV=(0xe*0xa+0xa)
+AsuE4.Distance=((500+0x30d)-0x30d)
+AsuE4.Speed=(0x3*0x1+0x2)
+AsuE4.Priority=((kPx[7]("RteAez",(0x8f),3)))
+AsuE4.CircleColor=Color3.fromRGB(((255+0x1fb)-0x1fb),(0xc*0x4+0x2),(0x16*0x2+0x6))
+AsuE4.VisCheck=(((0x1+0x0)==0x1))
+AsuE4.TeamCheck=((1<2))
+AsuE4.TargetPart=((kPx[7]("GGYDGcbX",(0x10),1)))
+AzVt()
 end,
 })
-gti=game:GetService(((NDD[7]("DbDqDsVVbAVYbG",(0xde),6))))
-_Aw8=game:GetService(((NDD[7]("VXbRbVseAsGtsRsXWAYf",(0xcf),1))))
-if NDD[6](NDD[10][5])~=1664669895 then error(0xe680) end
+_KNyby=game:GetService(((kPx[7]("AzcYfYGzYAYesA",(0xee),1))))
+if(((2843*3322+1)%40)==0x26)then end
 
-MPtio=game:GetService(((NDD[7]("eVtttGtXtDXzXzXqRW",(0x64),2))))
-if NDD[6](NDD[10][6])~=518886509 then error(0xb365) end
-
-WiN=gti.LocalPlayer
-if NDD[6](NDD[10][1])~=3845042939 then error(0x4c33) end
-
-H9oJ={
-Enabled=((0x0==0x1)),
-Visibility=((1<2)),
+_gQq=game:GetService(((kPx[7]("VRfDWeAXAqqssqbGVGcY",(0x41),3))))
+gbf=game:GetService(((kPx[7]("RzRcRYAtAsAVtzWYcq",(0x8f),1))))
+_dile=_KNyby.LocalPlayer
+_ypm={
+Enabled=(((1+1)==0x1)),
+Visibility=(((0x1+0x0)==0x1)),
 TeamCheck=(((0x1+0x0)==0x1)),
-MissMode=((0x0==0x1)),
-HitChance=(0x398-0x334),
-Method=((NDD[7]("zfzqfDbsYWXz",(0xb5),3))),
-Prediction=((not(0x1==0x0))),
-PredictAmount=(0x33a-0x339),
-TargetType=((NDD[7]("tqtcfecYcsWz",(0x3e),2))),
-TargetPart=((NDD[7]("RzbttRzRXqRA",(0x21),1))),
-Priority=((NDD[7]("bssXWRVzGGqYGcWVtbftfscX",(0xbb),6))),
-MaxDistance=(0x683-0x29b),
-FOV=((75+0x318)-0x318),
+MissMode=(((1+1)==0x1)),
+HitChance=(0x8fc-0x898),
+Method=((kPx[7]("eWzVqRVYAAXs",(0x17),2))),
+Prediction=(((0x1+0x0)==0x1)),
+PredictAmount=(0x334-0x333),
+TargetType=((kPx[7]("fXbAsXGzGcGe",(0x89),1))),
+TargetPart=((kPx[7]("DqtGWAVbRzDV",(0x7),1))),
+Priority=((kPx[7]("ctXGDDGWbeeVYzDRVzseqXVV",(0x78),4))),
+MaxDistance=(0x3e80-0x3a98),
+FOV=(0x2fb-0x2b0),
 }
-if(((2665*3969+3)%50)==0x14)then end
+_ufo=(0x473-0x8b)
+if(((1141*2673+3)%11)==0xa)then end
 
-_ISD4=((1000+0x200)-0x200)
-_cVr=Enum.RaycastFilterType.Exclude or Enum.RaycastFilterType.Blacklist
-if(((1697*1823+2)%72)>=0x48)then end
+_nVVOK=Enum.RaycastFilterType.Exclude or Enum.RaycastFilterType.Blacklist
+if(((2642*363+1)%12)==0x4)then end
 
-U9FLg=table.unpack or unpack
-MWas=nil
-if NDD[6](NDD[10][2])~=1980653244 then error(0x186a) end
+_JKEgV=table.unpack or unpack
+if(((3444*669+4)%79)>=0x4f)then end
 
-_NGbf0={
-[((NDD[7]("tGqWDYRtcGVR",(0x69),6)))]={((NDD[7]("WXWVqzWt",(0x6f),6)))},
-[((NDD[7]("fcfXqDfbVbqt",(0x91),3)))]={((NDD[7]("zDDRbcbsbbVfAYbA",(0xd7),6)) .. (NDD[7]("DDDYDzzYVGVWAbVc",(0xd7),6))),((NDD[7]("GqsXsGfRWDfqWcYqWDeV",(0xac),2))),((NDD[7]("cDcARtRsDY",(0x48),2)))},
-[((NDD[7]("RWDDAYRVzRszDcAGfq",(0x1d),6)))]={((NDD[7]("XRRRRtDAzAbRDfzRDWzz",(0xdb),5))),((NDD[7]("tfstXbRWct",(0x9a),3)))},
+QAKm=nil
+tqN0N={
+[((kPx[7]("WbVeRWcWXXbe",(0xba),5)))]={((kPx[7]("AbzAzqAD",(0xa1),4)))},
+[((kPx[7]("AAAARDWbWczV",(0xce),2)))]={((kPx[7]("tDWYWGcq",(0x12),2)) .. (kPx[7]("WbWXtDtf",(0x12),2)) .. (kPx[7]("AbWctDcz",(0x12),2)) .. (kPx[7]("AbWWtqcW",(0x12),2))),((kPx[7]("tWWDWAtAWbcDtGtsfDfc",(0xc7),4))),((kPx[7]("bcsRsAscbV",(0x29),4)))},
+[((kPx[7]("sWGbfVeqWRWYRstbee",(0xd0),1)))]={((kPx[7]("WtAXAszsAzttzXWXWctf",(0x65),5))),((kPx[7]("RtVeVRVtRD",(0x87),4)))},
 }
-if NDD[6](NDD[10][3])~=452822159 then error(0x5457) end
+if(((2071*2951+5)%64)==0x10)then end
 
-_LSx=Instance.new(((NDD[7]("YDfsftYcYVYRqeYbWV",(0x14),4))))
-_LSx.Name=((NDD[7]("ezetqqtbqDqXeDeXeW",(0x36),4)))
-if(((2544*2545+3)%60)>=0x3c)then end
+_Jw2oR=Instance.new(((kPx[7]("YtfVGsYqYbYYcAYGGA",(0x8c),5))))
+_Jw2oR.Name=((kPx[7]("tXfXfXGtGtfGGWGfGf",(0x95),6)))
+if(((786*1420+5)%26)>=0x1a)then end
 
-_LSx.ResetOnSpawn=(((1+1)==0x1))
-_LSx.IgnoreGuiInset=(((2-1)==0x1))
-_LSx.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
-_LSx.Parent=WiN:WaitForChild(((NDD[7]("DYGRGRGYfWfGeGYzYW",(0xe6),1))))
-if NDD[6](NDD[10][4])~=3144078948 then error(0x2b79) end
+_Jw2oR.ResetOnSpawn=((2<1))
+_Jw2oR.IgnoreGuiInset=((1<2))
+_Jw2oR.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+if(((1914*683+4)%80)>=0x50)then end
 
-RBC0x=Instance.new(((NDD[7]("ttzfzWVcVV",(0xac),1))))
-if NDD[6](NDD[10][5])~=1664669895 then error(0xf855) end
+_Jw2oR.Parent=_dile:WaitForChild(((kPx[7]("zAsfeXeDAAAffbGeRW",(0xcc),3))))
+_U99M3=Instance.new(((kPx[7]("VVVAVYADAA",(0x8e),1))))
+_U99M3.Name=((kPx[7]("cRGzYfGzGfGz",(0x16),5)))
+if kPx[6](kPx[10][5])~=1208147624 then error(0x29bd) end
 
-RBC0x.Name=((NDD[7]("YVsbscfbfcfq",(0x6),4)))
-if(((2716*1045+6)%69)>=0x45)then end
+_U99M3.AnchorPoint=Vector2.new((0.5+0x0),(0.5+0x0))
+_U99M3.BackgroundTransparency=(0x4-0x3)
+_U99M3.BorderSizePixel=(0x181-0x181)
+if kPx[6](kPx[10][6])~=539404022 then error(0x17bf) end
 
-RBC0x.AnchorPoint=Vector2.new((0.5+0x1-0x1),(0.5*1.0))
-if NDD[6](NDD[10][6])~=518886509 then error(0xf222) end
+_U99M3.ZIndex=((999+0x359)-0x359)
+if(((533*3365+4)%21)==0x12)then end
 
-RBC0x.BackgroundTransparency=(0x9e-0x9d)
-RBC0x.BorderSizePixel=(0x11a-0x11a)
-if(((1357*2862+1)%16)==0xf)then end
+_U99M3.Visible=((2<1))
+_U99M3.Parent=_Jw2oR
+if(((598*2056+6)%11)==0x7)then end
 
-RBC0x.ZIndex=((999+0x13d)-0x13d)
-RBC0x.Visible=(((1+1)==0x1))
-if(((2353*3744+4)%52)==0x1e)then end
+hHw=Instance.new(((kPx[7]("qVXeXqDGeAXbXsee",(0x3b),6))))
+if(((1122*385+3)%69)==0x3a)then end
 
-RBC0x.Parent=_LSx
-KFsF=Instance.new(((NDD[7]("AsAfAqGcGVfeWtYf",(0xd8),2))))
-KFsF.Thickness=(1.5*1.0)
-if NDD[6](NDD[10][1])~=3845042939 then error(0x4c27) end
+hHw.Thickness=(1.5+0x0)
+if(((2709*1417+3)%45)==0x6)then end
 
-KFsF.Color=Color3.fromRGB((0x25*0x6+0x21),((255+0x1f8)-0x1f8),(0x26*0x2+0xb3))
-if NDD[6](NDD[10][2])~=1980653244 then error(0xe8ea) end
+hHw.Color=Color3.fromRGB((0x209-0x10a),(0x30*0x2+0x9f),(0x1c5-0xc6))
+if(((123*2024+1)%33)>=0x21)then end
 
-KFsF.Transparency=(0.3+0x1-0x1)
-if(((3987*1759+4)%19)==0x8)then end
+hHw.Transparency=(0.3*1.0)
+hHw.Parent=_U99M3
+if(((74*2332+1)%34)>=0x22)then end
 
-KFsF.Parent=RBC0x
-_nFeFs=Instance.new(((NDD[7]("bRVsVRzcDAzGzXDR",(0xe3),5))))
-_nFeFs.CornerRadius=UDim.new((0x311-0x310),(0x0-0x0))
-if(((233*916+3)%72)==0x46)then end
+_Hq1bG=Instance.new(((kPx[7]("csXAqssbqtqWeqes",(0x29),1))))
+if(((1518*196+2)%96)==0x48)then end
 
-_nFeFs.Parent=RBC0x
-_Aw8.RenderStepped:Connect(function()
-local dn4j=MPtio.CurrentCamera
-if not dn4j then return end
-local _pet=H9oJ.Enabled and H9oJ.FOV>((0+0x95)-0x95)
-RBC0x.Visible=_pet
-if _pet then
-local agIl=H9oJ.FOV*(0x4e-0x4c)
-RBC0x.Size=UDim2.fromOffset(agIl,agIl)
-RBC0x.Position=UDim2.fromOffset(
-dn4j.ViewportSize.X/(0xd0-0xce),
-dn4j.ViewportSize.Y/(0x2*0x1+0x0)
+_Hq1bG.CornerRadius=UDim.new((0x1a2-0x1a1),(0x1a0-0x1a0))
+_Hq1bG.Parent=_U99M3
+_gQq.RenderStepped:Connect(function()
+local Dsh=gbf.CurrentCamera
+if not Dsh then return end
+local BmH=_ypm.Enabled and _ypm.FOV>((0+0x2a1)-0x2a1)
+_U99M3.Visible=BmH
+if BmH then
+local CE4=_ypm.FOV*(0x2*0x1+0x0)
+_U99M3.Size=UDim2.fromOffset(CE4,CE4)
+_U99M3.Position=UDim2.fromOffset(
+Dsh.ViewportSize.X/(0x9e-0x9c),
+Dsh.ViewportSize.Y/(0x2fc-0x2fa)
 )
 end
 end)
-if(((215*2482+1)%54)==0x10)then end
+if kPx[6](kPx[10][1])~=781179222 then error(0xd168) end
 
-zea=function(dJye)
-if NDD[6](NDD[10][3])~=452822159 then error(0xa40e) end
-return dJye and dJye:FindFirstChildOfClass(((NDD[7]("GXbsWVstVWzbqcDq",(0x25),3))))
+ZsAq=function(hvNN)
+return hvNN and hvNN:FindFirstChildOfClass(((kPx[7]("sRcYGfYcYeYAsDsG",(0x7),4))))
 end
-_dYG=function(vaz)
-if(((3820*1516+4)%63)==0x19)then end
-local qWFl=zea(vaz)
-if NDD[6](NDD[10][4])~=3144078948 then error(0x88ac) end
-return(NDD[9])({16,1,12,1,15},{nil},qWFl)and qWFl.Health>(0x0-0x0)
-end
-if NDD[6](NDD[10][5])~=1664669895 then error(0x4d90) end
+if(((692*3175+4)%27)>=0x1b)then end
 
-PAx1R=function(XwHl)
-if(((3706*2826+6)%93)==0x57)then end
-if not H9oJ.TeamCheck then return(((1+1)==0x1))end
-local _KdCV=WiN.Team
-if NDD[6](NDD[10][6])~=518886509 then error(0x6534) end
-if not _KdCV then return(((0x1-0x1)==0x2))end
-local KVTwY=gti:GetPlayerFromCharacter(XwHl)
-if not KVTwY then return(((1+1)==0x1))end
-if NDD[6](NDD[10][1])~=3845042939 then error(0xb429) end
-return KVTwY.Team==_KdCV
+oe93d=function(gsF)
+local _P191=ZsAq(gsF)
+if(((531*3387+4)%25)==0x13)then end
+return(kPx[9])({5,1,12,1,8},{nil},_P191)and _P191.Health>(0x2de-0x2de)
+end
+if kPx[6](kPx[10][2])~=2395263414 then error(0x88a6) end
+
+_dvUG1=function(_DfUA)
+if kPx[6](kPx[10][3])~=1191412570 then error(0x77bf) end
+if not _ypm.TeamCheck then return(((1+1)==0x1))end
+if(((2520*1728+6)%35)==0xa)then end
+local ohb=_dile.Team
+if kPx[6](kPx[10][4])~=1624772393 then error(0xa6be) end
+if not ohb then return((0x0==0x1))end
+if(((1007*2443+4)%23)==0x13)then end
+local dyLU=_KNyby:GetPlayerFromCharacter(_DfUA)
+if kPx[6](kPx[10][5])~=1208147624 then error(0x6401) end
+if not dyLU then return(((0x1-0x1)==0x2))end
+if kPx[6](kPx[10][6])~=539404022 then error(0x1f53) end
+return dyLU.Team==ohb
 end
 end
 do
-local nFD,TYh,sZI,Wq1K,ypKT9,_Yyfps,dz9tp,jXh,_fcZVS,_C1MkE,gti,_Aw8,WiN,QrXI,_uJd,yqs,_wHB,DAnx,_eMu,dU0,PAx1R,TkU,Lwd5,gabL,_MYZ
-nFD=function(iK53)
-if not iK53 then return nil end
-if(((190*3657+6)%11)>=0xb)then end
-local _zhIp=_NGbf0[H9oJ.TargetPart]or{((NDD[7]("RVzXzzbA",(0x48),2)))}
-for _xBJ,_ad4qB in ipairs(_zhIp)do
-local NhkRw=iK53:FindFirstChild(_ad4qB)
-if(((1558*627+6)%32)==0x17)then end
-if NhkRw then return NhkRw end
+local eP5,kZb,OHmj,rDb78,pDi,_G2FKh,LOC,_vYFff,PGYxg,_dDmn,C0cuw,g4Gy,cJgWV,_RUJiu,_gvrw,TDSm4,_PQNnO,Va61b,u3an,_BkaK,_UJb,_bug,_lxa,Hj3qi,jmb,zt5,wRMR
+eP5=function(csDw)
+if not csDw then return nil end
+if(((182*1556+3)%92)==0x35)then end
+local IWv=tqN0N[_ypm.TargetPart]or{((kPx[7]("sfeWDtRb",(0x72),1)))}
+for rul,_Cd2 in ipairs(IWv)do
+local Hz51=csDw:FindFirstChild(_Cd2)
+if kPx[6](kPx[10][1])~=781179222 then error(0xd4f4) end
+if Hz51 then return Hz51 end
 end
-return iK53:FindFirstChild(((NDD[7]("fbfqWcYWYYtt",(0xb0),2)) .. (NDD[7]("fXfWYzqAWWWe",(0xb0),2)) .. (NDD[7]("feYAqteA",(0xb0),2))))or iK53.PrimaryPart
+return csDw:FindFirstChild(((kPx[7]("qWqeqDez",(0x9c),2)) .. (kPx[7]("qRqAqWqq",(0x9c),2)) .. (kPx[7]("bRbXqWDG",(0x9c),2)) .. (kPx[7]("bRbsXzDs",(0x9c),2))))or csDw.PrimaryPart
 end
-TYh=function()
-if(((4085*1264+5)%85)==0x1b)then end
-local _Y8uQ={}
-if NDD[6](NDD[10][2])~=1980653244 then error(0x7c2d) end
-local function _BlI(rAy)
-if not rAy or not rAy.Parent then return end
-if not _dYG(rAy)then return end
-if NDD[6](NDD[10][3])~=452822159 then error(0xa80e) end
-if PAx1R(rAy)then return end
-local jJgiv=nFD(rAy)
-if NDD[6](NDD[10][4])~=3144078948 then error(0x4efa) end
-if not jJgiv then return end
-if NDD[6](NDD[10][5])~=1664669895 then error(0xc3aa) end
-_Y8uQ[#_Y8uQ+(0x2eb-0x2ea)]={
-char=rAy,
-part=jJgiv,
-root=rAy:FindFirstChild(((NDD[7]("YqqRezWt",(0x6f),6)) .. (NDD[7]("WXWeqqeb",(0x6f),6)) .. (NDD[7]("qXqDqqWs",(0x6f),6)) .. (NDD[7]("qXqAqtWA",(0x6f),6))))or rAy.PrimaryPart,
+kZb=function()
+if(((374*1165+6)%33)==0xd)then end
+local _DWBe={}
+if(((193*3336+5)%63)==0x3)then end
+local function _Z3S0(_arR)
+if kPx[6](kPx[10][2])~=2395263414 then error(0xb531) end
+if not _arR or not _arR.Parent then return end
+if(((2978*878+4)%51)>=0x33)then end
+if not oe93d(_arR)then return end
+if _dvUG1(_arR)then return end
+if(((749*2202+1)%34)==0x21)then end
+local _Mh1X=eP5(_arR)
+if not _Mh1X then return end
+_DWBe[#_DWBe+((1+0x316)-0x316)]={
+char=_arR,
+part=_Mh1X,
+root=_arR:FindFirstChild(((kPx[7]("WVAVzczD",(0xe9),5)) .. (kPx[7]("zzzfzbzA",(0xe9),5)) .. (kPx[7]("tfzfzYAA",(0xe9),5)) .. (kPx[7]("tGzWAWAA",(0xe9),5))))or _arR.PrimaryPart,
 }
 end
-if NDD[6](NDD[10][6])~=518886509 then error(0xbc43) end
-for _koAkd,REQ in ipairs(gti:GetPlayers())do
-if REQ~=WiN then _BlI(REQ.Character)end
+if kPx[6](kPx[10][3])~=1191412570 then error(0xaf09) end
+for QXI,RdaFF in ipairs(_KNyby:GetPlayers())do
+if RdaFF~=_dile then _Z3S0(RdaFF.Character)end
 end
-if H9oJ.TargetType==((NDD[7]("RcDAzqcWDzzY",(0x94),5)))then
-for m5rnH,_Lrd70 in ipairs(MPtio:GetChildren())do
-if _Lrd70:IsA(((NDD[7]("ftGRsRsVsD",(0xf9),4))))and _Lrd70~=WiN.Character then
-if _Lrd70:FindFirstChildOfClass(((NDD[7]("DzVsbeGzAbfzsVsD",(0xd6),1))))
-and not gti:GetPlayerFromCharacter(_Lrd70)then
-_BlI(_Lrd70)
+if kPx[6](kPx[10][4])~=1624772393 then error(0x9cbf) end
+if _ypm.TargetType==((kPx[7]("VcebbGztzAqX",(0x23),2)))then
+for EIaK,vgb in ipairs(gbf:GetChildren())do
+if vgb:IsA(((kPx[7]("RDeXDtRRVA",(0x75),1))))and vgb~=_dile.Character then
+if vgb:FindFirstChildOfClass(((kPx[7]("szsWstsXqRbqbbee",(0x9f),2))))
+and not _KNyby:GetPlayerFromCharacter(vgb)then
+_Z3S0(vgb)
 end
 end
 end
 end
-return _Y8uQ
+return _DWBe
 end
-sZI=RaycastParams.new()
-if NDD[6](NDD[10][1])~=3845042939 then error(0xc75b) end
+OHmj=RaycastParams.new()
+if kPx[6](kPx[10][5])~=1208147624 then error(0x9355) end
 
-sZI.FilterType=_cVr
-sZI.IgnoreWater=((not(0x1==0x0)))
-Wq1K=nil
-ypKT9=function(sVEnD)
-if not H9oJ.Visibility then return((not(0x1==0x0)))end
-if(((2159*2832+5)%28)==0x1)then end
-local Czkm=MPtio.CurrentCamera
-if not Czkm then return((0x0==0x1))end
-local _BZqj1=sVEnD.Parent
-if not _BZqj1 then return(((1+1)==0x1))end
-if NDD[6](NDD[10][2])~=1980653244 then error(0x70ea) end
-if WiN.Character~=Wq1K then
-Wq1K=WiN.Character
-sZI.FilterDescendantsInstances=Wq1K and{Wq1K}or{}
+OHmj.FilterType=_nVVOK
+OHmj.IgnoreWater=((0x0==0x0))
+rDb78=nil
+pDi=function(bXMQ)
+if kPx[6](kPx[10][6])~=539404022 then error(0xc4c0) end
+if not _ypm.Visibility then return((1<2))end
+local _bKEZT=gbf.CurrentCamera
+if kPx[6](kPx[10][1])~=781179222 then error(0x5273) end
+if not _bKEZT then return(((1+1)==0x1))end
+if kPx[6](kPx[10][2])~=2395263414 then error(0x7adf) end
+local V4y=bXMQ.Parent
+if(((786*2700+6)%62)==0x24)then end
+if not V4y then return((0x0==0x1))end
+if _dile.Character~=rDb78 then
+rDb78=_dile.Character
+if kPx[6](kPx[10][3])~=1191412570 then error(0x1796) end
+OHmj.FilterDescendantsInstances=rDb78 and{rDb78}or{}
 end
-if NDD[6](NDD[10][3])~=452822159 then error(0x8ff8) end
-local SIt=MPtio:Raycast(Czkm.CFrame.Position,
-sVEnD.Position-Czkm.CFrame.Position,
-sZI)
-if NDD[6](NDD[10][4])~=3144078948 then error(0xa60e) end
-return(NDD[9])({16,1,12,1,7},{nil},SIt)or SIt.Instance:IsDescendantOf(_BZqj1)
+local AFL=gbf:Raycast(_bKEZT.CFrame.Position,
+bXMQ.Position-_bKEZT.CFrame.Position,
+OHmj)
+return(kPx[9])({5,1,12,1,1},{nil},AFL)or AFL.Instance:IsDescendantOf(V4y)
 end
-_Yyfps=function()
-MWas=nil
-if not H9oJ.Enabled then return end
-local NlG=MPtio.CurrentCamera
-if not NlG then return end
-if H9oJ.MissMode and math.random((0x11-0x10),((100+0x15e)-0x15e))>H9oJ.HitChance then
+if(((1236*64+5)%35)==0x1a)then end
+
+_G2FKh=function()
+QAKm=nil
+if(((169*2753+6)%61)==0x2)then end
+if not _ypm.Enabled then return end
+if(((1192*202+1)%87)>=0x57)then end
+local _GrR=gbf.CurrentCamera
+if kPx[6](kPx[10][4])~=1624772393 then error(0x1cac) end
+if not _GrR then return end
+if(((818*3460+6)%34)==0xf)then end
+if _ypm.MissMode and math.random((0x97-0x96),(0x25*0x2+0x1a))>_ypm.HitChance then
 return
 end
-if NDD[6](NDD[10][5])~=1664669895 then error(0x4c79) end
-local VDJ4p=NlG.CFrame.Position
-local RiTu=Vector2.new(NlG.ViewportSize.X/(0x27a-0x278),NlG.ViewportSize.Y/(0xe3-0xe1))
-if(((1543*1337+1)%51)>=0x33)then end
-local kyg={}
-if NDD[6](NDD[10][6])~=518886509 then error(0xee9d) end
-for CuWCG,MgS in ipairs(TYh())do
-local kFU=MgS.part
-if NDD[6](NDD[10][1])~=3845042939 then error(0x1201) end
-if kFU and kFU.Parent then
-local qC5=kFU.Position
-if NDD[6](NDD[10][2])~=1980653244 then error(0x4879) end
-local wjG=(qC5-VDJ4p).Magnitude
-if NDD[6](NDD[10][3])~=452822159 then error(0x48bc) end
-if wjG<=H9oJ.MaxDistance then
-local _xnix,_qPrNR=NlG:WorldToViewportPoint(qC5)
-if _qPrNR then
-local qcg=(Vector2.new(_xnix.X,_xnix.Y)-RiTu).Magnitude
-if qcg<=H9oJ.FOV then
-kyg[#kyg+(0x149-0x148)]={
-t=MgS,
-score=(H9oJ.Priority==((NDD[7]("esGDARXWDzDWRVDARVzccctX",(0xd3),1))))and qcg or wjG,
+if kPx[6](kPx[10][5])~=1208147624 then error(0xe771) end
+local SeM=_GrR.CFrame.Position
+local gwM=Vector2.new(_GrR.ViewportSize.X/((2+0x302)-0x302),_GrR.ViewportSize.Y/((2+0x2ac)-0x2ac))
+local DhW={}
+if kPx[6](kPx[10][6])~=539404022 then error(0x93f4) end
+for Hg4,Rj4 in ipairs(kZb())do
+local _IoL=Rj4.part
+if(((317*4003+2)%59)==0x26)then end
+if _IoL and _IoL.Parent then
+local _TmSv=_IoL.Position
+local _JpA=(_TmSv-SeM).Magnitude
+if _JpA<=_ypm.MaxDistance then
+local jfRA,pH06=_GrR:WorldToViewportPoint(_TmSv)
+if(((2016*3624+6)%86)>=0x56)then end
+if pH06 then
+local POR7=(Vector2.new(jfRA.X,jfRA.Y)-gwM).Magnitude
+if kPx[6](kPx[10][1])~=781179222 then error(0xea68) end
+if POR7<=_ypm.FOV then
+DhW[#DhW+(0x30c-0x30b)]={
+t=Rj4,
+score=(_ypm.Priority==((kPx[7]("stcfcGXsGccDXWcefGqXYYcD",(0x6d),5))))and POR7 or _JpA,
 }
 end
 end
 end
 end
 end
-if#kyg==(0x212-0x212)then return end
-table.sort(kyg,function(xUAP,xjgMi)return xUAP.score<xjgMi.score end)
-local _db8=math.min(#kyg,(0x2*0x1+0x1))
-for _V4TVB=(0x10e-0x10d),_db8 do
-local iaVyg=kyg[_V4TVB]
-if NDD[6](NDD[10][4])~=3144078948 then error(0x2392) end
-local GmJB=iaVyg.t.part
-if GmJB and GmJB.Parent and ypKT9(GmJB)then
-local _TjNZ=GmJB.Position
-if(((2622*3979+3)%71)>=0x47)then end
-if H9oJ.Prediction then
-local _v6R=GmJB.AssemblyLinearVelocity
-if NDD[6](NDD[10][5])~=1664669895 then error(0xcd7a) end
-if _v6R then
-local _wI3i7=(_TjNZ-VDJ4p).Magnitude/_ISD4
-_TjNZ=_TjNZ+_v6R*_wI3i7*H9oJ.PredictAmount
+if(((3280*702+2)%91)>=0x5b)then end
+if#DhW==((0+0x1dc)-0x1dc)then return end
+if(((4048*53+4)%12)>=0xc)then end
+table.sort(DhW,function(kLyQ0,RoV)return kLyQ0.score<RoV.score end)
+local q8rQ=math.min(#DhW,(0x226-0x223))
+for _pDbl=((1+0x48)-0x48),q8rQ do
+local LAzK=DhW[_pDbl]
+local zvl=LAzK.t.part
+if zvl and zvl.Parent and pDi(zvl)then
+local faOZ=zvl.Position
+if kPx[6](kPx[10][2])~=2395263414 then error(0xa386) end
+if _ypm.Prediction then
+local ZbO=zvl.AssemblyLinearVelocity
+if ZbO then
+local vek=(faOZ-SeM).Magnitude/_ufo
+if kPx[6](kPx[10][3])~=1191412570 then error(0x8465) end
+faOZ=faOZ+ZbO*vek*_ypm.PredictAmount
 end
 end
-MWas={char=iaVyg.t.char,part=GmJB,aim=_TjNZ}
+QAKm={char=LAzK.t.char,part=zvl,aim=faOZ}
 return
 end
 end
 end
-dz9tp=(0x66-0x66)
-_Aw8.RenderStepped:Connect(function(i3pp)
-dz9tp=dz9tp+(i3pp or((0+0x240)-0x240))
-if dz9tp<(0.05*1.0)then return end
-dz9tp=(0x29c-0x29c)
-pcall(_Yyfps)
+LOC=(0xfa-0xfa)
+_gQq.RenderStepped:Connect(function(GaTk)
+LOC=LOC+(GaTk or(0x13a-0x13a))
+if LOC<(0.05+0x0)then return end
+LOC=(0x24e-0x24e)
+pcall(_G2FKh)
 end)
-jXh=function(_DxtH)
-if H9oJ.Method==((NDD[7]("GbGqGDstfeftss",(0x9f),6)))then
-return(NDD[9])({16,1,12,1,7},{((NDD[7]("bbzbbRbqbXAtGc",(0xbe),1)))},_DxtH)
-elseif H9oJ.Method==((NDD[7]("GDsDzXeRRcRtteYeAeVWtstfcs",(0xb1),3)))then
-return(NDD[9])({16,1,12,1,7},{((NDD[7]("bqDeDGVqbAGbGWGDAWssfWYXsV",(0x96),6)))},_DxtH)
-or _DxtH==((NDD[7]("XReDeDtzXWXXtD",(0x55),4)) .. (NDD[7]("qDteeDXbtYeGct",(0x55),4)) .. (NDD[7]("etqsefXetbtztA",(0x55),4)) .. (NDD[7]("qVeGXVeeeseq",(0x55),4)))
-or _DxtH==((NDD[7]("cGtftfXsRRcVXfXqzA",(0x6b),4)) .. (NDD[7]("tXccXAtDcYXeXGcszt",(0x6b),4)) .. (NDD[7]("tVtftDXGXVXeXsXq",(0x6b),4)))
+_vYFff=function(qGVx)
+if kPx[6](kPx[10][4])~=1624772393 then error(0xf6dc) end
+if _ypm.Method==((kPx[7]("cWcqYtYsGbssqV",(0xc4),2)))then
+return(kPx[9])({5,1,12,1,1},{((kPx[7]("bcsXYsbtbqbebA",(0x27),4)))},qGVx)
+elseif _ypm.Method==((kPx[7]("cstqtqfbGWcGfqceYYGesVYfGA",(0xde),4)))then
+return(kPx[9])({5,1,12,1,1},{((kPx[7]("GqfebDYAzAzfzGbbVsseDRbAsA",(0x5e),3)))},qGVx)
+or qGVx==((kPx[7]("fbWXWXtqctfYtXfVGscVYRGccWYb",(0xcf),4)) .. (kPx[7]("WGWztAccfDtqfVfzcWYzcsctcY",(0xcf),4)))
+or qGVx==((kPx[7]("YYttVRGbAWqRAq",(0xc5),3)) .. (kPx[7]("qcXWRDsqAWfetb",(0xc5),3)) .. (kPx[7]("bYXtGDcqRWRVGs",(0xc5),3)) .. (kPx[7]("WebsVWYRWs",(0xc5),3)))
 else
-if NDD[6](NDD[10][6])~=518886509 then error(0xaede) end
-return(NDD[9])({16,1,12,1,7},{((NDD[7]("GcGsGXGYffsYsb",(0xa3),6)))},_DxtH)
-or _DxtH==((NDD[7]("bYzqzszDzqVsbsbXDWbXDqbAVe",(0xe9),5)))
-or _DxtH==((NDD[7]("DYVqVsVDDqbsVsVXzWGXsqGAAesz",(0x71),5)) .. (NDD[7]("VRbRVYDAbGbDbVVVbVfRGDAsAc",(0x71),5)))
-or _DxtH==((NDD[7]("qfYWYWWYeDqG",(0x2d),4)) .. (NDD[7]("feYcqYWceRqG",(0x2d),4)) .. (NDD[7]("fAWeWcYYWWeR",(0x2d),4)) .. (NDD[7]("YGYWYVWfWGqX",(0x2d),4)) .. (NDD[7]("fqYc",(0x2d),4)))
+if kPx[6](kPx[10][5])~=1208147624 then error(0x8d35) end
+return(kPx[9])({5,1,12,1,1},{((kPx[7]("zGtzWYWsWbtGtV",(0xf2),5)))},qGVx)
+or qGVx==((kPx[7]("sGYYYAbGszXVXcXeqcDWecebDR",(0x3a),6)))
+or qGVx==((kPx[7]("sVGzGzYRsssD",(0x4),4)) .. (kPx[7]("cWccsRGcsGsD",(0x4),4)) .. (kPx[7]("fXYWGcGRYzbf",(0x4),4)) .. (kPx[7]("GecXGRGAYtbA",(0x4),4)) .. (kPx[7]("cXcGcq",(0x4),4)))
+or qGVx==((kPx[7]("RceYVzRsAzztzzADtG",(0x38),2)) .. (kPx[7]("ReVtVVRzzbRVAeWtAV",(0x38),2)) .. (kPx[7]("eYVRRzRfzWRqADAf",(0x38),2)))
 end
 end
-if NDD[6](NDD[10][1])~=3845042939 then error(0x16a5) end
+if(((1766*1455+3)%90)>=0x5a)then end
 
-if(((1582*3415+4)%36)==0xc)then end
-
-_fcZVS=hookmetamethod(game,((NDD[7]("scsGffYtYDYzWVWXqVqq",(0xab),2))),function(self,...)
-local _Jd7Pd=getnamecallmethod()
-if MWas and jXh(_Jd7Pd)then
-local _g7xd={...}
-if _Jd7Pd==((NDD[7]("AqfAseftfXfqfq",(0x90),5)))then
-local ILK,_aVr=_g7xd[(0x259-0x258)],_g7xd[(0x20-0x1e)]
-if typeof(ILK)==((NDD[7]("cAVtVbAzVYAVAX",(0xcc),6)))and typeof(_aVr)==((NDD[7]("VRRfzDzVDebzVs",(0x28),2)))then
-local Kuw=MWas.aim-ILK
-if Kuw.Magnitude>(0.001+0x1-0x1)then
-_g7xd[(0x32-0x30)]=Kuw.Unit*_aVr.Magnitude
-return _fcZVS(self,U9FLg(_g7xd))
+PGYxg=hookmetamethod(game,((kPx[7]("tYqsfeRVVtDfAbAqbDWt",(0x6d),3))),function(self,...)
+local gvOMJ=getnamecallmethod()
+if QAKm and _vYFff(gvOMJ)then
+local F2D={...}
+if gvOMJ==((kPx[7]("btbXXfXbqqDbVR",(0x83),2)))then
+local nIcV,AaX=F2D[(0xb6-0xb5)],F2D[(0x2*0x1+0x0)]
+if typeof(nIcV)==((kPx[7]("seeGtqczVfRXbe",(0x4b),3)))and typeof(AaX)==((kPx[7]("DDRWRRRcVARAtt",(0xd3),5)))then
+local a9Xb=QAKm.aim-nIcV
+if a9Xb.Magnitude>(0.001*1.0)then
+F2D[(0xe-0xc)]=a9Xb.Unit*AaX.Magnitude
+return PGYxg(self,_JKEgV(F2D))
 end
 end
 else
-local bwoq=_g7xd[(0x74-0x73)]
-if typeof(bwoq)==((NDD[7]("RfcYcb",(0x23),6)))then
-local d2xQ=MWas.aim-bwoq.Origin
-if d2xQ.Magnitude>(0.001*1.0)then
-_g7xd[(0x131-0x130)]=Ray.new(bwoq.Origin,d2xQ.Unit*bwoq.Direction.Magnitude)
-return _fcZVS(self,U9FLg(_g7xd))
+local SeV=F2D[(0x132-0x131)]
+if typeof(SeV)==((kPx[7]("sDbXXA",(0xb1),2)))then
+local eOy=QAKm.aim-SeV.Origin
+if eOy.Magnitude>(0.001*1.0)then
+F2D[((1+0x2d8)-0x2d8)]=Ray.new(SeV.Origin,eOy.Unit*SeV.Direction.Magnitude)
+return PGYxg(self,_JKEgV(F2D))
 end
 end
 end
 end
-return _fcZVS(self,...)
+return PGYxg(self,...)
 end)
-if NDD[6](NDD[10][2])~=1980653244 then error(0xf91b) end
+if(((1704*781+2)%28)==0x8)then end
 
-_C1MkE=I0mT:Tab({Title=((NDD[7]("WzzYWXtqVDtG",(0xa8),3))),Icon=((NDD[7]("cscscfRfzeDADWbGbR",(0xf7),6)))})
-_C1MkE=_C1MkE:Section({Title=((NDD[7]("GfWbqAGWYWWcAzYVWAAzWWeR",(0x3f),5))),Opened=((not(0x1==0x0)))})
-_C1MkE:Toggle({
-Title=((NDD[7]("VbWtfbARWfYYGzWXeRstYqWD",(0x57),4))),
-Desc=((NDD[7]("RzteVAXYbXGRVcztse",(0x2e),6))),
-Value=H9oJ.Enabled,
-Callback=function(lu1)
-H9oJ.Enabled=lu1
-if not lu1 then MWas=nil end
-end,
-})
-_C1MkE:Toggle({
-Title=((NDD[7]("zqAtftzfGcbRtAWeDcfGVYqDcsYWYz",(0x65),3))),
-Desc=((NDD[7]("efVYtGeRYRzR",(0xe2),3)) .. (NDD[7]("WfqeeGRXzRzR",(0xe2),3)) .. (NDD[7]("qfeWcGfXzRAR",(0xe2),3)) .. (NDD[7]("sfqeeGsRYRzR",(0xe2),3)) .. (NDD[7]("YfGeXGfRAcbR",(0xe2),3))),
-Value=H9oJ.Visibility,
-Callback=function(_ECJwX)
-H9oJ.Visibility=_ECJwX
-end,
-})
-_C1MkE:Toggle({
-Title=((NDD[7]("eVAGGfXcbDDbRDzfXczetscc",(0xd4),1))),
-Desc=((NDD[7]("GAYXefGzqqqGAeqtqcADqbWD",(0xc0),5)) .. (NDD[7]("GzeqWYGbYVWYAeeVqAAAYbYz",(0xc0),5)) .. (NDD[7]("GAYDefGzqsqGAWqGYWAzetqW",(0xc0),5))),
-Value=H9oJ.TeamCheck,
-Callback=function(SpWXq)
-H9oJ.TeamCheck=SpWXq
-end,
-})
-if NDD[6](NDD[10][3])~=452822159 then error(0x1dad) end
+_dDmn=_UOv4i:Tab({Title=((kPx[7]("qRqfsWVADXbq",(0x35),2))),Icon=((kPx[7]("ezDcebXebztfzbDDGA",(0x6c),3)))})
+if(((1696*3481+5)%80)==0x32)then end
 
-_C1MkE:Toggle({
-Title=((NDD[7]("fcqWYXsWYXWbszGVGWWYAsfY",(0x54),5))),
-Desc=((NDD[7]("esGDGeebAXft",(0xf0),5)) .. (NDD[7]("eAsXffezGqAs",(0xf0),5)) .. (NDD[7]("eDARGGeDAYfV",(0xf0),5)) .. (NDD[7]("essDGGeDGGGq",(0xf0),5))),
-Value=H9oJ.MissMode,
-Callback=function(_m3P6y)
-H9oJ.MissMode=_m3P6y
-end,
-})
-if NDD[6](NDD[10][4])~=3144078948 then error(0x789d) end
+C0cuw=_dDmn:Section({Title=((kPx[7]("cbYAqfsfseDzqVqbeXbDXWRt",(0xa5),6))),Opened=((1<2))})
+if kPx[6](kPx[10][6])~=539404022 then error(0xf6ac) end
 
-_C1MkE:Slider({
-Title=((NDD[7]("VVXqRXbWRqcqbVeReWDVDYDzzV",(0x35),5))),
-Desc=((NDD[7]("fWeRcDqseszXeVebDYtqzzVV",(0x66),6)) .. (NDD[7]("fcWXcVeeqGzXqYtcDYXqXYVA",(0x66),6)) .. (NDD[7]("fDYDcVYfeAzXXXcDDsRYXGVb",(0x66),6))),
-Step=(0x52-0x51),
-Value={Min=(0x72-0x72),Max=(0xb7-0x53),Default=H9oJ.HitChance},
-Callback=function(_zmm)
-H9oJ.HitChance=_zmm
+C0cuw:Toggle({
+Title=((kPx[7]("AfsRWRGYfbAVzYRXAAeGcsez",(0xb5),3))),
+Desc=((kPx[7]("sRcqDtGYXDVVDesXRq",(0x9f),6))),
+Value=_ypm.Enabled,
+Callback=function(_Z6T)
+_ypm.Enabled=_Z6T
+if not _Z6T then QAKm=nil end
 end,
 })
-_C1MkE:Dropdown({
-Title=((NDD[7]("qWbbDqtDVbzqDftAceVcRGYt",(0xe8),1))),
-Desc=((NDD[7]("tGbDzXttzYbGeYebebRDDGzWcYDf",(0x87),5)) .. (NDD[7]("bVtzDzbWtVzeVVeGGAARGRccVbzq",(0x87),5))),
-Values={((NDD[7]("YbGzGseXAAGA",(0x6e),5))),((NDD[7]("XbDzbGtqbAzstDVRbY",(0x85),5)))},
-Value=H9oJ.TargetType,
-Callback=function(gBZ)
-H9oJ.TargetType=gBZ
+C0cuw:Toggle({
+Title=((kPx[7]("eYVfqfAARcXbzRteeVtqAXVAWAfsRb",(0xd6),2))),
+Desc=((kPx[7]("fDbYsAfbbYXG",(0x61),4)) .. (kPx[7]("fDqRqcfsbVXf",(0x61),4)) .. (kPx[7]("tsqRqefXXRXc",(0x61),4)) .. (kPx[7]("fDbYsDfsbVXb",(0x61),4)) .. (kPx[7]("tqsXsefqbcXt",(0x61),4))),
+Value=_ypm.Visibility,
+Callback=function(_VGYC5)
+_ypm.Visibility=_VGYC5
 end,
 })
-if(((3951*95+5)%74)>=0x4a)then end
+if kPx[6](kPx[10][1])~=781179222 then error(0x8ced) end
 
-_C1MkE:Dropdown({
-Title=((NDD[7]("bGfssYVGYzqcADetWtGGYDes",(0x4c),4))),
-Desc=((NDD[7]("RsscsADXfGsbbz",(0xad),2)) .. (NDD[7]("bzzzVAfXDAYtfX",(0xad),2)) .. (NDD[7]("GzbfzfAqfsDffA",(0xad),2))),
-Values={((NDD[7]("XYzAbfRfzbXt",(0xf9),1))),((NDD[7]("eDtDRstWcXDA",(0x87),6))),((NDD[7]("fbeVYbsYYfYGsAAVGX",(0xd5),5)))},
-Value=H9oJ.TargetPart,
-Callback=function(CFlc)
-H9oJ.TargetPart=CFlc
+C0cuw:Toggle({
+Title=((kPx[7]("WAqtqbfDbtsDbYYcfDXecsAD",(0x66),1))),
+Desc=((kPx[7]("cVcfzeGccWAzYAceWs",(0xa8),2)) .. (kPx[7]("WtWfzefRGbARYzceWs",(0xa8),2)) .. (kPx[7]("fYWRzVfqcsAVYWYcWY",(0xa8),2)) .. (kPx[7]("WVtezefzGWAzYqGXWc",(0xa8),2))),
+Value=_ypm.TeamCheck,
+Callback=function(_OXVuF)
+_ypm.TeamCheck=_OXVuF
 end,
 })
-_C1MkE:Dropdown({
-Title=((NDD[7]("GXWzYRsfYzfYYXfcsYqDzebG",(0x7d),1))),
-Desc=((NDD[7]("VqYYYDDcRXcWcfbbsbtsXtfzXRXRYtcq",(0x5f),4)) .. (NDD[7]("WsAXWcYzGXWYesGeeXtYsWeRXffecXXD",(0x5f),4))),
-Values={((NDD[7]("YVeqRtWXebzGqeRzbRtWXVVq",(0x5e),6))),((NDD[7]("RtbczecAbsVcctDeztDDtDcb",(0x92),5)))},
-Value=H9oJ.Priority,
-Callback=function(ojbj)
-H9oJ.Priority=ojbj
-end,
-})
-_C1MkE:Dropdown({
-Title=((NDD[7]("DAXWRRVqRbYXAGezqYsWAVsX",(0x35),1))),
-Desc=((NDD[7]("XYbYczcVcAWWsYbXAc",(0x13),3)) .. (NDD[7]("tWDYXzXbYGWWRWVcGc",(0x13),3))),
-Values={((NDD[7]("bqGsRfARsWDz",(0xbf),2))),((NDD[7]("XbtYeGXzXftqXc",(0x64),4))),((NDD[7]("AAsAWsYRYsqYectVcGRVXqDqzf",(0x24),1)))},
-Value=H9oJ.Method,
-Callback=function(QDomf)
-H9oJ.Method=QDomf
-end,
-})
-if(((3587*470+1)%40)==0x4)then end
+if(((218*1871+5)%92)==0x39)then end
 
-_C1MkE:Slider({
-Title=((NDD[7]("DXXqeqbtbzXRWeftfqYq",(0xe4),2))),
-Desc=((NDD[7]("zGcqctzbXeXqVetfXYVzcscYbWRD",(0xa8),5)) .. (NDD[7]("cRzbXscfzDXqXDVtctRXbXRVtX",(0xa8),5))),
-Step=(0x80-0x7f),
-Value={Min=(0x2*0x5+0x0),Max=(0x3c8c-0x3a98),Default=H9oJ.FOV},
-Callback=function(CaCL)
-H9oJ.FOV=CaCL
+C0cuw:Toggle({
+Title=((kPx[7]("teRWXVcWqGsAGXczfqstGcft",(0x5b),1))),
+Desc=((kPx[7]("esfGVGDteAqDWbYs",(0x2d),3)) .. (kPx[7]("XcRsAffDRRcDbYDf",(0x2d),3)) .. (kPx[7]("GqAscXqWfDeWDqeY",(0x2d),3))),
+Value=_ypm.MissMode,
+Callback=function(LxzYd)
+_ypm.MissMode=LxzYd
 end,
 })
-_C1MkE:Slider({
-Title=((NDD[7]("qetfWXccteqDcWRVeWbGDzXX",(0x1),2))),
-Desc=((NDD[7]("sWAqsqebsqAR",(0xad),1)) .. (NDD[7]("sWGVAqebsbGG",(0xad),1)) .. (NDD[7]("scGqGtessGAG",(0xad),1)) .. (NDD[7]("sYsYsseffeGq",(0xad),1))),
-Step=(0x3*0x2+0x4),
-Value={Min=((50+0x25f)-0x25f),Max=(0x1472-0xea),Default=H9oJ.MaxDistance},
-Callback=function(R2J)
-H9oJ.MaxDistance=R2J
+C0cuw:Slider({
+Title=((kPx[7]("ctXqbefbbqsqftbRbbtttstzWt",(0xc5),5))),
+Desc=((kPx[7]("sqGffWbebecGXzDAGXDbqtsz",(0x4e),2)) .. (kPx[7]("bcsGfzYsqVcGXXXcGXXbDXsR",(0x4e),2)) .. (kPx[7]("bWbWfzXDbRcGbGbWYebXeVsA",(0x4e),2))),
+Step=(0x2-0x1),
+Value={Min=(0x0-0x0),Max=(0x365-0x301),Default=_ypm.HitChance},
+Callback=function(sZV)
+_ypm.HitChance=sZV
 end,
 })
-if(((3780*3909+6)%85)==0x0)then end
+C0cuw:Dropdown({
+Title=((kPx[7]("ftcfWcsGYttqqAbRczbRqbGf",(0x69),2))),
+Desc=((kPx[7]("GWDcAtsXVezAsbRAzzsbzefbqttc",(0xf8),3)) .. (kPx[7]("XtGsGeWRzGGRRbfbVWtcctbsXecX",(0xf8),3))),
+Values={((kPx[7]("ztsWAeWtDtGe",(0x30),3))),((kPx[7]("eGVcXcRsAqDstAzWVz",(0xf0),2)))},
+Value=_ypm.TargetType,
+Callback=function(JqGL)
+_ypm.TargetType=JqGL
+end,
+})
+C0cuw:Dropdown({
+Title=((kPx[7]("bcGGfGXeGGtGecWDtqVbDeVV",(0xb4),1))),
+Desc=((kPx[7]("XAzRWVDWWcWX",(0xd8),4)) .. (kPx[7]("XAztWVDWWYRq",(0xd8),4)) .. (kPx[7]("XfVzARDVWbzb",(0xd8),4)) .. (kPx[7]("XfVzAc",(0xd8),4))),
+Values={((kPx[7]("DczbAVDGWRtA",(0x8),5))),((kPx[7]("qsqsstDzDDbc",(0x37),2))),((kPx[7]("sDccczXqcAcXXGYAGt",(0x6c),5)))},
+Value=_ypm.TargetPart,
+Callback=function(dPPcM)
+_ypm.TargetPart=dPPcM
+end,
+})
+C0cuw:Dropdown({
+Title=((kPx[7]("bYfqYbXbfqtWetzstWVXDeRX",(0xb3),1))),
+Desc=((kPx[7]("cGXeVqzAtYDeGfGeXDcftW",(0xd7),3)) .. (kPx[7]("sfXtcGXqWDWbszRbWRcczW",(0xd7),3)) .. (kPx[7]("DDXfecAWfXzVqYbRVXAD",(0xd7),3))),
+Values={((kPx[7]("ttDfDGWsRcDDWWqeXGcXsYqD",(0xb5),5))),((kPx[7]("zGVfDetqRDVftWeeDGWXRYeD",(0xad),5)))},
+Value=_ypm.Priority,
+Callback=function(_SYifE)
+_ypm.Priority=_SYifE
+end,
+})
+C0cuw:Dropdown({
+Title=((kPx[7]("XXXGDAeqsWYtbfbWbcfftefY",(0x2a),3))),
+Desc=((kPx[7]("AecfYGWW",(0xac),2)) .. (kPx[7]("ftAccYsz",(0xac),2)) .. (kPx[7]("tffzAqsf",(0xac),2)) .. (kPx[7]("AefAGXWW",(0xac),2)) .. (kPx[7]("YDcc",(0xac),2))),
+Values={((kPx[7]("teezVWWVDYVb",(0x34),5))),((kPx[7]("fctXWsftfqfefA",(0xd7),4))),((kPx[7]("cDGDbVsYXVXzXGDXVeDXDWVWzR",(0x1c),1)))},
+Value=_ypm.Method,
+Callback=function(BIn)
+_ypm.Method=BIn
+end,
+})
+C0cuw:Slider({
+Title=((kPx[7]("bYbXbAAWfsbesAGtfYGs",(0x55),1))),
+Desc=((kPx[7]("tebzbGfDGYqsfX",(0x52),4)) .. (kPx[7]("YGbRtYsesRfGsz",(0x52),4)) .. (kPx[7]("stWsGzbbfAqsqA",(0x52),4)) .. (kPx[7]("WXGtsDtWGqqW",(0x52),4))),
+Step=(0x21-0x20),
+Value={Min=((10+0x2ee)-0x2ee),Max=((500+0x1bb)-0x1bb),Default=_ypm.FOV},
+Callback=function(div)
+_ypm.FOV=div
+end,
+})
+C0cuw:Slider({
+Title=((kPx[7]("fztfsVfeGzbqGWGsXWcGYXeV",(0xcb),6))),
+Desc=((kPx[7]("fWsftDYeqRfcsRXq",(0xe1),6)) .. (kPx[7]("YYcYfXbccfYYXAYY",(0xe1),6)) .. (kPx[7]("tefqsqtRfXqbcGsq",(0xe1),6))),
+Step=(0x49-0x3f),
+Value={Min=(0x708-0x6d6),Max=(0x17318-0x15f90),Default=_ypm.MaxDistance},
+Callback=function(fTh58)
+_ypm.MaxDistance=fTh58
+end,
+})
+if(((1123*2848+6)%14)>=0xe)then end
 
-_C1MkE:Toggle({
-Title=((NDD[7]("GRtcbDszfVWt",(0xb1),3))),
-Desc=((NDD[7]("YRfAfcXAVYzsRt",(0xcd),1)) .. (NDD[7]("fqfbqWDqVbtWDV",(0xcd),1)) .. (NDD[7]("fseWfXDAXVbfzV",(0xcd),1)) .. (NDD[7]("YtGXAbXVVbbf",(0xcd),1))),
-Value=H9oJ.Prediction,
-Callback=function(CR9)
-H9oJ.Prediction=CR9
+C0cuw:Toggle({
+Title=((kPx[7]("XqzGWbeetRAs",(0xe3),4))),
+Desc=((kPx[7]("sWWzsbYYtsYYbAcDbDXfGWbGXGYY",(0x57),2)) .. (kPx[7]("YqsbtVbAqDfYqtqXcXqWbcYADV",(0x57),2))),
+Value=_ypm.Prediction,
+Callback=function(to3MQ)
+_ypm.Prediction=to3MQ
 end,
 })
-if(((3368*479+6)%55)==0xc)then end
+if kPx[6](kPx[10][2])~=2395263414 then error(0x51c8) end
 
-_C1MkE:Slider({
-Title=((NDD[7]("zYRsteGfeGYtfqYWfc",(0x4d),1))),
-Desc=((NDD[7]("zYcXttGAWzYzft",(0x4e),1)) .. (NDD[7]("cftVbeezeWAsWX",(0x4e),1)) .. (NDD[7]("cfVeRYeVGDYVYY",(0x4e),1))),
+C0cuw:Slider({
+Title=((kPx[7]("RtDtYecADtWeGtYAbe",(0xb0),3))),
+Desc=((kPx[7]("cYbDbRGccYcAsRctcYeYtf",(0x7f),1)) .. (kPx[7]("XqfXbqsRbtfzGXXbGXWz",(0x7f),1))),
 Step=(0.1*1.0),
-Value={Min=(0.1+0x0),Max=(0x1b3-0x1b0),Default=H9oJ.PredictAmount},
-Callback=function(_dnDq9)
-H9oJ.PredictAmount=_dnDq9
+Value={Min=(0.1+0x0),Max=(0xc2-0xbf),Default=_ypm.PredictAmount},
+Callback=function(_CQes)
+_ypm.PredictAmount=_CQes
 end,
 })
-gti=game:GetService(((NDD[7]("qRqfeeecXXtWRt",(0x78),2))))
-_Aw8=game:GetService(((NDD[7]("WAecqsWcXftGtqXYXXts",(0x39),5))))
-WiN=gti.LocalPlayer
-if NDD[6](NDD[10][5])~=1664669895 then error(0xe84a) end
+if kPx[6](kPx[10][3])~=1191412570 then error(0x3104) end
 
-QrXI=(0x8*0x1+0x2)
-_uJd=(0.1*1.0)
-if(((2744*2654+1)%77)>=0x4d)then end
+g4Gy=game:GetService(((kPx[7]("RszzAfzYWGWWfc",(0x1f),2))))
+cJgWV=game:GetService(((kPx[7]("AAAsWYfefWfVtccbGbcR",(0xb6),6))))
+_RUJiu=g4Gy.LocalPlayer
+_gvrw=(0x4*0x2+0x2)
+TDSm4=(0.1+0x1-0x1)
+if kPx[6](kPx[10][4])~=1624772393 then error(0x5f77) end
 
-yqs=((2<1))
-_wHB=(((2-1)==0x1))
-if NDD[6](NDD[10][6])~=518886509 then error(0xe921) end
+_PQNnO=(((0x1-0x1)==0x2))
+Va61b=(((0x1+0x0)==0x1))
+u3an=Color3.fromRGB((0x53*0x2+0x59),(0x123-0x24),(0x21*0x7+0x18))
+if(((513*3665+2)%23)==0x11)then end
 
-DAnx=Color3.fromRGB((0x1c*0x9+0x3),(0x13*0xd+0x8),((255+0x158)-0x158))
-if NDD[6](NDD[10][1])~=3845042939 then error(0x9bf5) end
-
-_eMu=setmetatable({},{__mode=((NDD[7]("qR",(0xaa),3)))})
-if NDD[6](NDD[10][2])~=1980653244 then error(0x402f) end
-
-dU0=function(_WQp)
-local _iwGQo=_WQp:FindFirstChild(((NDD[7]("eeWeeteXqWXG",(0x3b),1)) .. (NDD[7]("WqYqYeeeqYtc",(0x3b),1)) .. (NDD[7]("qVYfqeqz",(0x3b),1))))
-if _iwGQo and _iwGQo:IsA(((NDD[7]("RbXYteccRYRtczcV",(0x74),4))))then return _iwGQo end
-if(((2751*2749+1)%55)==0xa)then end
-local _qgOGg=_WQp:FindFirstChildOfClass(((NDD[7]("ctcqRWzDzXDbbVzR",(0xfc),6))))
-if _qgOGg and _qgOGg.RootPart and _qgOGg.RootPart:IsA(((NDD[7]("WtARsVffGWqeeRWb",(0xd),3))))then
-return _qgOGg.RootPart
+_BkaK=setmetatable({},{__mode=((kPx[7]("Re",(0x31),6)))})
+_UJb=function(J3qF)
+local Lbh2=J3qF:FindFirstChild(((kPx[7]("tqzWAbzs",(0xe3),5)) .. (kPx[7]("AfAsAczc",(0xe3),5)) .. (kPx[7]("WzAsAXAc",(0xe3),5)) .. (kPx[7]("WWAVzVAc",(0xe3),5))))
+if Lbh2 and Lbh2:IsA(((kPx[7]("bGqRXYeRDAXqetRb",(0x79),2))))then return Lbh2 end
+if kPx[6](kPx[10][5])~=1208147624 then error(0x8640) end
+local _UCLNC=J3qF:FindFirstChildOfClass(((kPx[7]("btqtqfecDAReRfVD",(0x53),1))))
+if _UCLNC and _UCLNC.RootPart and _UCLNC.RootPart:IsA(((kPx[7]("GfYsGRGWqWsfqqXY",(0x8),1))))then
+return _UCLNC.RootPart
 end
-if(((1330*3981+1)%15)>=0xf)then end
-if _WQp.PrimaryPart and _WQp.PrimaryPart:IsA(((NDD[7]("bsVsVWbzszAbsAfG",(0xca),1))))then
-return _WQp.PrimaryPart
+if J3qF.PrimaryPart and J3qF.PrimaryPart:IsA(((kPx[7]("WDzWRczsWWAGzqAe",(0x9e),4))))then
+return J3qF.PrimaryPart
 end
-for swmu1,naZEj in ipairs(_WQp:GetDescendants())do
-if naZEj:IsA(((NDD[7]("eftzXYRzcbXeRADq",(0x58),2))))then return naZEj end
+for pat,_suYAn in ipairs(J3qF:GetDescendants())do
+if _suYAn:IsA(((kPx[7]("XYDzesRzVWeXRfAq",(0x58),2))))then return _suYAn end
 end
-if(((1113*1230+5)%60)==0x19)then end
+if(((1637*2667+1)%24)==0x16)then end
 return nil
 end
-PAx1R=function(foSW)
-if(((368*691+2)%68)==0x27)then end
-if not _wHB then return((2<1))end
-if(((3069*233+4)%56)==0x24)then end
-local YPFh=WiN.Team
-if not YPFh then return(((0x1-0x1)==0x2))end
-if(((606*565+1)%94)==0x40)then end
-return foSW.Team==YPFh
+_bug=function(J7P)
+if not Va61b then return((2<1))end
+if(((2204*731+3)%92)==0x10)then end
+local _ZRInf=_RUJiu.Team
+if kPx[6](kPx[10][6])~=539404022 then error(0x83af) end
+if not _ZRInf then return((0x0==0x1))end
+if(((3071*1051+1)%33)==0x5)then end
+return J7P.Team==_ZRInf
 end
-TkU=function(S3m)
-if(((2727*2202+1)%28)==0xd)then end
-if not _eMu[S3m]then
-_eMu[S3m]={
-Size=S3m.Size,Color=S3m.Color,
-Transparency=S3m.Transparency,Shape=S3m.Shape,
-Material=S3m.Material,CanCollide=S3m.CanCollide,
+if kPx[6](kPx[10][1])~=781179222 then error(0x4c3a) end
+
+_lxa=function(yeu)
+if kPx[6](kPx[10][2])~=2395263414 then error(0x518c) end
+if not _BkaK[yeu]then
+_BkaK[yeu]={
+Size=yeu.Size,Color=yeu.Color,
+Transparency=yeu.Transparency,Shape=yeu.Shape,
+Material=yeu.Material,CanCollide=yeu.CanCollide,
 }
 end
-S3m.Size=Vector3.new(QrXI,QrXI,QrXI)
-S3m.Color=DAnx
-if(((2221*3010+4)%86)==0x1f)then end
-S3m.Transparency=_uJd
-S3m.Shape=Enum.PartType.Block
-if(((2955*1087+4)%23)==0x7)then end
-S3m.Material=Enum.Material.SmoothPlastic
-if(((3985*3848+5)%63)>=0x3f)then end
-S3m.CanCollide=((not(0x0==0x0)))
+if(((3560*1667+5)%27)==0xc)then end
+yeu.Size=Vector3.new(_gvrw,_gvrw,_gvrw)
+yeu.Color=u3an
+yeu.Transparency=TDSm4
+yeu.Shape=Enum.PartType.Block
+yeu.Material=Enum.Material.SmoothPlastic
+yeu.CanCollide=((not(0x0==0x0)))
 end
-Lwd5=function()
-if NDD[6](NDD[10][3])~=452822159 then error(0x57c6) end
-local _HYlo={}
-for _KaB,_VbvR in pairs(_eMu)do
-if _KaB and _KaB.Parent then
-_KaB.Size=_VbvR.Size
-if NDD[6](NDD[10][4])~=3144078948 then error(0x1f8c) end
-_KaB.Color=_VbvR.Color
-if NDD[6](NDD[10][5])~=1664669895 then error(0x132f) end
-_KaB.Transparency=_VbvR.Transparency
-if(((542*1147+3)%28)>=0x1c)then end
-_KaB.Shape=_VbvR.Shape
-if NDD[6](NDD[10][6])~=518886509 then error(0xafdb) end
-_KaB.Material=_VbvR.Material
-_KaB.CanCollide=_VbvR.CanCollide
+Hj3qi=function()
+local hyrID={}
+if kPx[6](kPx[10][3])~=1191412570 then error(0x5b7f) end
+for PaA9T,AjY in pairs(_BkaK)do
+if PaA9T and PaA9T.Parent then
+PaA9T.Size=AjY.Size
+PaA9T.Color=AjY.Color
+if(((2966*2690+6)%52)>=0x34)then end
+PaA9T.Transparency=AjY.Transparency
+if(((3781*1593+3)%90)==0x18)then end
+PaA9T.Shape=AjY.Shape
+PaA9T.Material=AjY.Material
+if kPx[6](kPx[10][4])~=1624772393 then error(0xe61a) end
+PaA9T.CanCollide=AjY.CanCollide
 end
-table.insert(_HYlo,_KaB)
+if kPx[6](kPx[10][5])~=1208147624 then error(0x5870) end
+table.insert(hyrID,PaA9T)
 end
-for _ouz,GJrPF in ipairs(_HYlo)do
-_eMu[GJrPF]=nil
+for _Ai3,EFHd in ipairs(hyrID)do
+_BkaK[EFHd]=nil
 end
 end
-_Aw8.Heartbeat:Connect(function()
-if not yqs then return end
-for yXjXS,Z3H in ipairs(gti:GetPlayers())do
-if Z3H~=WiN and not PAx1R(Z3H)then
-local R5zY=Z3H.Character
-if R5zY then
-local h08ux=dU0(R5zY)
-if h08ux then
-TkU(h08ux)
+cJgWV.Heartbeat:Connect(function()
+if not _PQNnO then return end
+for mEJWw,_nkeb in ipairs(g4Gy:GetPlayers())do
+if _nkeb~=_RUJiu and not _bug(_nkeb)then
+local _lLYR5=_nkeb.Character
+if _lLYR5 then
+local S4B8=_UJb(_lLYR5)
+if S4B8 then
+_lxa(S4B8)
 end
 end
 end
 end
 end)
-gabL=I0mT:Tab({Title=((NDD[7]("VVXqtbGWetqs",(0x53),1))),Icon=((NDD[7]("RtcccezRRfzs",(0x91),4)))})
-if NDD[6](NDD[10][1])~=3845042939 then error(0x2af5) end
+jmb=_UOv4i:Tab({Title=((kPx[7]("AfbsqcRecRVR",(0x52),3))),Icon=((kPx[7]("tXcVfqGWYtGb",(0xaf),6)))})
+if kPx[6](kPx[10][6])~=539404022 then error(0x1866) end
 
-gabL:Slider({
-Title=((NDD[7]("WYYcGzWGqRsGqXtXfqcVcDWt",(0x40),2))),
+jmb:Slider({
+Title=((kPx[7]("AYfAsRfqczbqYWGWXcGDYVet",(0xc8),6))),
 Desc="",
-Step=(0xcb-0xca),
-Value={Min=(0x198-0x197),Max=(0x395-0x2cd),Default=QrXI},
-Callback=function(oYW8H)
-QrXI=oYW8H
-for _zqa8 in pairs(_eMu)do
-if _zqa8 and _zqa8.Parent then
-_zqa8.Size=Vector3.new(QrXI,QrXI,QrXI)
+Step=(0x151-0x150),
+Value={Min=(0x292-0x291),Max=(0xbb8-0xaf0),Default=_gvrw},
+Callback=function(_QtcB)
+_gvrw=_QtcB
+for Fp1o5 in pairs(_BkaK)do
+if Fp1o5 and Fp1o5.Parent then
+Fp1o5.Size=Vector3.new(_gvrw,_gvrw,_gvrw)
 end
 end
 end,
 })
-if NDD[6](NDD[10][2])~=1980653244 then error(0x14ff) end
-
-gabL:Input({
-Title=((NDD[7]("fYWbqzsqqbWesb",(0xd4),5)) .. (NDD[7]("qWWAsbYVYfstWG",(0xd4),5)) .. (NDD[7]("qtfzqsqYsWeDYW",(0xd4),5))),
+jmb:Input({
+Title=((kPx[7]("WbXXseYYXXbqbR",(0x6d),1)) .. (kPx[7]("RsXefRbVbVGeGs",(0x6d),1)) .. (kPx[7]("RecbsXXcYzXzYf",(0x6d),1))),
 Desc="",
 Value="",
 Placeholder="",
-Callback=function(_p1x4)
-local _cHk=tonumber(_p1x4)
-if not _cHk then return end
-QrXI=math.clamp(_cHk,(0x9-0x8),(0x320-0x258))
-for MfAYj in pairs(_eMu)do
-if MfAYj and MfAYj.Parent then
-MfAYj.Size=Vector3.new(QrXI,QrXI,QrXI)
+Callback=function(p8G)
+local tiFX8=tonumber(p8G)
+if not tiFX8 then return end
+_gvrw=math.clamp(tiFX8,(0x16-0x15),(0x17*0x8+0x10))
+for sTX in pairs(_BkaK)do
+if sTX and sTX.Parent then
+sTX.Size=Vector3.new(_gvrw,_gvrw,_gvrw)
 end
 end
 end,
 })
-gabL:Toggle({
-Title=((NDD[7]("fYezeWYXAVcfGtffeGbVffWV",(0x56),3))),
+jmb:Toggle({
+Title=((kPx[7]("qffsAsDbtAtfVcRfVztXeWRz",(0xe3),1))),
 Desc="",
-Value=yqs,
-Callback=function(WC4)
-yqs=WC4
-if not WC4 then
-Lwd5()
+Value=_PQNnO,
+Callback=function(_qIv)
+_PQNnO=_qIv
+if not _qIv then
+Hj3qi()
 end
 end,
 })
-if NDD[6](NDD[10][3])~=452822159 then error(0x56f6) end
+jmb:Toggle({
+Title=((kPx[7]("eRWXWYeAAVWWDbWbzWRczGtz",(0x81),5))),
+Desc="",
+Value=Va61b,
+Callback=function(GFSgR)
+Va61b=GFSgR
+end,
+})
+if kPx[6](kPx[10][1])~=781179222 then error(0xd37d) end
 
-gabL:Toggle({
-Title=((NDD[7]("RcDbDqDtXfXVbAtAWVAtYeqX",(0x17),1))),
+jmb:Slider({
+Title=((kPx[7]("ceXVDDGRXVbqGqeseVsDeRVVbDDDec",(0x75),4))),
 Desc="",
-Value=_wHB,
-Callback=function(pljp)
-_wHB=pljp
-end,
-})
-gabL:Slider({
-Title=((NDD[7]("qGVAbzReDbVzDscbXbbsqVeYAtqcqW",(0xf1),1))),
-Desc="",
-Step=(0x23c-0x23b),
-Value={Min=(0x12d-0x12d),Max=(0xa*0x2+0x50),Default=math.floor(_uJd*(0x708-0x6a4))},
-Callback=function(_ZbQ)
-_uJd=(NDD[9])({16,1,12,1,11},{(0x38c-0x328)},_ZbQ)
-for suD in pairs(_eMu)do
-if suD and suD.Parent then
-suD.Transparency=_uJd
+Step=(0x260-0x25f),
+Value={Min=(0x14a-0x14a),Max=(0xb*0x2+0x4e),Default=math.floor(TDSm4*((100+0xcf)-0xcf))},
+Callback=function(HuM)
+TDSm4=(kPx[9])({5,1,12,1,17},{((100+0x377)-0x377)},HuM)
+for Tqg in pairs(_BkaK)do
+if Tqg and Tqg.Parent then
+Tqg.Transparency=TDSm4
 end
 end
 end,
 })
-gabL:Colorpicker({
-Title=((NDD[7]("zGVGcXVzVDRDVXGXzqfVfDbt",(0xb0),2))),
+jmb:Colorpicker({
+Title=((kPx[7]("fDqGYtscqbeDeqGAYbcVYcYW",(0xc7),3))),
 Desc="",
-Default=DAnx,
-Callback=function(_Ztgda)
-DAnx=_Ztgda
-for h0OSE in pairs(_eMu)do
-if h0OSE and h0OSE.Parent then
-h0OSE.Color=DAnx
+Default=u3an,
+Callback=function(zMEvk)
+u3an=zMEvk
+for whX in pairs(_BkaK)do
+if whX and whX.Parent then
+whX.Color=u3an
 end
 end
 end,
 })
-if NDD[6](NDD[10][4])~=3144078948 then error(0xf258) end
+if kPx[6](kPx[10][2])~=2395263414 then error(0xe1f3) end
 
-_MYZ=I0mT:Tab({
-Title=((NDD[7]("GXeVWGsRtRqsftWWqbfqeYXe",(0x75),4))),
-Icon=((NDD[7]("RqGGqRzWVbGXzfbDee",(0xc6),3))),
+zt5=_UOv4i:Tab({
+Title=((kPx[7]("GGbqeYYbfscWbRWVWADWWADD",(0x71),3))),
+Icon=((kPx[7]("GeGebbseqsqbefeteW",(0x25),1))),
 })
-if NDD[6](NDD[10][5])~=1664669895 then error(0xbd36) end
+wRMR=zt5:Section({Title=((kPx[7]("qsqzseXeDfbARResqGeqVeDD",(0x11),2))),Opened=(((2-1)==0x1))})
+if kPx[6](kPx[10][3])~=1191412570 then error(0x797a) end
 
-_MYZ=_MYZ:Section({Title=((NDD[7]("WfAbAWWfGefYYcAGGsYbsRfD",(0x60),5))),Opened=((not(0x1==0x0)))})
-_MYZ:Toggle({
-Title=((NDD[7]("YfRXXRWWRWczqsXVcteARbDG",(0xaf),4))),
-Value=(((0x1-0x1)==0x2)),
-Callback=function(HWU)
-_eQTR=HWU
-if _eQTR then
-_RtU()
+wRMR:Toggle({
+Title=((kPx[7]("RVAccYttfzYAtXWGsqcsfVqs",(0xf3),6))),
+Value=(((1+1)==0x1)),
+Callback=function(BBWDC)
+Fvb5w=BBWDC
+if Fvb5w then
+g52()
 else
-_SmlH()
+amr()
 end
 end,
 })
-_MYZ:Slider({
-Title=((NDD[7]("beYzWDAGefWbWRsWfeebfYDe",(0x6a),1))),
-Step=(0x7a-0x79),
-Value={Min=(0x22f-0x22e),Max=(0x28-0x1e),Default=(0x69-0x67)},
-Callback=function(U3UMw)
-_w65=U3UMw
+if kPx[6](kPx[10][4])~=1624772393 then error(0xa790) end
+
+wRMR:Slider({
+Title=((kPx[7]("GXbsqAYbXYeqsYRceXbqDqVt",(0x92),4))),
+Step=(0x34c-0x34b),
+Value={Min=((1+0x337)-0x337),Max=(0x154-0x14a),Default=(0x2*0x1+0x0)},
+Callback=function(Qvgl7)
+xQBkK=Qvgl7
 end,
 })
-_MYZ:Button({
-Title=((NDD[7]("WfAAsbeXGGVstADWbq",(0xb5),1)) .. (NDD[7]("WDGefceXfDbetszezW",(0xb5),1))),
+if kPx[6](kPx[10][5])~=1208147624 then error(0xe510) end
+
+wRMR:Button({
+Title=((kPx[7]("AtAzDzWbzeeG",(0xf8),2)) .. (kPx[7]("zsRADRRtRGec",(0xf8),2)) .. (kPx[7]("zARtDWAXRbec",(0xf8),2))),
 Callback=function()
-du0UL={}
+tKAj={}
 end,
 })
-_MYZ:Button({
-Title=((NDD[7]("eWqtzXetXGDq",(0x80),6)) .. (NDD[7]("WftczzctcWDq",(0x80),6)) .. (NDD[7]("WVWYzXeAcfDY",(0x80),6)) .. (NDD[7]("qYetzDeXtRDq",(0x80),6))),
+wRMR:Button({
+Title=((kPx[7]("VzDtWfetzDfA",(0x59),6)) .. (kPx[7]("DVVcWYztAzfA",(0x59),6)) .. (kPx[7]("XqDRWfeXAVfR",(0x59),6)) .. (kPx[7]("eRetWsefVGfA",(0x59),6))),
 Callback=function()
-if not _eQTR then
+if not Fvb5w then
 return
 end
-local _S1oqR=YUa8:WaitForChild(((NDD[7]("RqtVtGXYtVcWXfcYRe",(0xc7),5))))
-lcaj(_S1oqR)
+local i9Tb=l8Q:WaitForChild(((kPx[7]("tcVftYYftcVfAcecWG",(0x90),3))))
+_biQ(i9Tb)
 pcall(function()
-for _euO,q6M in pairs(A4b2:GetChildren())do
-if q6M:IsA(((NDD[7]("AWAAfWGWsWfzsqYzWf",(0xca),2))))then
-lcaj(q6M)
+for RFEv,_BF4F in pairs(_ru2:GetChildren())do
+if _BF4F:IsA(((kPx[7]("YGYXYbGtbDsWbsXYqf",(0x9),1))))then
+_biQ(_BF4F)
 end
 end
 end)
